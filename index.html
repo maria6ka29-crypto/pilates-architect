@@ -94,31 +94,35 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke
 /* Design pass 3: readability, hierarchy, touch comfort */
 :root{--mut:#574F46;--line:#DDD4C8}
 [data-theme=dark]{--mut:#CBC3B8;--line:#48423C}
-body{font-weight:500;font-size:17px;line-height:1.5}
-button,input,select,textarea{font-weight:500}
-h1{font-weight:750;letter-spacing:-.025em;font-size:clamp(36px,9vw,52px)}
-h2{font-weight:700}
-h3,.eyebrow{font-weight:700;font-size:13px;letter-spacing:.08em}
-label{font-weight:600;font-size:13px;letter-spacing:.04em}
-label.check{font-weight:500;font-size:16px}
-.btn,.chip,.link{font-weight:600}
+
+
+
+
+
+
+
+
 .btn{min-height:48px}
-.chip{font-size:15px}
+
 .item{min-height:68px;gap:16px}
-.item b,.equipment-row{font-weight:600}
-.item small,.mut{font-size:14px;font-weight:500}
-.big,.move .n,.index b,.flip,.clock,.ph{font-weight:650}
-.block>header input{font-weight:700}
-nav button{font-size:12px;font-weight:600;color:var(--mut)}
-nav button[aria-current]{color:var(--ink);font-weight:700}
+
+
+
+
+
+
 svg{stroke-width:1.9}
-.calgrid .dow,.cal span{font-size:12px;font-weight:700}
+
 .equipment-list{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:0 8px 0 16px}
 .equipment-row{min-height:56px;border-bottom:1px solid var(--line)}
 .equipment-row:last-child{border-bottom:0}
 .equip-add{gap:10px}
+
+/* Cleaner Classes home: one clear next action, compact saved-class rows. */
+.home-heading{margin-bottom:24px}.home-section{margin-top:28px}.draft-card{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:16px}.draft-card h2{margin:4px 0;font-size:20px}.draft-card .mut{margin-bottom:0}.section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.section-heading h2{font-size:22px}.section-heading .mut{margin-top:3px}.saved-section input[type=search]{margin:4px 0 8px}.class-list{border-top:1px solid var(--line)}.class-row{padding:15px 2px;min-height:68px}.class-title{display:block;font-size:17px;font-weight:500;line-height:1.3}.class-row small{margin-top:4px;font-size:13px}.class-arrow{color:var(--mut);font-size:22px;padding:0 6px}.empty{padding:20px 0}
+@media(max-width:480px){main{padding-bottom:160px}.draft-card{align-items:flex-start;flex-direction:column}.draft-card .btn{width:100%}}
 </style></head><body>
-<noscript><p>JavaScript is off. Open this file in a browser. / JavaScript выключен: откройте файл в браузере.</p></noscript>
+<noscript><p>JavaScript is off. Open this file in a browser with JavaScript enabled.</p></noscript>
 <main id="main"></main><nav id="nav" aria-label="Main"></nav><div id="sheet"></div><div id="dialog"></div><div id="toast" aria-live="polite"></div>
 <script>
 /* Domain logic and storage adapter. No DOM code here. */
@@ -261,17 +265,17 @@ function go(view,tab,id=null){R={view,tab:tab||R.tab,id};sheet('');PICK=null;ren
 /* Classes */
 const score=p=>`<div class="score">${p.sections.map((s,k)=>`<div class="move"><span class="n">${secMinutes(p,s)}</span><div class="b" style="--o:${k%2?.45:1}"><h3>${esc(s.title)}</h3>${s.items.map(i=>`<div>${esc(exName(S,i))}</div>`).join('')||'<span class="mut">—</span>'}</div></div>`).join('')}</div>`;
 const actions=p=>`<div class="row wrap" style="margin-top:14px">${btn('openPlan',t('Open'),'btn pri',`data-id="${p.id}"`)}${btn('editPlan',t('Edit'),'btn',`data-id="${p.id}"`)}</div>`;
-function home(){const saved=[...S.plans].sort((a,b)=>b.updatedAt-a.updatedAt),last=saved[0],d=S.draft,L=S.settings.layout;
- let h=`<div class="row between wrap"><h1>${t('Classes')}</h1>${btn('create','+ '+t('Create class'),'btn pri')}</div>`;
- if(d)h+=`<button type="button" class="item" data-a="resume" style="border-bottom:1px solid var(--acc);margin-top:14px"><span class="grow"><span class="eyebrow">${t('Continue draft')}</span><small>${planTitle(d.plan)} · ${meta(d.plan)}</small></span>→</button>`;
- if(!last)h+=`<p class="empty">${t('No classes yet. Create your first one.')}</p>`;
- else if(L==='desk')h+=`<div class="sheetpaper"><h3>${t('Last saved class')}</h3><h2>${planTitle(last)}</h2><div class="ruler">${last.sections.map((s,k)=>`<i style="flex:${secMinutes(last,s)||1};opacity:${k%2?.45:1}"></i>`).join('')}</div>${last.sections.map(s=>`<div class="row between"><span>${esc(s.title)}</span><span class="mut">${secMinutes(last,s)} ${t('min')}</span></div>`).join('')}<p class="mut" style="margin-top:10px">${meta(last)}</p>${actions(last)}</div>`;
- else if(L==='index'){const p=saved.find(x=>x.id===IX)||last;h+=`<div class="index sec">${saved.slice(0,6).map(x=>`<button type="button" data-a="pickIndex" data-id="${x.id}" aria-pressed="${x===p}"><b>${planTitle(x)}</b><span class="mut">${planMinutes(x)}′</span></button>`).join('')}</div>${score(p)}${actions(p)}`}
- else h+=`<div class="sec"><h3>${t('Last saved class')}</h3><h2>${planTitle(last)}</h2><p class="mut">${meta(last)}</p></div>${score(last)}${actions(last)}`;
- h+=`<div class="sec"><h3>${t('Saved classes')}</h3><input type="search" data-f="q" value="${esc(Q)}" placeholder="${t('Search classes, exercises, equipment')}" aria-label="${t('Search classes, exercises, equipment')}"><div id="results" class="list">${results()}</div></div>`;
- return h+`<div class="sec"><h3>${t('Classes layout')}</h3><div class="row wrap">${[['score','Score'],['desk','Desk'],['index','Index']].map(([k,n])=>btn('layout',t(n),'chip',`data-id="${k}" aria-pressed="${L===k}"`)).join('')}</div></div>`}
+function home(){
+ const saved=[...S.plans].sort((a,b)=>b.updatedAt-a.updatedAt),d=S.draft;
+ let h=`<div class="row between wrap home-heading"><h1>${t('Classes')}</h1>${btn('create','+ '+t('Create class'),'btn pri')}</div>`;
+ if(d)h+=`<section class="home-section draft-card"><div><p class="eyebrow">${t('Continue draft')}</p><h2>${planTitle(d.plan)}</h2><p class="mut">${meta(d.plan)}</p></div><button type="button" class="btn pri" data-a="resume">Continue</button></section>`;
+ h+=`<section class="home-section saved-section"><div class="section-heading"><div><h2>${t('Saved classes')}</h2><p class="mut">${saved.length} ${saved.length===1?'class':'classes'}</p></div></div>`;
+ if(saved.length)h+=`<input type="search" data-f="q" value="${esc(Q)}" placeholder="Search classes" aria-label="Search classes"><div id="results" class="list class-list">${results()}</div>`;
+ else h+=`<p class="empty">${t('No classes yet. Create your first one.')}</p>`;
+ return h+'</section>';
+}
 function results(){const q=Q.trim().toLowerCase();const l=S.plans.filter(p=>!q||[p.title,p.notes,p.equipmentNote,...planEquipment(S,p),...planItems(p).map(x=>exName(S,x.item)),...S.collections.filter(c=>c.planIds.includes(p.id)).map(c=>c.name)].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.updatedAt-a.updatedAt);
- return l.map(p=>`<button type="button" class="item" data-a="openPlan" data-id="${p.id}"><span class="big">${planMinutes(p)}</span><span class="grow">${planTitle(p)}<small>${esc(planEquipment(S,p).join(' · '))}</small></span></button>`).join('')||`<p class="empty">${t('Nothing found')}</p>`}
+ return l.map(p=>`<button type="button" class="item class-row" data-a="openPlan" data-id="${p.id}"><span class="grow"><span class="class-title">${planTitle(p)}</span><small>${planMinutes(p)} min · ${planItems(p).length} exercises · ${p.sections.length} sections</small></span><span class="class-arrow" aria-hidden="true">→</span></button>`).join('')||`<p class="empty">${t('Nothing found')}</p>`}
 function planView(){const p=S.plans.find(x=>x.id===R.id);if(!p)return home();const id=`data-id="${p.id}"`;
  return `<div class="row noprint">${ib('home','back','Back')}<span class="eyebrow">${t('Saved class')}</span></div><h1>${planTitle(p)}</h1><p class="mut">${meta(p)}</p><p class="mut">${esc([...planEquipment(S,p),p.equipmentNote].filter(Boolean).join(' · '))}</p><p style="white-space:pre-line;margin-top:10px">${esc(p.notes)}</p>
  <div class="row wrap noprint" style="margin-top:14px">${btn('editPlan',t('Edit'),'btn pri',id)}${btn('schedulePlan','Schedule','btn',id)}${btn('dupPlan',t('Duplicate'),'btn',id)}${btn('print',t('Print / PDF'))}${btn('delPlan',t('Delete'),'btn danger',id)}</div>
@@ -330,7 +334,7 @@ function saveForm(){const f=FORM,list=s=>s.split(',').map(x=>x.trim()).filter(Bo
  if(b&&b.sec&&S.draft){addItem(b.sec,e.id);go('builder','classes')}else{go('library','library');exSheet(e.id)}}
 function loadPhoto(file){const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{const k=Math.min(1,1200/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);if(FORM){FORM.photo={id:uid('as'),data:c.toDataURL('image/jpeg',.82),alt:''};FORM.dirty=true;render()}};img.onerror=()=>toast(t('Could not read this image'));img.src=url}
 function soon(){return `<h1>${t(R.tab==='clients'?'Clients':'Calendar')}</h1><div class="sec"><h2>${t('Coming in stage 2')}</h2><p class="mut">${t('Clients, packages, booking, Teaching Mode and history are not built yet.')}</p></div>`}
-function settings(){const s=S.settings;sheet(`<h2>Settings</h2><label>Theme</label><div class="row wrap">${[['light','Light'],['dark','Dark']].map(([k,n])=>btn('theme',n,'chip',`data-id="${k}" aria-pressed="${s.theme===k}"`)).join('')}</div><div class="sec"><h3>Equipment</h3><p class="mut">Your apparatus list is used when creating and filtering exercises.</p><div class="equipment-list">${s.equipment.map((q,i)=>`<div class="equipment-row"><span class="equipment-dot"></span><span class="grow">${esc(q)}</span><button type="button" data-a="equipmentRemove" data-id="${i}" aria-label="Remove ${esc(q)}">×</button></div>`).join('')}</div><div class="row equip-add"><input id="newEquipment" placeholder="Add equipment" aria-label="Equipment name">${btn('equipmentAdd','Add','btn')}</div></div><p class="mut">Data is stored only in this browser. Backup is not available yet. Use fictional data only.</p><div class="row wrap" style="margin-top:12px">${btn('reset','Reset demo','btn danger')}</div>`)}
+function settings(){const s=S.settings;sheet(`<h2>Settings</h2><label>Theme</label><div class="row wrap">${[['light','Light'],['dark','Dark']].map(([k,n])=>btn('theme',n,'chip',`data-id="${k}" aria-pressed="${s.theme===k}"`)).join('')}</div><div class="sec"><h3>Equipment</h3><p class="mut">Your apparatus list is used when creating and filtering exercises.</p><div class="equipment-list">${s.equipment.map((q,i)=>`<div class="equipment-row"><span class="equipment-dot"></span><span class="grow">${esc(q)}</span><button type="button" data-a="equipmentRemove" data-id="${i}" aria-label="Remove ${esc(q)}">×</button></div>`).join('')}</div><div class="row equip-add"><input id="newEquipment" placeholder="Add equipment" aria-label="Equipment name">${btn('equipmentAdd','Add','btn')}</div></div><div class="sec"><h3>Backup</h3><p class="mut">Your data stays in this browser. Export a backup before changing devices or clearing browser data. Backup files are not encrypted and can contain sensitive information; keep them private.</p><div class="stage-actions">${btn('backupExport','Export backup','btn')}${btn('backupChoose','Import backup','btn')}</div><input id="backupFile" type="file" accept="application/json,.json" aria-label="Choose a backup file" hidden></div><p class="mut">This prototype has not been security-audited. Use fictional client data.</p><div class="row wrap" style="margin-top:12px">${btn('reset','Reset demo','btn danger')}</div>`)}
 /* drafts */
 function setDraft(plan,originId){S.draft={id:uid('dr'),originId,plan,updatedAt:Date.now()};OPEN.clear();persist()}
 function touch(){if(S.draft)S.draft.updatedAt=Date.now();persist()}
@@ -404,6 +408,8 @@ function teachingView(){const x=S.teaching;if(!x)return calendarView();const b=b
 function timerText(x){let n=Math.floor(elapsedMs(x)/1000);return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
 function historyView(){const x=byId(S.sessions,R.id);if(!x)return clientsView();const p=x.planSnapshot;return `${navBack('clientOpen','Client profile',x.clientId)}<h1>Session history</h1><p class="mut">${esc(dayStr(x.date))} · ${esc(x.time)} · ${x.actualMinutes} min</p><h2>${esc(p?p.title:'No class plan')}</h2><p class="history-details">${esc(x.notes||'')}</p>${p?p.sections.map(sec=>`<div class="sec"><h3>${esc(sec.title)}</h3>${sec.items.map(i=>`<div class="stage-row">${esc(i.ghostName||'Exercise')}<small>${esc(i.ghostEquipment||'')}</small></div>`).join('')}</div>`).join(''):''}<p class="mut">This is a saved snapshot of the completed class.</p>`}
 Object.assign(ACT,{
+  backupExport:()=>{try{const data=JSON.stringify({app:'pilates-architect',schema:SCHEMA,exportedAt:new Date().toISOString(),data:clone(S)},null,2);const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='pilates-architect-backup-'+iso(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);toast('Backup download started')}catch(e){toast('Could not export backup')}},
+  backupChoose:()=>{const input=document.getElementById('backupFile');if(input)input.click()},
  equipmentAdd:()=>{const el=document.getElementById('newEquipment'),v=el.value.trim();if(!v)return toast('Enter a name');if(S.settings.equipment.some(x=>x.toLowerCase()===v.toLowerCase()))return toast('Already in the list');S.settings.equipment.push(v);persist();settings()},
  equipmentRemove:id=>{if(S.settings.equipment.length===1)return toast('Keep at least one item');S.settings.equipment.splice(+id,1);persist();settings()},
  backClients:()=>go('clients','clients'),backCalendar:()=>go('calendar','calendar'),clientNew:()=>clientForm(''),clientEdit:id=>clientForm(id),clientOpen:id=>go('client','clients',id),
@@ -450,6 +456,7 @@ function onInput(e){const el=e.target,f=el.dataset&&el.dataset.f;if(!f)return;co
 let DRAG=null;
 function dragTarget(e){const el=document.elementFromPoint(e.clientX,e.clientY);return el&&(el.closest('[data-item]')||el.closest('[data-sec]'))}
 function boot(){document.addEventListener('click',onClick);document.addEventListener('input',onInput);
+ document.addEventListener('change',e=>{if(e.target.id!=='backupFile')return;const file=e.target.files&&e.target.files[0];e.target.value='';if(!file)return;const reader=new FileReader();reader.onerror=()=>toast('Could not read backup file');reader.onload=()=>{let data;try{data=validateBackup(JSON.parse(reader.result));if(!data.settings||!['light','dark'].includes(data.settings.theme))throw new Error('Invalid theme');data.settings.lang='en'}catch(err){toast('Invalid backup: '+(err.message||'unrecognized file'));return}ask('Import this backup? It will replace all current data in this browser, including clients and classes. Export a backup first if you want to keep them.',[['Replace data',async()=>{if(Store.mode==='memory'){toast('Import unavailable: browser storage is not accessible');return}clearTimeout(tm);tm=null;try{await Store.save(data);S=data;FORM=null;OPEN.clear();go('home','classes');toast('Backup imported')}catch(err){toast('Import failed; current data was not replaced')}}]])};reader.readAsText(file)});
  document.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('[data-grip]');if(!g)return;e.preventDefault();DRAG={id:g.dataset.grip,over:null};g.closest('.it').classList.add('drag')});
  document.addEventListener('pointermove',e=>{if(!DRAG)return;if(e.clientY<70)window.scrollBy(0,-12);else if(e.clientY>window.innerHeight-110)window.scrollBy(0,12);const x=dragTarget(e);if(DRAG.over&&DRAG.over!==x)DRAG.over.classList.remove('over');DRAG.over=x;if(x)x.classList.add('over')});
  const end=e=>{if(!DRAG)return;const x=e.type==='pointerup'&&dragTarget(e),p=S.draft&&S.draft.plan;if(x&&p){const sid=(x.closest('[data-sec]')||x).dataset.sec,s=p.sections.find(q=>q.id===sid);if(s){const i=x.dataset.item?s.items.findIndex(q=>q.id===x.dataset.item):s.items.length;moveItem(p,DRAG.id,sid,i);touch()}}DRAG=null;render()};
