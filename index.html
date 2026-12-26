@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Pilates Architect — pa.</title>
+<style>:root{--bg:#F8F6F1;--ink:#211E1A;--mut:#6B645B;--line:#E8E1D8;--card:#FFFDF9;--acc:#FF9B55;--acct:#96420E;--glass:rgba(255,253,249,.86);--danger:#A3301F}
+[data-theme=dark]{--bg:#1D1C1B;--ink:#F5F0E9;--mut:#B5ADA2;--line:#3A3632;--card:#262422;--glass:rgba(42,39,36,.88);--acct:#FFB27C;--danger:#FF9C8C}
+*{box-sizing:border-box;margin:0;padding:0}html{color-scheme:light}[data-theme=dark]{color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:300 16px/1.45 "Helvetica Neue",-apple-system,BlinkMacSystemFont,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;min-height:44px;min-width:44px;font-weight:300}
+:focus-visible{outline:2px solid var(--acct);outline-offset:2px}
+input,select,textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+textarea{min-height:76px;resize:vertical}input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--acc);flex:none}
+label{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:14px 0 5px}
+label.check{display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink);min-height:44px;margin:0}
+h1{font-weight:200;font-size:clamp(38px,10vw,58px);letter-spacing:-.035em;line-height:1.02}
+h2{font-weight:300;font-size:24px;letter-spacing:-.015em;line-height:1.2}
+h3,.eyebrow{font-weight:400;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+img{max-width:100%;display:block}
+main{max-width:1040px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 20px calc(122px + env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:18px}
+.logo{font-weight:800;font-size:28px;letter-spacing:-.07em}
+.row{display:flex;align-items:center;gap:8px}.wrap{flex-wrap:wrap}.grow{flex:1;min-width:0}.between{justify-content:space-between}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:0 18px;background:var(--card)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}.btn.acc{background:var(--acc);border-color:var(--acc);color:#211E1A}
+.btn.danger,.danger{color:var(--danger)}
+.ib{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;flex:none}
+.link{color:var(--acct);padding:0 4px}
+.sec{margin-top:36px}.sec>.row:first-child,.sec>h3{margin-bottom:6px}
+.list>*{border-bottom:1px solid var(--line)}
+.item{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:13px 0;min-height:64px}
+.item small,.mut{color:var(--mut);font-size:13px}.item small{display:block}
+.big{font-weight:200;font-size:30px;letter-spacing:-.04em;width:54px;flex:none;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0;scrollbar-width:none}
+.chip{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:0 15px;font-size:14px;flex:none}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.empty{padding:26px 0;color:var(--mut)}
+.note{border-left:2px solid var(--acc);padding:6px 0 6px 14px;font-size:14px}
+/* Classes A: the class drawn as a score */
+.score{margin-top:22px}
+.move{display:grid;grid-template-columns:56px 1fr;position:relative}
+.move .n{font-weight:200;font-size:28px;letter-spacing:-.04em;padding-top:10px}
+.move .b{border-left:1px solid var(--line);padding:12px 0 18px 18px;position:relative}
+.move .b:before{content:"";position:absolute;left:-2px;top:12px;bottom:6px;width:3px;background:var(--acc);border-radius:3px;opacity:var(--o,1)}
+/* Classes B: desk */
+.sheetpaper{background:var(--card);border:1px solid var(--line);border-radius:4px 34px 4px 4px;padding:26px 22px;margin-top:20px;box-shadow:8px 8px 0 -1px var(--bg),8px 8px 0 0 var(--line)}
+.ruler{display:flex;gap:3px;height:10px;margin:20px 0}.ruler i{background:var(--acc);border-radius:2px;min-width:4px}
+/* Classes C: index */
+.index button{display:flex;align-items:baseline;justify-content:space-between;width:100%;text-align:left;border-bottom:1px solid var(--line);padding:16px 0}
+.index b{font-weight:200;font-size:clamp(28px,8vw,46px);letter-spacing:-.03em;line-height:1.1}
+.index button[aria-pressed=true] b{text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:3px;text-underline-offset:7px}
+/* Library */
+.study{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;padding:22px;margin-top:18px;background:var(--glass)}
+.study:after{content:"";position:absolute;right:-50px;top:-60px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(255,155,85,.6),rgba(255,155,85,0) 68%);pointer-events:none}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:14px;margin-top:12px}
+.tile{text-align:left}.ph{aspect-ratio:4/3;border-radius:14px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;font-weight:200;font-size:36px;color:var(--mut);margin-bottom:6px}.ph img{width:100%;height:100%;object-fit:cover}
+details{border-bottom:1px solid var(--line)}summary{min-height:50px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none}summary:after{content:"+";color:var(--mut);font-size:22px}details[open]>summary:after{content:"−"}details>p,details>div{padding:0 0 14px;white-space:pre-line}
+/* Builder */
+.block{margin-top:28px}.block>header{display:flex;gap:6px;align-items:center;border-bottom:1px solid var(--ink)}
+.block>header input{border:0;background:none;font-size:21px;padding-left:0}.min{width:72px!important;text-align:center;flex:none}
+.it{border-bottom:1px solid var(--line);padding:6px 0;background:var(--bg)}.it.drag{opacity:.4}.over{box-shadow:0 -3px 0 var(--acc)}
+.grip{touch-action:none;cursor:grab;color:var(--mut)}
+.meter{height:3px;background:var(--line);margin-top:8px}.meter i{display:block;height:3px;background:var(--acc)}
+.bar{display:grid;grid-template-columns:120px 1fr 56px;gap:10px;align-items:center;font-size:13px;margin:7px 0}.bar span:nth-child(2){height:6px;background:var(--acc);border-radius:4px}
+.sticky{position:sticky;bottom:calc(98px + env(safe-area-inset-bottom));background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;padding:8px;margin-top:26px;z-index:4}
+/* Dock */
+nav{position:fixed;z-index:10;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(430px,calc(100% - 24px));display:grid;grid-template-columns:repeat(4,1fr);background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:30px;padding:8px 4px;box-shadow:0 10px 30px rgba(0,0,0,.1)}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px}nav i{display:flex;align-items:center;justify-content:center;width:46px;height:30px;border-radius:99px;font-style:normal}
+nav [aria-current] i{background:var(--ink);color:var(--bg)}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* Calendar */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}.cal span{font-size:11px;color:var(--mut);padding:6px 0;text-transform:uppercase}
+.day{min-height:52px;min-width:0;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.day em{font-style:normal;width:32px;height:32px;line-height:32px;border-radius:50%}.day.other{opacity:.35}.day.today em{box-shadow:inset 0 0 0 1px var(--acc)}.day[aria-pressed=true] em{background:var(--ink);color:var(--bg)}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--acc)}.nodot{width:5px;height:5px}
+.av{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none;font-size:14px}
+.next{border:1px solid var(--acc);border-radius:22px;padding:18px;margin-top:18px}
+/* Overlays */
+.veil{position:fixed;inset:0;background:rgba(20,18,16,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.panel{background:var(--bg);width:100%;max-width:580px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:16px 20px calc(24px + env(safe-area-inset-bottom))}
+#dialog .veil{z-index:40;align-items:center;padding:20px}#dialog .panel{border-radius:22px;max-width:420px}
+.flip{width:100%;min-height:300px;border:1px solid var(--line);border-radius:24px;background:var(--card);padding:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;font-size:26px;font-weight:200}.flip img{max-height:200px;border-radius:12px}
+.teach{position:fixed;inset:0;background:var(--bg);z-index:15;overflow:auto;padding:max(14px,env(safe-area-inset-top)) 22px 150px}.teach>div{max-width:820px;margin:0 auto}.teach h1{margin:14px 0}
+.clock{font-size:34px;font-weight:200;font-variant-numeric:tabular-nums}
+.tbar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center}.tbar .btn{min-height:58px;flex:1;max-width:220px}
+#toast{position:fixed;left:12px;right:12px;bottom:110px;z-index:50;display:flex;justify-content:center;pointer-events:none}#toast div{pointer-events:auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:6px 16px;min-height:44px;display:flex;align-items:center;gap:14px}#toast button{color:var(--acc)}
+@media(min-width:800px){nav{left:16px;top:50%;bottom:auto;transform:translateY(-50%);width:88px;grid-template-columns:1fr;gap:12px;padding:16px 4px}main{padding-left:132px;padding-right:36px;max-width:1180px;padding-bottom:60px}.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:start}.cols>aside .sec:first-child{margin-top:18px}.sticky{bottom:16px}.veil{align-items:center}.panel{border-radius:24px}#toast{bottom:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{nav,.noprint,#toast,.top,.sticky{display:none!important}body{background:#fff;color:#000}main{padding:0}}
+
+.block>header{flex-wrap:wrap;gap:2px}.block>header input:not(.min){flex:1 1 140px;width:auto}.tile{color:inherit}noscript p{padding:24px}
+</style></head><body>
+<noscript><p>JavaScript is off. Open this file in a browser. / JavaScript выключен: откройте файл в браузере.</p></noscript>
+<main id="main"></main><nav id="nav" aria-label="Main"></nav><div id="sheet"></div><div id="dialog"></div><div id="toast" aria-live="polite"></div>
+<script>
+/* Domain logic and storage adapter. No DOM code here. */
+const SCHEMA=1;
+const uid=p=>p+'_'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parseISO=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)};
+const addDays=(s,n)=>{const d=parseISO(s);d.setDate(d.getDate()+n);return iso(d)};
+const addMonths=(s,n)=>{const d=parseISO(s);d.setDate(1);d.setMonth(d.getMonth()+n);return iso(d)};
+/* wall-clock minutes, independent of daylight saving */
+const wall=(date,time)=>{const[y,m,d]=date.split('-').map(Number),[h,i]=time.split(':').map(Number);return Date.UTC(y,m-1,d,h,i)/60000};
+const weekStart=s=>addDays(s,-((parseISO(s).getDay()+6)%7));
+const monthDays=s=>{const a=weekStart(s.slice(0,8)+'01');return Array.from({length:42},(_,i)=>addDays(a,i))};
+const num=v=>Math.max(0,Number(v)||0);
+const secMinutes=(p,s)=>p.timingMode==='simple'?num(s.minutes):s.items.reduce((a,i)=>a+num(i.minutes),0);
+const planMinutes=p=>p.sections.reduce((a,s)=>a+secMinutes(p,s),0);
+const planItems=p=>p.sections.flatMap(s=>s.items.map(i=>({item:i,section:s})));
+const exOf=(st,i)=>st.exercises.find(e=>e.id===i.exerciseId);
+const exName=(st,i)=>(exOf(st,i)||{}).name||i.ghostName||'—';
+const variantOf=(st,i)=>{const e=exOf(st,i);return e?(e.variants.find(v=>v.id===i.variantId)||e.variants[0]):null};
+const equipOf=(st,i)=>(variantOf(st,i)||{}).equipment||i.ghostEquipment||'';
+const planEquipment=(st,p)=>[...new Set(planItems(p).map(x=>equipOf(st,x.item)).filter(Boolean))];
+function movementMap(st,p){const m={};planItems(p).forEach(({item})=>{const e=exOf(st,item);(e?e.tags:[]).forEach(t=>m[t]=(m[t]||0)+(p.timingMode==='simple'?1:num(item.minutes)))});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+const newSection=(title,minutes=0)=>({id:uid('sec'),title,minutes,items:[]});
+const newPlan=(titles,target=55)=>({id:uid('plan'),title:'',notes:'',equipmentNote:'',targetMinutes:target,timingMode:'simple',sections:titles.map(t=>newSection(t)),createdAt:Date.now(),updatedAt:Date.now()});
+const newItem=(e,variantId)=>({id:uid('it'),exerciseId:e.id,variantId:variantId||e.variants[0].id,minutes:3,repetitions:'',side:'',localSettings:'',localCues:'',notes:''});
+function duplicatePlan(p,suffix){const c=clone(p);c.id=uid('plan');c.title=p.title+suffix;c.createdAt=c.updatedAt=Date.now();c.sections.forEach(s=>{s.id=uid('sec');s.items.forEach(i=>i.id=uid('it'))});return c}
+function moveItem(p,itemId,toSec,toIndex){const t=p.sections.find(s=>s.id===toSec);if(!t)return;for(const s of p.sections){const k=s.items.findIndex(i=>i.id===itemId);if(k>=0){const it=s.items.splice(k,1)[0];if(s===t&&k<toIndex)toIndex--;t.items.splice(Math.max(0,Math.min(toIndex,t.items.length)),0,it);return}}}
+/* detached copy used by history and teaching */
+function snapshot(st,p){const c=clone(p);c.sections.forEach(s=>s.items.forEach(i=>{const e=exOf(st,i);i.ghostName=exName(st,i);i.ghostEquipment=equipOf(st,i);if(e){i.ghostSetup=e.setup;i.ghostCues=e.cues;i.ghostNotes=e.notes;i.ghostSettings=(variantOf(st,i)||{}).settings||'';i.ghostPhotoId=e.photoIds[0]||null}}));return c}
+function findOverlap(st,b){const a=wall(b.date,b.time),z=a+num(b.durationMinutes);return st.bookings.find(o=>{if(o.id===b.id||o.status==='cancelled')return false;const s=wall(o.date,o.time);return a<s+num(o.durationMinutes)&&s<z})}
+function packageStats(st,pk){const l=st.bookings.filter(b=>b.packageId===pk.id);const used=l.filter(b=>b.status==='completed').length,reserved=l.filter(b=>b.status==='scheduled').length;return{used,reserved,remaining:pk.total-used,available:pk.total-used-reserved}}
+/* one booking owns at most one history record, so a package is never charged twice */
+function setStatus(st,bookingId,status,result){const b=st.bookings.find(x=>x.id===bookingId);if(!b)return null;b.status=status;const old=st.sessions.find(s=>s.bookingId===b.id);
+ if(status!=='completed'){st.sessions=st.sessions.filter(s=>s.bookingId!==b.id);return null}
+ if(old){if(result){const{planSnapshot,...r}=result;Object.assign(old,r)}return old}
+ const p=st.plans.find(x=>x.id===b.planId),d=b.draftResult||{};
+ const s={id:uid('ses'),bookingId:b.id,clientId:b.clientId,date:b.date,time:b.time,actualMinutes:d.actualMinutes??b.durationMinutes,notes:d.notes??b.notes,completedAt:Date.now(),...(result||{})};
+ s.planSnapshot=(result&&result.planSnapshot)||d.planSnapshot||(p?snapshot(st,p):null);st.sessions.push(s);delete b.draftResult;return s}
+function finishTeaching(st,{actualMinutes,notes,confirm,today}){const t=st.teaching;if(!t)return null;const b=st.bookings.find(x=>x.id===t.bookingId);let s=null;
+ if(b){const r={actualMinutes,notes,planSnapshot:t.planSnapshot};if(confirm)s=setStatus(st,b.id,'completed',r);else b.draftResult=r}
+ else{s={id:uid('ses'),bookingId:null,clientId:null,date:today||iso(new Date()),time:'',planSnapshot:t.planSnapshot,actualMinutes,notes,completedAt:Date.now()};st.sessions.push(s)}
+ st.teaching=null;return s}
+const elapsedMs=(t,now=Date.now())=>t.elapsed+(t.state==='running'?now-t.startedAt:0);
+function deletePlan(st,id){st.plans=st.plans.filter(p=>p.id!==id);st.collections.forEach(c=>c.planIds=c.planIds.filter(x=>x!==id));st.bookings.forEach(b=>{if(b.planId===id)b.planId=null});if(st.draft&&st.draft.originId===id)st.draft.originId=null}
+const exerciseRefs=(st,id)=>st.plans.concat(st.draft?[st.draft.plan]:[]).filter(p=>planItems(p).some(x=>x.item.exerciseId===id));
+function deleteExercise(st,id){const e=st.exercises.find(x=>x.id===id);if(!e)return;exerciseRefs(st,id).forEach(p=>planItems(p).forEach(({item})=>{if(item.exerciseId===id){item.ghostName=e.name;item.ghostEquipment=(e.variants.find(v=>v.id===item.variantId)||e.variants[0]).equipment}}));st.exercises=st.exercises.filter(x=>x.id!==id);st.cards.forEach(c=>{if(c.exerciseId===id)c.exerciseId=null})}
+const LISTS=['exercises','plans','collections','decks','cards','clients','packages','bookings','sessions'];
+const IMG=/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/;
+function validateBackup(o){const bad=m=>{throw new Error(m)};
+ if(!o||o.app!=='pilates-architect')bad('Not a Pilates Architect backup');
+ if(o.schema!==SCHEMA)bad('Unsupported backup version');
+ const d=o.data;if(!d||typeof d!=='object')bad('No data');
+ LISTS.forEach(k=>{if(!Array.isArray(d[k]))bad('Missing list: '+k);const seen=new Set();d[k].forEach(r=>{if(!r||typeof r.id!=='string'||seen.has(r.id))bad('Bad or duplicate id in '+k);seen.add(r.id)})});
+ /* ids end up in HTML attributes: allow safe characters only */
+ (function walk(v,k){if(v&&typeof v==='object')Object.entries(v).forEach(([kk,x])=>walk(x,Array.isArray(v)?k:kk));else if(/(^id|Id|Ids)$/.test(k||'')&&v!=null&&v!==''&&!/^[\w-]{1,80}$/.test(v))bad('Unsafe id')})(d);
+ const has=(k,id)=>d[k].some(r=>r.id===id);
+ if(!d.settings||!Array.isArray(d.settings.equipment)||!d.assets||!d.dayNotes||!d.studyStatus)bad('Missing settings');
+ d.exercises.forEach(e=>{if(typeof e.name!=='string'||!Array.isArray(e.variants)||!e.variants.length||!Array.isArray(e.tags)||!Array.isArray(e.muscles)||!Array.isArray(e.photoIds))bad('Broken exercise')});
+ const plan=p=>{if(!p||!Array.isArray(p.sections)||p.sections.some(s=>!Array.isArray(s.items)))bad('Broken class plan')};
+ d.plans.forEach(plan);if(d.draft)plan(d.draft.plan);if(d.teaching)plan(d.teaching.planSnapshot);d.sessions.forEach(s=>{if(s.planSnapshot)plan(s.planSnapshot)});
+ d.collections.forEach(c=>{if(!Array.isArray(c.planIds)||c.planIds.some(i=>!has('plans',i)))bad('Collection points to a missing class')});
+ d.cards.forEach(c=>{if(!has('decks',c.deckId))bad('Card without a deck')});
+ d.packages.forEach(p=>{if(!has('clients',p.clientId)||typeof p.total!=='number')bad('Broken package')});
+ d.bookings.forEach(b=>{if(!has('clients',b.clientId)||!/^\d{4}-\d\d-\d\d$/.test(b.date)||!/^\d\d:\d\d$/.test(b.time)||!(b.durationMinutes>0))bad('Broken booking');if(b.planId&&!has('plans',b.planId))bad('Booking points to a missing class');if(b.packageId&&!has('packages',b.packageId))bad('Booking points to a missing package')});
+ Object.values(d.assets).forEach(a=>{if(!a||!IMG.test(a.data))bad('Unsafe image')});
+ return d}
+const Store={mode:'memory',db:null,
+ async open(){try{this.db=await new Promise((ok,no)=>{const r=indexedDB.open('pilates-architect',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);setTimeout(()=>no(new Error('timeout')),3000)});this.mode='idb'}
+  catch(e){try{localStorage.setItem('pa_probe','1');this.mode='local'}catch(_){this.mode='memory'}}},
+ async load(key='state'){if(this.mode==='idb')return new Promise((ok,no)=>{const r=this.db.transaction('kv').objectStore('kv').get(key);r.onsuccess=()=>ok(r.result||null);r.onerror=()=>no(r.error)});if(this.mode==='local'){const s=localStorage.getItem('pa_'+key);return s?JSON.parse(s):null}return null},
+ async save(st,key='state'){if(this.mode==='idb')return new Promise((ok,no)=>{const x=this.db.transaction('kv','readwrite');x.objectStore('kv').put(clone(st),key);x.oncomplete=ok;x.onerror=x.onabort=()=>no(x.error)});if(this.mode==='local')localStorage.setItem('pa_'+key,JSON.stringify(st))}};
+
+const RU={"Classes": "Занятия", "Library": "Библиотека", "Clients": "Клиенты", "Calendar": "Календарь", "Create class": "Создать занятие", "Continue draft": "Продолжить черновик", "Draft": "Черновик", "Last saved class": "Последняя сохранённая программа", "Saved classes": "Сохранённые программы", "Collections": "Коллекции", "Search classes, exercises, equipment": "Поиск: программы, упражнения, оборудование", "No classes yet. Create your first one.": "Программ пока нет. Создайте первую.", "Nothing found": "Ничего не найдено", "All": "Все", "New collection": "Новая коллекция", "Name": "Название", "Rename": "Переименовать", "Delete": "Удалить", "Delete collection? Classes stay.": "Удалить коллекцию? Программы останутся.", "min": "мин", "exercises": "упражнений", "sections": "секций", "Untitled class": "Занятие без названия", "Score": "Партитура", "Desk": "Рабочий стол", "Index": "Указатель", "Teach": "Провести", "Edit": "Изменить", "Schedule": "Назначить", "Duplicate": "Дублировать", "Print / PDF": "Печать / PDF", " (copy)": " (копия)", "Delete this class? History keeps its own copy.": "Удалить программу? В истории останется её копия.", "Back": "Назад", "Close": "Закрыть", "Save": "Сохранить", "Cancel": "Отмена", "Save plan": "Сохранить программу", "Title": "Название", "Notes": "Заметки", "Target, min": "Цель, мин", "Simple": "Простой", "Detailed": "Детальный", "Minutes per section": "Минуты по секциям", "Minutes per exercise": "Минуты по упражнениям", "left": "осталось", "over": "сверх цели", "Equipment": "Оборудование", "Extra equipment": "Дополнительное оборудование", "Add exercise": "Добавить упражнение", "Add section": "Добавить секцию", "Section": "Секция", "New section": "Новая секция", "Delete section and its exercises?": "Удалить секцию вместе с упражнениями?", "Move up": "Выше", "Move down": "Ниже", "Drag": "Перетащить", "Details": "Подробности", "Remove": "Убрать", "Removed": "Убрано", "Undo": "Вернуть", "Minutes": "Минуты", "Repetitions": "Повторения", "Side": "Сторона", "Variant": "Вариант", "Equipment settings": "Настройки оборудования", "Cues": "Подсказки", "Movement map": "Карта движений", "by exercise count": "по числу упражнений", "by minutes": "по минутам", "Planning aid from your own tags, not a body assessment.": "Помощь в планировании по вашим тегам, а не оценка тела.", "Draft saves automatically": "Черновик сохраняется сам", "Discard draft": "Удалить черновик", "Discard the draft? This cannot be undone.": "Удалить черновик? Это необратимо.", "You already have a draft": "У вас уже есть черновик", "Continue it": "Продолжить его", "Replace it": "Заменить", "Add a title first": "Сначала добавьте название", "Saved": "Сохранено", "Warm up": "Разминка", "Main work": "Основная часть", "Cool down": "Заминка", "Choose a class": "Выберите программу", "New exercise": "Новое упражнение", "Setup": "Исходное положение", "Movement": "Движение", "Muscle focus": "Мышечный фокус", "Breathing": "Дыхание", "Movement tags, comma separated": "Теги движений через запятую", "Muscles, comma separated": "Мышцы через запятую", "Level": "Уровень", "Beginner": "Начальный", "Intermediate": "Средний", "Advanced": "Продвинутый", "Photos": "Фото", "Photo description": "Описание фото", "Choose at least one equipment": "Выберите хотя бы одно оборудование", "Enter a name": "Введите название", "Search exercises": "Поиск упражнений", "Exercises": "Упражнения", "Any level": "Любой уровень", "With photo": "С фото", "Favorites": "Избранное", "A–Z": "А–Я", "Recent": "Недавние", "List": "Список", "Gallery": "Галерея", "Favorite": "В избранное", "Add to plan": "Добавить в программу", "Used in": "Используется в", "Delete exercise? Saved classes keep its name only.": "Удалить упражнение? В программах останется только название.", "Added": "Добавлено", "Study Cards": "Учебные карточки", "Study": "Учить", "Manage": "Управлять", "Deck": "Колода", "All decks": "Все колоды", "Mode": "Режим", "Question → answer": "Вопрос → ответ", "Photo → name": "Фото → название", "Muscle focus quiz": "Вопросы по мышцам", "Shuffle": "Перемешать", "Only Review later": "Только сложные", "Type my answer first": "Сначала писать свой ответ", "Your answer": "Ваш ответ", "Start": "Начать", "Flip": "Перевернуть", "Know": "Знаю", "Review later": "Повторить позже", "No cards for this choice": "Нет карточек для этого выбора", "Session complete": "Сессия завершена", "Repeat hard ones": "Повторить сложные", "Again": "Ещё раз", "known": "знаю", "to review": "повторить", "Which muscles are the focus of": "Какие мышцы в фокусе:", "New card": "Новая карточка", "Edit card": "Карточка", "Question": "Вопрос", "Answer": "Ответ", "Question image": "Изображение вопроса", "Answer image": "Изображение ответа", "Linked exercise": "Связанное упражнение", "None": "Нет", "New deck": "Новая колода", "Delete deck and its cards?": "Удалить колоду и её карточки?", "Delete card?": "Удалить карточку?", "Reset progress": "Сбросить прогресс", "Reset all study progress?": "Сбросить весь прогресс обучения?", "Fill in question and answer (text or image)": "Заполните вопрос и ответ (текст или фото)", "Next session": "Ближайшее занятие", "No upcoming sessions": "Нет запланированных занятий", "Add client": "Добавить клиента", "Search clients": "Поиск клиентов", "Client": "Клиент", "Alias": "Имя или псевдоним", "Goals": "Цели", "Use fictional data only. This prototype is not protected storage for real client records.": "Только вымышленные данные. Прототип не является защищённым хранилищем для реальных клиентов.", "Delete client with all bookings, packages and history?": "Удалить клиента со всеми записями, пакетами и историей?", "Packages": "Пакеты", "New package": "Новый пакет", "Sessions in package": "Занятий в пакете", "Start date": "Начало", "End date": "Окончание", "Status": "Статус", "active": "активен", "closed": "закрыт", "used": "использовано", "reserved": "запланировано", "remaining": "остаток", "History": "История", "No history yet": "Истории пока нет", "Delete package? Bookings stay without it.": "Удалить пакет? Записи останутся без него.", "Book session": "Записать на занятие", "Date": "Дата", "Time": "Время", "Duration, min": "Длительность, мин", "Class plan": "Программа", "Package": "Пакет", "Overlaps with": "Пересекается с", "No sessions left in this package": "В пакете не осталось свободных занятий", "Choose a client": "Выберите клиента", "Fill in date, time and duration": "Укажите дату, время и длительность", "Month": "Месяц", "Week": "Неделя", "Today": "Сегодня", "Day note": "Заметка дня", "No sessions this day": "В этот день занятий нет", "scheduled": "запланировано", "completed": "проведено", "cancelled": "отменено", "Open client": "Профиль клиента", "Reschedule": "Перенести", "Delete booking and its history?": "Удалить запись и её историю?", "Previous": "Предыдущий", "Next": "Следующий", "Pause": "Пауза", "Resume": "Продолжить", "Finish": "Завершить", "Exit": "Выйти", "Up next": "Дальше", "Last exercise": "Последнее упражнение", "Session paused. Attendance is not marked.": "Занятие на паузе. Посещение не отмечено.", "Resume session": "Вернуться к занятию", "No exercises: timer only": "Без упражнений: только таймер", "Finish session": "Итог занятия", "Actual minutes": "Фактические минуты", "Confirm attendance and mark completed": "Подтвердить посещение и отметить проведённым", "Another session is already open. Finish it or discard it first.": "Уже открыто другое занятие. Завершите или сбросьте его.", "Discard session": "Сбросить занятие", "Class history": "История проведения", "Delete this history record?": "Удалить запись истории?", "Settings": "Настройки", "Theme": "Тема", "Light": "Светлая", "Dark": "Тёмная", "Language": "Язык", "Classes layout": "Вид главной Classes", "Equipment list, one per line": "Список оборудования, по одному в строке", "Backup": "Резервная копия", "Export JSON": "Экспорт JSON", "Import JSON": "Импорт JSON", "The file is not encrypted.": "Файл не зашифрован.", "Import and replace": "Импортировать и заменить", "Current data will be replaced. A copy is kept for restore.": "Текущие данные будут заменены. Копия сохранится для отката.", "now": "сейчас", "in file": "в файле", "Restore previous data": "Вернуть прежние данные", "Reset demo": "Сбросить демо", "Erase everything": "Стереть всё", "Are you sure? This replaces all data.": "Уверены? Все данные будут заменены.", "File rejected": "Файл отклонён", "Data restored": "Данные восстановлены", "Discard unsaved changes?": "Отменить несохранённые изменения?", "Discard": "Не сохранять", "Keep editing": "Продолжить", "Yes": "Да", "Storage is unavailable here: data will be lost on reload. Export a backup.": "Хранилище здесь недоступно: данные пропадут при перезагрузке. Сделайте резервную копию.", "Could not save. Export a backup now.": "Не удалось сохранить. Сделайте резервную копию.", "Could not read this image": "Не удалось прочитать изображение", "classes": "программ", "cards": "карточек", "clients": "клиентов", "bookings": "записей"};
+
+const DEMO_IMG='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAFoCAIAAABIUN0GAAAHDElEQVR42u3dMW7bSBSAYUngSXyAIEW6nM2Vz+ZOhaADpFSphhdIIcAgTJGmOOQMh+/7sNgiWU4cijs/n2TJx/Z+OwAAeZ2cAgAQYAAQYABAgAFAgAEAAQYAAQYABBgABBgAEGAAEGAAEGAAQIABQIABAAEGAAEGAAQYAAQYABBgABBgABBgAECAAUCAAQABBgABBgAEGAAEGAAQYAAQYAAQYABAgAFAgAEAAQYAAQYABBgABBgAEGAAEGAAEGAAQIABQIABAAEGAAEGAAQYAAQYABBgABBgABBgAECAAUCAAQABBgABBgAEGAAEGAAQYAAQYAAQYABAgAFAgAEAAQYAAQYABBgABBgAEGAAEGAAEGAAQIABQIABAAEGAAEGAAQYAAQYABBgABBgABBgAECAAUCAAQABBgABBgAEGAAEGAAQYAAQYAAQYABAgAFAgAEAAQYAAQYABBgABBgAEGAAEGAAQIABQIABQIABAAEGAAEGAAQYAAQYABBgABBgAECAAUCAAUCAAQABBgABBgASNdH+wr9+/yn1R18vZxccACZgABBgABBgAECAAUCAAQABBgABBgAmObb3m7Mwrv/WYe/oBcAEDAACDAAIMAAIMAAgwAAgwAAgwACAAAOAAAMAAgwAAgwACDAACDAAIMAAIMAAsIb+z5PdjsbDA0CEBm/tR7mbgAHY//i7tfoKMAAIMADEGH8FGAAEGABijL8CDAACDAAxxl8BBoAyfBAHsM/R59XpJ+VYjL8CDNh2v//ij7twyrEwm6eggX3WN8PvYvwVYAAwAQOUG3+vl/PjnymDbMqxGH8FGLDnPtl2f+xoyrEgwACDQ8/0MSjlWIy/AgwAJmCADQw93V/v/vcpx2L8FWAAMAEDgPFXgAFAgAHA+CvAACDAABBt/BVgoGJT3iY0tEenHAsCDIDxt9bbIwEGdrgjj4+2yx4LAgyEM/JTE0Z+1kL6sRh/0zUeSKD2Bo+0c3yPTjkWTMAAGH8FGKDEEFzkdyGFp6BxE03cx/rR18e/ve5r/BVgUF/yXQlfm7jikpmnoFFfXA8YfwUY7La4KojBU9DE3Wf/vf91TiJ7+/jsXhuegjb+moAhB/XFNYAAA0Cs8VeAAUCAASDG+CvAACDAABBj/BVgABBgAIgx/gowAAgwAMQYfwUYAAQYAGKMvwIMAAIMADHGXwEGAAEGwPgbY/wVYAAQYACMvzHGXwEGAAGGjN4+Pp0E14CTYPwtqPGQE8f1cu7+H27/JdR2jwkY7LO4Kog+/gowdltcD64Hyji299vObp0AcOckwNILgAw/UfdT0OoLEFnVFTg57wBogQCrLwAhirCf9wH7VkYAxTUB5z716gsQR3/PrzHJp10+EgBEa7AAAwACDAACDAAIMAAIMAAIMAAgwNVY741oj5WtX2p9AAHeen3XaEB3ZevnXx9AgOuYfZdtQH816+dcH0CAN+3bZ7Is1YChdayfZ32A9Rzb+63qcfOwpQ8kW/BDqp8uZf1s6wNaYAKueA6ePYoNhcT6edYHMAHXeteT8hVOOdb6660PaIEJeD+j8PQ5bOL1ZP2V1gcQ4IgNfuluzvqLrw8gwBEbPOO5FOuv9DwEgABHafDsVzKsr8FApXwTVoEvuPs1L/LOGevPXh+ol2/C4uU57DD8uYnzLiDrz1sfwAQc5a5nZN9f5G9h/X3fLwMmYBYbhZe9bqz/0vrmYECAQzd42bs2609f3wQMCHDEBg99eqL1c64PUIrXgAGokteAAQABBgABzsP3sgJEs4Odv8oA+1wFAPUd78L2Ne6GAMAEPH8IBiCmSotwcsYB0AIB1mAAQlSgyg/i6PMCMID0CnAdkTY9A9ifC/JBHAAgwAAgwACAAAOAAAMAAgwAAgwACDAACDAAIMAAIMAAIMAAgAADgAADAAIMAAIMAAgwAAgwACDAACDAACDAAIAAA4AAAwACDAACDAAIMAAIMAAgwAAgwAAgwACAAAOAAAMAAgwAAgwACDAACDAAIMAAIMAAIMAAgAADgAADAAIMAAIMAAgwAAgwACDAACDAACDAAIAAA4AAAwACDAACDAAIMAAIMADQd2zvN2cBAEzAACDAAIAAA4AAAwACDAACDAAIMAAIMAAIsFMAAAIMAAIMAAgwAAgwACDAACDAAIAAA4AAAwACDAACDAACDAAIMAAIMAAgwAAgwACAAAOAAAMAAgwAAgwAAgwACDAACDAAIMAAIMAAgAADgAADAAIMAAIMAAIMAAgwAAgwACDAACDAAIAAA4AAAwACDAACDAACDAAIMAAIMAAgwAAgwACAAAOAAAMAAgwAAgwAAgwACDAACDAAIMAAIMAAgAADgAADAAIMAAIMAAIMAAgwAAgwACDAACDAAIAAA4AAAwACDAACDABx/Qdsmub9CY8NDgAAAABJRU5ErkJggg==';
+/* Fictional demo data only. */
+const DEFAULT_EQUIPMENT=['Mat','Reformer','Cadillac','Wunda Chair','Spine Corrector'];
+function emptyState(){return{exercises:[],plans:[],draft:null,collections:[],decks:[],cards:[],studyStatus:{},clients:[],packages:[],bookings:[],sessions:[],dayNotes:{},teaching:null,assets:{},settings:{theme:'light',lang:'en',layout:'score',equipment:DEFAULT_EQUIPMENT.slice(),exView:'list'}}}
+function seed(today){const st=emptyState();
+ const ex=(id,name,eq,level,setup,movement,muscles,breathing,cues,tags,fav)=>st.exercises.push({id,name,variants:eq.map((e,i)=>({id:id+'_v'+i,equipment:e,settings:''})),level,setup,movement,muscles,breathing,cues,notes:'',tags,favorite:!!fav,photoIds:[],createdAt:Date.now(),updatedAt:Date.now()});
+ ex('ex_breath','Constructive rest breathing',['Mat'],'Beginner','Lie on your back, knees bent, feet on the floor.','Breathe wide into the ribs and settle the weight of the body.',['Diaphragm'],'Inhale through the nose, long exhale.','Soft jaw. Heavy shoulders.',['Breath'],true);
+ ex('ex_curl','Pelvic curl',['Mat','Reformer'],'Beginner','Supine, feet hip-width apart.','Peel the spine up bone by bone, then lower.',['Hamstrings','Glutes','Abdominals'],'Exhale to curl up, inhale at the top.','Roll, do not lift. Even feet.',['Spinal flexion','Hip extension'],true);
+ ex('ex_foot','Footwork',['Reformer','Wunda Chair','Cadillac'],'Beginner','Feet on the bar or pedal, pelvis steady.','Press away and return with control.',['Quadriceps','Glutes','Calves'],'Exhale to press.','Knees track over toes.',['Lower body'],true);
+ ex('ex_dead','Dead bug',['Mat'],'Intermediate','Supine, arms to the ceiling, legs in tabletop.','Reach opposite arm and leg away, then return.',['Abdominals','Hip flexors'],'Exhale as limbs reach.','Ribs stay quiet.',['Core stability']);
+ ex('ex_side','Side-lying leg lift',['Mat'],'Beginner','Side-lying, long line from head to heels.','Lift and lower the top leg.',['Glutes'],'Exhale to lift.','Hips stacked.',['Lateral','Lower body']);
+ ex('ex_swan','Swan preparation',['Mat','Spine Corrector'],'Intermediate','Prone, hands under shoulders.','Lengthen forward and up into gentle extension.',['Back extensors'],'Inhale to rise.','Length before height.',['Spinal extension']);
+ ex('ex_arms','Arm arcs',['Reformer','Cadillac'],'Beginner','Supine, straps in hands.','Draw arcs with straight arms.',['Latissimus dorsi','Abdominals'],'Exhale as arms press down.','Wide collarbones.',['Upper body','Core stability']);
+ ex('ex_roll','Standing roll down',['Mat'],'Beginner','Stand with soft knees.','Roll the spine down and restack it.',['Back extensors','Hamstrings'],'Exhale to roll down.','Head is heavy.',['Spinal flexion','Cool down']);
+ const item=(e,min,v=0)=>({...newItem(st.exercises.find(x=>x.id===e),e+'_v'+v),minutes:min});
+ const plan=(id,title,target,mode,secs,notes='')=>st.plans.push({id,title,notes,equipmentNote:'',targetMinutes:target,timingMode:mode,sections:secs.map(([t,m,items],i)=>({id:id+'_s'+i,title:t,minutes:m,items})),createdAt:Date.now(),updatedAt:Date.now()-st.plans.length*86400000});
+ plan('plan_found','Foundations: breath and spine',55,'simple',[['Warm up',10,[item('ex_breath',4),item('ex_curl',6)]],['Main work',35,[item('ex_dead',10),item('ex_side',12),item('ex_swan',13)]],['Cool down',10,[item('ex_roll',10)]]],'Slow tempo, fewer repetitions.');
+ plan('plan_ref','Reformer flow',50,'detailed',[['Warm up',0,[item('ex_foot',12),item('ex_curl',6,1)]],['Main work',0,[item('ex_arms',14),item('ex_foot',12)]],['Cool down',0,[item('ex_roll',6)]]]);
+ plan('plan_short','Lunch break mat',30,'simple',[['Warm up',5,[item('ex_breath',5)]],['Main work',20,[item('ex_dead',8),item('ex_side',8)]],['Cool down',5,[item('ex_roll',5)]]]);
+ st.collections=[{id:'col_beg',name:'First lessons',planIds:['plan_found','plan_short']},{id:'col_ref',name:'Reformer',planIds:['plan_ref']}];
+ st.decks=[{id:'dk_anat',name:'Anatomy'},{id:'dk_eq',name:'Equipment'},{id:'dk_term',name:'Terminology'}];
+ const card=(id,deckId,question,answer,q=null)=>st.cards.push({id,deckId,question,answer,questionImageId:q,answerImageId:null,exerciseId:null,updatedAt:Date.now()});
+ st.assets.as_demo={data:DEMO_IMG,alt:'Line drawing of a carriage apparatus with springs'};
+ card('c1','dk_eq','Name this apparatus','Reformer','as_demo');
+ card('c2','dk_anat','Main breathing muscle?','The diaphragm');
+ card('c3','dk_term','What does “supine” mean?','Lying on the back');
+ card('c4','dk_term','What does “prone” mean?','Lying face down');
+ card('c5','dk_anat','Which muscle group bends the knee?','Hamstrings');
+ st.clients=[{id:'cl_nora',alias:'Nora (demo)',goals:'Move with more ease',notes:'Fictional profile.',createdAt:Date.now()},{id:'cl_ilo',alias:'Ilo (demo)',goals:'Learn reformer basics',notes:'Fictional profile.',createdAt:Date.now()},{id:'cl_sam',alias:'Sam (demo)',goals:'Weekly mat practice',notes:'',createdAt:Date.now()}];
+ st.packages=[{id:'pk_1',clientId:'cl_nora',title:'8 sessions',total:8,startDate:addDays(today,-30),endDate:'',status:'active'},{id:'pk_2',clientId:'cl_ilo',title:'4 sessions',total:4,startDate:addDays(today,-10),endDate:'',status:'active'}];
+ const bk=(id,clientId,off,time,planId,packageId,dur,status='scheduled')=>st.bookings.push({id,clientId,date:addDays(today,off),time,planId,packageId,durationMinutes:dur,status:'scheduled',notes:''})&&status!=='scheduled'&&setStatus(st,id,status);
+ bk('bk_old','cl_nora',-7,'10:00','plan_found','pk_1',55,'completed');
+ bk('bk_1','cl_nora',1,'10:00','plan_found','pk_1',55);
+ bk('bk_2','cl_ilo',2,'17:30','plan_ref','pk_2',50);
+ bk('bk_3','cl_sam',4,'09:00',null,null,45);
+ return st}
+
+/* UI: views */
+const $=s=>document.querySelector(s);
+let S,R={tab:'classes',view:'home',id:null},Q='',F={q:'',eq:'',lv:'',sort:'recent',fav:false,photo:false},OPEN=new Set(),PICK=null,PQ='',FORM=null,IX=null,UNDO=null,ASK=[],tm=null,tt=null;
+Object.assign(RU,{"Open":"Открыть","Study Cards":"Учебные карточки","Coming in stage 3":"Появятся на этапе 3","Coming in stage 2":"Этот раздел появится на этапе 2","Clients, packages, booking, Teaching Mode and history are not built yet.":"Клиенты, пакеты, запись, режим преподавания и история пока не сделаны.","One photo per exercise":"Одно фото на упражнение","Remove photo":"Убрать фото","Saved class":"Сохранённая программа","cards":"карточек"});
+const t=k=>S&&S.settings.lang==='ru'?RU[k]||k:k;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ICON={classes:'<path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/>',library:'<path d="M5 4v16M9 4v16M13 5l5 14"/>',clients:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/>',calendar:'<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>',gear:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',back:'<path d="M15 5l-7 7 7 7"/>',up:'<path d="M6 15l6-6 6 6"/>',down:'<path d="M6 9l6 6 6-6"/>',close:'<path d="M6 6l12 12M18 6L6 18"/>',grip:'<path d="M5 9h14M5 15h14"/>',more:'<path d="M5 12h.01M12 12h.01M19 12h.01"/>',heart:'<path d="M12 20C-4 9 7-1 12 7c5-8 16 2 0 13z"/>'};
+const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
+const btn=(a,l,c='btn',x='')=>`<button type="button" class="${c}" data-a="${a}" ${x}>${l}</button>`;
+const ib=(a,i,l,x='')=>btn(a,ic(i),'ib',`aria-label="${esc(t(l))}" title="${esc(t(l))}" ${x}`);
+const field=(l,f,v,x='')=>`<label>${esc(t(l))}<input data-f="${f}" value="${esc(v)}" ${x}></label>`;
+const area=(l,f,v,x='')=>`<label>${esc(t(l))}<textarea data-f="${f}" ${x}>${esc(v)}</textarea></label>`;
+const opts=(l,v)=>l.map(([k,n])=>`<option value="${esc(k)}" ${k===v?'selected':''}>${esc(n)}</option>`).join('');
+const planTitle=p=>esc(p.title||t('Untitled class'));
+const meta=p=>`${planMinutes(p)} ${t('min')} · ${planItems(p).length} ${t('exercises')} · ${p.sections.length} ${t('sections')}`;
+function persist(){clearTimeout(tm);tm=setTimeout(flush,250)}
+function flush(){clearTimeout(tm);tm=null;return Store.save(S).catch(()=>toast(t('Could not save. Export a backup now.')))}
+function toast(m,undo){UNDO=undo||null;$('#toast').innerHTML=`<div role="status">${esc(m)}${undo?btn('undo',t('Undo'),''):''}</div>`;clearTimeout(tt);tt=setTimeout(()=>$('#toast').innerHTML='',4500)}
+function ask(m,choices){ASK=choices;$('#dialog').innerHTML=`<div class="veil"><div class="panel" role="alertdialog" aria-modal="true"><p>${esc(m)}</p><div class="row wrap" style="margin-top:16px">${choices.map((c,i)=>btn('ask',esc(c[0]),'btn'+(i?'':' pri'),`data-i="${i}"`)).join('')}${btn('askx',t('Cancel'))}</div></div></div>`}
+function sheet(html){$('#sheet').innerHTML=html?`<div class="veil"><div class="panel" role="dialog" aria-modal="true"><div class="row between"><span></span>${ib('closeSheet','close','Close')}</div>${html}</div></div>`:''}
+function render(){const d=document.documentElement;d.dataset.theme=S.settings.theme;d.lang=S.settings.lang;
+ $('#nav').innerHTML=[['classes','Classes'],['library','Library'],['clients','Clients'],['calendar','Calendar']].map(([k,n])=>`<button type="button" data-a="tab" data-id="${k}" ${R.tab===k?'aria-current="page"':''}><i>${ic(k)}</i>${t(n)}</button>`).join('');
+ const V={home,plan:planView,builder,library,exform,soon};
+ $('#main').innerHTML=`<header class="top"><span class="logo" title="Pilates Architect">pa.</span>${ib('settings','gear','Settings')}</header>`+(Store.mode==='memory'?`<p class="note">${t('Storage is unavailable here: data will be lost on reload. Export a backup.')}</p>`:'')+V[R.view]()}
+function go(view,tab,id=null){R={view,tab:tab||R.tab,id};sheet('');PICK=null;render();if(window.scrollTo)window.scrollTo(0,0)}
+/* Classes */
+const score=p=>`<div class="score">${p.sections.map((s,k)=>`<div class="move"><span class="n">${secMinutes(p,s)}</span><div class="b" style="--o:${k%2?.45:1}"><h3>${esc(s.title)}</h3>${s.items.map(i=>`<div>${esc(exName(S,i))}</div>`).join('')||'<span class="mut">—</span>'}</div></div>`).join('')}</div>`;
+const actions=p=>`<div class="row wrap" style="margin-top:14px">${btn('openPlan',t('Open'),'btn pri',`data-id="${p.id}"`)}${btn('editPlan',t('Edit'),'btn',`data-id="${p.id}"`)}</div>`;
+function home(){const saved=[...S.plans].sort((a,b)=>b.updatedAt-a.updatedAt),last=saved[0],d=S.draft,L=S.settings.layout;
+ let h=`<div class="row between wrap"><h1>${t('Classes')}</h1>${btn('create','+ '+t('Create class'),'btn pri')}</div>`;
+ if(d)h+=`<button type="button" class="item" data-a="resume" style="border-bottom:1px solid var(--acc);margin-top:14px"><span class="grow"><span class="eyebrow">${t('Continue draft')}</span><small>${planTitle(d.plan)} · ${meta(d.plan)}</small></span>→</button>`;
+ if(!last)h+=`<p class="empty">${t('No classes yet. Create your first one.')}</p>`;
+ else if(L==='desk')h+=`<div class="sheetpaper"><h3>${t('Last saved class')}</h3><h2>${planTitle(last)}</h2><div class="ruler">${last.sections.map((s,k)=>`<i style="flex:${secMinutes(last,s)||1};opacity:${k%2?.45:1}"></i>`).join('')}</div>${last.sections.map(s=>`<div class="row between"><span>${esc(s.title)}</span><span class="mut">${secMinutes(last,s)} ${t('min')}</span></div>`).join('')}<p class="mut" style="margin-top:10px">${meta(last)}</p>${actions(last)}</div>`;
+ else if(L==='index'){const p=saved.find(x=>x.id===IX)||last;h+=`<div class="index sec">${saved.slice(0,6).map(x=>`<button type="button" data-a="pickIndex" data-id="${x.id}" aria-pressed="${x===p}"><b>${planTitle(x)}</b><span class="mut">${planMinutes(x)}′</span></button>`).join('')}</div>${score(p)}${actions(p)}`}
+ else h+=`<div class="sec"><h3>${t('Last saved class')}</h3><h2>${planTitle(last)}</h2><p class="mut">${meta(last)}</p></div>${score(last)}${actions(last)}`;
+ h+=`<div class="sec"><h3>${t('Saved classes')}</h3><input type="search" data-f="q" value="${esc(Q)}" placeholder="${t('Search classes, exercises, equipment')}" aria-label="${t('Search classes, exercises, equipment')}"><div id="results" class="list">${results()}</div></div>`;
+ return h+`<div class="sec"><h3>${t('Classes layout')}</h3><div class="row wrap">${[['score','Score'],['desk','Desk'],['index','Index']].map(([k,n])=>btn('layout',t(n),'chip',`data-id="${k}" aria-pressed="${L===k}"`)).join('')}</div></div>`}
+function results(){const q=Q.trim().toLowerCase();const l=S.plans.filter(p=>!q||[p.title,p.notes,p.equipmentNote,...planEquipment(S,p),...planItems(p).map(x=>exName(S,x.item)),...S.collections.filter(c=>c.planIds.includes(p.id)).map(c=>c.name)].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.updatedAt-a.updatedAt);
+ return l.map(p=>`<button type="button" class="item" data-a="openPlan" data-id="${p.id}"><span class="big">${planMinutes(p)}</span><span class="grow">${planTitle(p)}<small>${esc(planEquipment(S,p).join(' · '))}</small></span></button>`).join('')||`<p class="empty">${t('Nothing found')}</p>`}
+function planView(){const p=S.plans.find(x=>x.id===R.id);if(!p)return home();const id=`data-id="${p.id}"`;
+ return `<div class="row noprint">${ib('home','back','Back')}<span class="eyebrow">${t('Saved class')}</span></div><h1>${planTitle(p)}</h1><p class="mut">${meta(p)}</p><p class="mut">${esc([...planEquipment(S,p),p.equipmentNote].filter(Boolean).join(' · '))}</p><p style="white-space:pre-line;margin-top:10px">${esc(p.notes)}</p>
+ <div class="row wrap noprint" style="margin-top:14px">${btn('editPlan',t('Edit'),'btn pri',id)}${btn('dupPlan',t('Duplicate'),'btn',id)}${btn('print',t('Print / PDF'))}${btn('delPlan',t('Delete'),'btn danger',id)}</div>
+ ${p.sections.map(s=>`<div class="sec"><div class="row between"><h3>${esc(s.title)}</h3><span class="mut">${secMinutes(p,s)} ${t('min')}</span></div><div class="list">${s.items.map(i=>`<div class="item"><span class="grow">${esc(exName(S,i))}<small>${esc([equipOf(S,i),p.timingMode==='detailed'?i.minutes+' '+t('min'):'',i.repetitions&&t('Repetitions')+': '+i.repetitions,i.side,i.localSettings,i.localCues,i.notes].filter(Boolean).join(' · '))}</small></span></div>`).join('')}</div></div>`).join('')}`}
+/* Builder */
+function totals(p){const m=planMinutes(p),d=p.targetMinutes-m;return `<div class="row between"><span><span class="big" style="width:auto">${m}</span> / ${num(p.targetMinutes)} ${t('min')}</span><span class="${d<0?'danger':'mut'}">${Math.abs(d)} ${t('min')} ${t(d<0?'over':'left')}</span></div><div class="meter"><i style="width:${Math.min(100,m/(p.targetMinutes||1)*100)}%"></i></div>`}
+function mmap(p){const m=movementMap(S,p);if(!m.length)return '';const top=m[0][1]||1;return `<div class="sec"><h3>${t('Movement map')} · ${t(p.timingMode==='simple'?'by exercise count':'by minutes')}</h3>${m.map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><span style="width:${v/top*100}%"></span><span class="mut">${v}</span></div>`).join('')}<p class="mut">${t('Planning aid from your own tags, not a body assessment.')}</p></div>`}
+function itemRow(p,i){const id=`data-id="${i.id}"`,e=exOf(S,i),o=OPEN.has(i.id);
+ return `<div class="it" data-item="${i.id}"><div class="row"><span class="ib grip" data-grip="${i.id}" title="${t('Drag')}" aria-hidden="true">${ic('grip')}</span><span class="grow">${esc(exName(S,i))}<small class="mut" style="display:block">${esc(equipOf(S,i))}</small></span>${p.timingMode==='detailed'?`<input class="min" type="number" inputmode="numeric" min="0" data-f="it.minutes" ${id} value="${esc(i.minutes)}" aria-label="${t('Minutes')}">`:''}${ib('itOpen','more','Details',id+` aria-expanded="${o}"`)}</div>
+ ${o?`<div style="padding:0 0 12px">${e?`<label>${t('Variant')}<select data-f="it.variantId" ${id}>${opts(e.variants.map(v=>[v.id,v.equipment]),i.variantId)}</select></label>`:''}${field('Repetitions','it.repetitions',i.repetitions,id)}${field('Side','it.side',i.side,id)}${field('Equipment settings','it.localSettings',i.localSettings,id)}${area('Cues','it.localCues',i.localCues,id)}${area('Notes','it.notes',i.notes,id)}<div class="row wrap" style="margin-top:10px">${btn('itUp',ic('up')+t('Move up'),'btn',id)}${btn('itDown',ic('down')+t('Move down'),'btn',id)}${btn('itDup',t('Duplicate'),'btn',id)}${btn('itDel',t('Remove'),'btn danger',id)}</div></div>`:''}</div>`}
+function builder(){if(!S.draft)return home();const p=S.draft.plan,simple=p.timingMode==='simple';
+ return `<div class="row">${ib('home','back','Back')}<span class="eyebrow grow">${t('Draft saves automatically')}</span></div>${field('Title','plan.title',p.title,'placeholder="'+t('Untitled class')+'"')}
+ <div class="cols"><div><div class="row wrap" style="margin:16px 0">${btn('mode',t('Simple'),'chip',`data-id="simple" aria-pressed="${simple}"`)}${btn('mode',t('Detailed'),'chip',`data-id="detailed" aria-pressed="${!simple}"`)}<span class="mut">${t(simple?'Minutes per section':'Minutes per exercise')}</span></div><div id="totals">${totals(p)}</div>
+ ${p.sections.map(s=>{const id=`data-id="${s.id}"`;return `<div class="block" data-sec="${s.id}"><header><input data-f="sec.title" ${id} value="${esc(s.title)}" aria-label="${t('Section')}">${simple?`<input class="min" type="number" inputmode="numeric" min="0" data-f="sec.minutes" ${id} value="${esc(s.minutes)}" aria-label="${t('Minutes')}">`:`<span class="mut" id="sm_${s.id}">${secMinutes(p,s)}′</span>`}${ib('secUp','up','Move up',id)}${ib('secDown','down','Move down',id)}${ib('secDel','close','Delete',id)}</header>${s.items.map(i=>itemRow(p,i)).join('')}${btn('pick','+ '+t('Add exercise'),'link',id)}</div>`}).join('')}
+ <div style="margin-top:18px">${btn('secAdd','+ '+t('Add section'))}</div></div><aside><div class="sec">${field('Target, min','plan.targetMinutes',p.targetMinutes,'type="number" min="0"')}${field('Extra equipment','plan.equipmentNote',p.equipmentNote)}${area('Notes','plan.notes',p.notes)}</div><div id="map">${mmap(p)}</div>${btn('discard',t('Discard draft'),'btn danger','style="margin-top:20px"')}</aside></div>
+ <div class="sticky row">${btn('savePlan',t('Save plan'),'btn pri grow')}</div>`}
+
+/* UI: library, forms, actions, boot */
+Object.assign(RU,{"Ask":"Спросить","New class from a saved one":"Открыть программу для добавления","Data is stored only in this browser.":"Данные хранятся только в этом браузере.","Backup export and import come in stage 3.":"Экспорт и импорт резервной копии появятся на этапе 3.","Question cards with flip and progress come in stage 3.":"Карточки с переворотом и прогрессом появятся на этапе 3.","Demo data":"Демо-данные"});
+const allEq=()=>[...new Set([...S.settings.equipment,...S.exercises.flatMap(e=>e.variants.map(v=>v.equipment))])];
+const photo=e=>{const a=S.assets[e.photoIds[0]];return a?`<img src="${a.data}" alt="${esc(a.alt||e.name)}">`:''};
+const filtered=(q,eq)=>S.exercises.filter(e=>(!q||[e.name,...e.tags,...e.muscles,...e.variants.map(v=>v.equipment)].join(' ').toLowerCase().includes(q.trim().toLowerCase()))&&(!eq||e.variants.some(v=>v.equipment===eq)));
+function exList(){const l=filtered(F.q,F.eq).filter(e=>(!F.lv||e.level===F.lv)&&(!F.fav||e.favorite)&&(!F.photo||e.photoIds.length)).sort((a,b)=>F.sort==='az'?a.name.localeCompare(b.name):b.updatedAt-a.updatedAt);
+ if(!l.length)return `<p class="empty">${t('Nothing found')}</p>`;const sub=e=>esc([...e.variants.map(v=>v.equipment),t(e.level)].join(' · '));
+ return S.settings.exView==='gallery'?`<div class="gallery">${l.map(e=>`<button type="button" class="tile" data-a="exOpen" data-id="${e.id}"><span class="ph">${photo(e)||esc(e.name.slice(0,1))}</span>${esc(e.name)}<small class="mut" style="display:block">${sub(e)}</small></button>`).join('')}</div>`:
+ `<div class="list">${l.map(e=>`<button type="button" class="item" data-a="exOpen" data-id="${e.id}"><span class="grow">${esc(e.name)}<small>${sub(e)}</small></span>${e.favorite?ic('heart'):''}</button>`).join('')}</div>`}
+function library(){const chip=(a,l,on,id='')=>btn(a,t(l),'chip',`data-id="${id}" aria-pressed="${on}"`);
+ return `<div class="row between wrap"><h1>${t('Library')}</h1>${btn('exNew','+ '+t('New exercise'),'btn pri')}</div>
+ <div class="study"><h3>${t('Study Cards')}</h3><h2>${S.cards.length} ${t('cards')}</h2><p class="mut">${S.decks.map(d=>esc(d.name)).join(' · ')}</p><p class="mut">${t('Question cards with flip and progress come in stage 3.')}</p></div>
+ <div class="sec"><h3>${t('Exercises')}</h3><input type="search" data-f="F.q" value="${esc(F.q)}" placeholder="${t('Search exercises')}" aria-label="${t('Search exercises')}">
+ <div class="row" style="margin-top:8px"><select data-f="F.eq" aria-label="${t('Equipment')}">${opts([['',t('Equipment')+': '+t('All')],...allEq().map(x=>[x,x])],F.eq)}</select><select data-f="F.lv" aria-label="${t('Level')}">${opts([['',t('Any level')],...['Beginner','Intermediate','Advanced'].map(x=>[x,t(x)])],F.lv)}</select></div>
+ <div class="row wrap" style="margin-top:8px">${chip('fFav','Favorites',F.fav)}${chip('fPhoto','With photo',F.photo)}${chip('fSort','A–Z',F.sort==='az','az')}${chip('fSort','Recent',F.sort==='recent','recent')}${chip('exView','List',S.settings.exView==='list','list')}${chip('exView','Gallery',S.settings.exView==='gallery','gallery')}</div><div id="exlist">${exList()}</div></div>`}
+function exSheet(id){const e=S.exercises.find(x=>x.id===id);if(!e)return sheet('');const d=`data-id="${id}"`,n=exerciseRefs(S,id).length;
+ const part=(l,v,o)=>v?`<details ${o?'open':''}><summary>${t(l)}</summary><p>${esc(v)}</p></details>`:'';
+ sheet(`<h2>${esc(e.name)}</h2><p class="mut">${esc([t(e.level),...e.variants.map(v=>v.equipment)].join(' · '))}</p>${e.photoIds.length?`<div style="margin:12px 0">${photo(e)}</div>`:''}
+ <div class="row wrap" style="margin:12px 0">${btn('addTo',t('Add to plan'),'btn pri',d)}${btn('exFav',ic('heart')+t('Favorite'),'btn',d+` aria-pressed="${e.favorite}"`)}${btn('exEdit',t('Edit'),'btn',d)}${btn('exDel',t('Delete'),'btn danger',d)}</div>
+ ${part('Setup',e.setup,1)}${part('Movement',e.movement,1)}${part('Equipment settings',e.variants.filter(v=>v.settings).map(v=>v.equipment+': '+v.settings).join('\n'))}${part('Muscle focus',e.muscles.join(', '))}${part('Breathing',e.breathing)}${part('Cues',e.cues)}${part('Notes',e.notes)}${part('Movement tags, comma separated',e.tags.join(', '))}${n?`<p class="mut" style="margin-top:12px">${t('Used in')}: ${n} ${t('classes')}</p>`:''}`)}
+function addTo(id){const d=S.draft;const list=d?d.plan.sections.map(s=>[s.id,s.title]):S.plans.map(p=>[p.id,p.title]);
+ sheet(`<h2>${t('Add to plan')}</h2><p class="mut">${t(d?'Section':'New class from a saved one')}</p><div class="list">${list.map(([k,n])=>`<button type="button" class="item" data-a="${d?'addSec':'addPlan'}" data-id="${k}" data-ex="${id}">${esc(n)}</button>`).join('')}</div>${d?'':btn('addNew','+ '+t('Create class'),'btn',`data-ex="${id}"`)}`)}
+function openForm(id,back){const e=S.exercises.find(x=>x.id===id),a=e&&S.assets[e.photoIds[0]];
+ FORM={id:e?e.id:null,back,dirty:false,name:e?e.name:'',level:e?e.level:'Beginner',setup:e?e.setup:'',movement:e?e.movement:'',breathing:e?e.breathing:'',cues:e?e.cues:'',notes:e?e.notes:'',muscles:e?e.muscles.join(', '):'',tags:e?e.tags.join(', '):'',variants:e?clone(e.variants):[],photo:a?{id:e.photoIds[0],data:a.data,alt:a.alt||''}:null};
+ go('exform')}
+function exform(){const f=FORM,eqs=[...new Set([...S.settings.equipment,...f.variants.map(v=>v.equipment)])];
+ return `<div class="row">${ib('formBack','back','Back')}<span class="eyebrow">${t(f.id?'Edit':'New exercise')}</span></div><div style="max-width:640px">${field('Name','form.name',f.name)}
+ <label>${t('Equipment')}</label>${eqs.map((q,k)=>{const v=f.variants.find(x=>x.equipment===q);return `<label class="check"><input type="checkbox" data-f="form.eq" data-id="${k}" data-eq="${esc(q)}" ${v?'checked':''}>${esc(q)}</label>${v?`<input data-f="form.settings" data-eq="${esc(q)}" value="${esc(v.settings)}" placeholder="${t('Equipment settings')}" aria-label="${t('Equipment settings')}: ${esc(q)}">`:''}`}).join('')}
+ <label>${t('Level')}<select data-f="form.level">${opts(['Beginner','Intermediate','Advanced'].map(x=>[x,t(x)]),f.level)}</select></label>
+ ${area('Setup','form.setup',f.setup)}${area('Movement','form.movement',f.movement)}${field('Muscles, comma separated','form.muscles',f.muscles)}${area('Breathing','form.breathing',f.breathing)}${area('Cues','form.cues',f.cues)}${area('Notes','form.notes',f.notes)}${field('Movement tags, comma separated','form.tags',f.tags)}
+ <label>${t('Photos')}<input type="file" accept="image/*" data-f="form.file"></label>${f.photo?`<img src="${f.photo.data}" alt="" style="max-height:220px;margin:8px 0;border-radius:12px">${field('Photo description','form.alt',f.photo.alt)}${btn('photoDel',t('Remove photo'),'btn danger')}`:''}</div>
+ <div class="sticky row">${btn('exSave',t('Save'),'btn pri grow')}</div>`}
+function saveForm(){const f=FORM,list=s=>s.split(',').map(x=>x.trim()).filter(Boolean);
+ if(!f.name.trim())return toast(t('Enter a name'));if(!f.variants.length)return toast(t('Choose at least one equipment'));
+ let e=S.exercises.find(x=>x.id===f.id);if(!e){e={id:uid('ex'),favorite:false,createdAt:Date.now(),photoIds:[]};S.exercises.push(e)}
+ Object.assign(e,{name:f.name.trim(),level:f.level,setup:f.setup,movement:f.movement,breathing:f.breathing,cues:f.cues,notes:f.notes,muscles:list(f.muscles),tags:list(f.tags),variants:f.variants,updatedAt:Date.now()});
+ if(f.photo){S.assets[f.photo.id]={data:f.photo.data,alt:f.photo.alt};e.photoIds=[f.photo.id]}else e.photoIds=[];
+ persist();const b=f.back;FORM=null;toast(t('Saved'));
+ if(b&&b.sec&&S.draft){addItem(b.sec,e.id);go('builder','classes')}else{go('library','library');exSheet(e.id)}}
+function loadPhoto(file){const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{const k=Math.min(1,1200/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);if(FORM){FORM.photo={id:uid('as'),data:c.toDataURL('image/jpeg',.82),alt:''};FORM.dirty=true;render()}};img.onerror=()=>toast(t('Could not read this image'));img.src=url}
+function soon(){return `<h1>${t(R.tab==='clients'?'Clients':'Calendar')}</h1><div class="sec"><h2>${t('Coming in stage 2')}</h2><p class="mut">${t('Clients, packages, booking, Teaching Mode and history are not built yet.')}</p></div>`}
+function settings(){const s=S.settings,row=(a,list,cur)=>`<div class="row wrap">${list.map(([k,n])=>btn(a,n,'chip',`data-id="${k}" aria-pressed="${cur===k}"`)).join('')}</div>`;
+ sheet(`<h2>${t('Settings')}</h2><label>${t('Theme')}</label>${row('theme',[['light',t('Light')],['dark',t('Dark')]],s.theme)}<label>${t('Language')}</label>${row('lang',[['en','English'],['ru','Русский']],s.lang)}${area('Equipment list, one per line','set.equipment',s.equipment.join('\n'))}<p class="mut" style="margin-top:14px">${t('Data is stored only in this browser.')} ${t('Backup export and import come in stage 3.')}</p><div class="row wrap" style="margin-top:12px">${btn('reset',t('Reset demo'),'btn danger')}</div>`)}
+/* drafts */
+function setDraft(plan,originId){S.draft={id:uid('dr'),originId,plan,updatedAt:Date.now()};OPEN.clear();persist()}
+function touch(){if(S.draft)S.draft.updatedAt=Date.now();persist()}
+function newDraft(){setDraft(newPlan([t('Warm up'),t('Main work'),t('Cool down')]),null)}
+function withFreeDraft(fn){if(!S.draft)return fn();ask(t('You already have a draft'),[[t('Continue it'),()=>go('builder','classes')],[t('Replace it'),fn]])}
+function editPlan(id,then){const p=S.plans.find(x=>x.id===id);if(!p)return;const open=()=>{if(!S.draft||S.draft.originId!==id)setDraft(clone(p),id);then?then():go('builder','classes')};
+ if(S.draft&&S.draft.originId===id)return open();withFreeDraft(()=>{S.draft=null;open()})}
+function addItem(secId,exId){const s=S.draft&&S.draft.plan.sections.find(x=>x.id===secId),e=S.exercises.find(x=>x.id===exId);if(s&&e){s.items.push(newItem(e));touch()}}
+function savePlan(){const d=S.draft;if(!d)return;if(!d.plan.title.trim())return toast(t('Add a title first'));d.plan.updatedAt=Date.now();const k=S.plans.findIndex(p=>p.id===d.originId);if(k>=0){d.plan.id=d.originId;S.plans[k]=d.plan}else S.plans.push(d.plan);S.draft=null;persist();go('plan','classes',d.plan.id);toast(t('Saved'))}
+function pickSheet(){sheet(`<h2>${t('Add exercise')}</h2><input type="search" data-f="pq" value="${esc(PQ)}" placeholder="${t('Search exercises')}" aria-label="${t('Search exercises')}"><div style="margin:8px 0">${btn('pickNew','+ '+t('New exercise'))}</div><div class="list" id="picks">${picks()}</div>`)}
+const picks=()=>filtered(PQ,'').map(e=>`<button type="button" class="item" data-a="pickAdd" data-id="${e.id}"><span class="grow">${esc(e.name)}<small>${esc(e.variants.map(v=>v.equipment).join(' · '))}</small></span>+</button>`).join('')||`<p class="empty">${t('Nothing found')}</p>`;
+const findItem=id=>planItems(S.draft.plan).find(x=>x.item.id===id);
+const shift=(a,i,d)=>{const j=i+d;if(j>=0&&j<a.length)[a[i],a[j]]=[a[j],a[i]]};
+function stepItem(id,d){const x=findItem(id);if(!x)return;const ss=S.draft.plan.sections,a=x.section.items,i=a.indexOf(x.item),k=ss.indexOf(x.section);
+ if(a[i+d])shift(a,i,d);else if(ss[k+d]){a.splice(i,1);d<0?ss[k+d].items.push(x.item):ss[k+d].items.unshift(x.item)}touch();render()}
+function leave(fn){if(R.view==='exform'&&FORM&&FORM.dirty)return ask(t('Discard unsaved changes?'),[[t('Discard'),()=>{FORM=null;fn()}]]);FORM=null;fn()}
+const ACT={
+ tab:id=>leave(()=>go({classes:'home',library:'library',clients:'soon',calendar:'soon'}[id],id)),
+ home:()=>go('home'),settings:()=>settings(),closeSheet:()=>{sheet('');render()},
+ create:()=>withFreeDraft(()=>{newDraft();go('builder','classes')}),resume:()=>go('builder','classes'),
+ openPlan:id=>go('plan','classes',id),editPlan:id=>editPlan(id),
+ dupPlan:id=>{const c=duplicatePlan(S.plans.find(p=>p.id===id),t(' (copy)'));S.plans.push(c);persist();go('plan','classes',c.id)},
+ delPlan:id=>ask(t('Delete this class? History keeps its own copy.'),[[t('Delete'),()=>{deletePlan(S,id);persist();go('home')}]]),
+ print:()=>window.print(),layout:id=>{S.settings.layout=id;persist();render()},pickIndex:id=>{IX=id;render()},
+ mode:id=>{S.draft.plan.timingMode=id;touch();render()},
+ secAdd:()=>{S.draft.plan.sections.push(newSection(t('New section'),0));touch();render()},
+ secUp:id=>{const a=S.draft.plan.sections;shift(a,a.findIndex(s=>s.id===id),-1);touch();render()},
+ secDown:id=>{const a=S.draft.plan.sections;shift(a,a.findIndex(s=>s.id===id),1);touch();render()},
+ secDel:id=>{const p=S.draft.plan,s=p.sections.find(x=>x.id===id),kill=()=>{p.sections=p.sections.filter(x=>x!==s);touch();render()};s.items.length?ask(t('Delete section and its exercises?'),[[t('Delete'),kill]]):kill()},
+ pick:id=>{PICK=id;PQ='';pickSheet()},pickAdd:id=>{addItem(PICK,id);render();toast(t('Added'))},
+ pickNew:()=>openForm(null,{sec:PICK}),
+ itOpen:id=>{OPEN.has(id)?OPEN.delete(id):OPEN.add(id);render()},itUp:id=>stepItem(id,-1),itDown:id=>stepItem(id,1),
+ itDup:id=>{const x=findItem(id),c=clone(x.item);c.id=uid('it');x.section.items.splice(x.section.items.indexOf(x.item)+1,0,c);touch();render()},
+ itDel:id=>{const x=findItem(id),i=x.section.items.indexOf(x.item),sid=x.section.id;x.section.items.splice(i,1);touch();render();toast(t('Removed'),()=>{const s=S.draft&&S.draft.plan.sections.find(q=>q.id===sid);if(s){s.items.splice(i,0,x.item);touch();render()}})},
+ undo:()=>{const u=UNDO;UNDO=null;$('#toast').innerHTML='';if(u)u()},
+ savePlan:()=>savePlan(),discard:()=>ask(t('Discard the draft? This cannot be undone.'),[[t('Discard draft'),()=>{S.draft=null;persist();go('home')}]]),
+ exNew:()=>openForm(null),exOpen:id=>exSheet(id),exEdit:id=>openForm(id),
+ exFav:id=>{const e=S.exercises.find(x=>x.id===id);e.favorite=!e.favorite;persist();render();exSheet(id)},
+ exDel:id=>ask(t('Delete exercise? Saved classes keep its name only.'),[[t('Delete'),()=>{deleteExercise(S,id);persist();sheet('');render()}]]),
+ addTo:id=>addTo(id),addSec:(id,el)=>{addItem(id,el.dataset.ex);go('builder','classes');toast(t('Added'))},
+ addPlan:(id,el)=>{const ex=el.dataset.ex;editPlan(id,()=>{sheet(`<h2>${t('Add to plan')}</h2><p class="mut">${t('Section')}</p><div class="list">${S.draft.plan.sections.map(s=>`<button type="button" class="item" data-a="addSec" data-id="${s.id}" data-ex="${ex}">${esc(s.title)}</button>`).join('')}</div>`)})},
+ addNew:(id,el)=>{newDraft();addItem(S.draft.plan.sections[1].id,el.dataset.ex);go('builder','classes')},
+ fFav:()=>{F.fav=!F.fav;render()},fPhoto:()=>{F.photo=!F.photo;render()},fSort:id=>{F.sort=id;render()},exView:id=>{S.settings.exView=id;persist();render()},
+ formBack:()=>leave(()=>go(R.tab==='classes'?(S.draft?'builder':'home'):'library')),photoDel:()=>{FORM.photo=null;FORM.dirty=true;render()},exSave:()=>saveForm(),
+ theme:id=>{S.settings.theme=id;persist();render();settings()},lang:id=>{S.settings.lang=id;persist();render();settings()},
+ reset:()=>ask(t('Are you sure? This replaces all data.'),[[t('Reset demo'),()=>{const k=S.settings;S=seed(iso(new Date()));S.settings.theme=k.theme;S.settings.lang=k.lang;persist();go('home','classes')}]]),
+ ask:(id,el)=>{const c=ASK[+el.dataset.i];$('#dialog').innerHTML='';if(c)c[1]()},askx:()=>{$('#dialog').innerHTML=''}};
+function onClick(e){const el=e.target.closest('[data-a]');if(el&&ACT[el.dataset.a])ACT[el.dataset.a](el.dataset.id,el)}
+function onInput(e){const el=e.target,f=el.dataset&&el.dataset.f;if(!f)return;const v=el.value,id=el.dataset.id,[a,k]=f.split('.');
+ if(f==='q'){Q=v;$('#results').innerHTML=results()}
+ else if(f==='pq'){PQ=v;$('#picks').innerHTML=picks()}
+ else if(a==='F'){F[k]=v;$('#exlist').innerHTML=exList()}
+ else if(a==='form'){FORM.dirty=true;
+  if(k==='file'){if(el.files&&el.files[0])loadPhoto(el.files[0])}
+  else if(k==='eq'){const q=el.dataset.eq;if(el.checked){if(!FORM.variants.some(x=>x.equipment===q))FORM.variants.push({id:uid('v'),equipment:q,settings:''})}else FORM.variants=FORM.variants.filter(x=>x.equipment!==q);render()}
+  else if(k==='settings'){const x=FORM.variants.find(y=>y.equipment===el.dataset.eq);if(x)x.settings=v}
+  else if(k==='alt'){if(FORM.photo)FORM.photo.alt=v}
+  else FORM[k]=v}
+ else if(a==='set'){const l=[...new Set(v.split('\n').map(x=>x.trim()).filter(Boolean))];if(l.length){S.settings.equipment=l;persist()}}
+ else if(S.draft){const p=S.draft.plan;
+  if(a==='plan')p[k]=k==='targetMinutes'?num(v):v;
+  else if(a==='sec'){const s=p.sections.find(x=>x.id===id);if(s)s[k]=k==='minutes'?num(v):v}
+  else if(a==='it'){const x=findItem(id);if(x)x.item[k]=k==='minutes'?num(v):v;if(k==='variantId'){touch();return render()}}
+  touch();const tl=$('#totals');if(tl)tl.innerHTML=totals(p);const mp=$('#map');if(mp)mp.innerHTML=mmap(p);p.sections.forEach(s=>{const n=$('#sm_'+s.id);if(n)n.textContent=secMinutes(p,s)+'′'})}}
+/* pointer drag and drop for exercise rows */
+let DRAG=null;
+function dragTarget(e){const el=document.elementFromPoint(e.clientX,e.clientY);return el&&(el.closest('[data-item]')||el.closest('[data-sec]'))}
+function boot(){document.addEventListener('click',onClick);document.addEventListener('input',onInput);
+ document.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('[data-grip]');if(!g)return;e.preventDefault();DRAG={id:g.dataset.grip,over:null};g.closest('.it').classList.add('drag')});
+ document.addEventListener('pointermove',e=>{if(!DRAG)return;if(e.clientY<70)window.scrollBy(0,-12);else if(e.clientY>window.innerHeight-110)window.scrollBy(0,12);const x=dragTarget(e);if(DRAG.over&&DRAG.over!==x)DRAG.over.classList.remove('over');DRAG.over=x;if(x)x.classList.add('over')});
+ const end=e=>{if(!DRAG)return;const x=e.type==='pointerup'&&dragTarget(e),p=S.draft&&S.draft.plan;if(x&&p){const sid=(x.closest('[data-sec]')||x).dataset.sec,s=p.sections.find(q=>q.id===sid);if(s){const i=x.dataset.item?s.items.findIndex(q=>q.id===x.dataset.item):s.items.length;moveItem(p,DRAG.id,sid,i);touch()}}DRAG=null;render()};
+ document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
+ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#dialog').innerHTML)$('#dialog').innerHTML='';else if($('#sheet').innerHTML)sheet('')});
+ window.addEventListener('pagehide',()=>{if(tm)flush()});document.addEventListener('visibilitychange',()=>{if(tm)flush()});
+ return Store.open().then(()=>Store.load()).catch(()=>null).then(d=>{if(d&&d.settings&&Array.isArray(d.exercises))S=d;else{S=seed(iso(new Date()));persist()}render()})}
+boot();
+
+</script></body></html>
