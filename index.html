@@ -1083,7 +1083,7 @@ html[data-pa-theme] :is(#view,#mobileNav,.studio) button svg[stroke]{stroke-widt
 @media(prefers-reduced-motion:no-preference){
  .sheet[open]{animation:slideSheet .28s cubic-bezier(.2,.8,.25,1)}
  .currentStep,.exercisePage details[open] p,.editMove,#saveTick svg{animation:studioEnter .23s ease-out}
- .flow .sunBall{animation:drift 6s ease-in-out infinite alternate}
+ 
  @keyframes slideSheet{from{transform:translateY(100%)}}
  @keyframes studioEnter{from{opacity:0;transform:translateY(7px)}}
  @keyframes drift{to{translate:0 -4px}}
@@ -1589,7 +1589,7 @@ body:has(.photoLibrary) #subnav .shelf summary{font-size:23px}
  #view .collectionHead button svg{width:18px;height:18px}
  #view .apArt.flow{min-height:232px}
  #view .flow .sunBall{width:min(57%,220px);right:1%}
- #view :is(.flow,.pile) .sunBall{
+ #view :is(.flow,.pile,.firstDeckArt) .sunBall{
   background:radial-gradient(circle at 28% 22%,#fff5ce,#ffc871 27%,#ff962e 51%,#ff7915 60%,#ffb451 68%,#ffecb7 76%,#fff8dd 85%);
   box-shadow:inset -4px -6px 12px #fffada88,0 14px 42px #f6882638
  }
@@ -1669,13 +1669,13 @@ body:has(.photoLibrary) #subnav .shelf summary{font-size:23px}
   --field-edge:#505050;--field-fill:#252525;--faint:#2b2b2b;--hint:#b8b8b8;
   --choice-fill:#e2e1df;--choice-text:#181818
  }
- html[data-pa-theme] body:has(#view :is(.agenda,.directory,.photoLibrary,.deck,.profilePage,.readPlan,.pa-builder,.clientEditor,.exerciseBrowser)),
+ html[data-pa-theme] body:has(#view :is(.landing,.agenda,.directory,.photoLibrary,.deck,.profilePage,.readPlan,.pa-builder,.clientEditor,.exerciseBrowser)),
  html[data-pa-theme] dialog.studio:is(.sheet,.teach,.exercisePage){
   --bg:var(--workspace-bg);--paper:var(--field-fill);--surface:var(--faint);
   --quiet:var(--hint);--muted:var(--hint);--line:color-mix(in srgb,var(--ink) 14%,var(--bg));
   background:var(--bg)!important
  }
- html[data-pa-theme=dark] body:has(#view :is(.agenda,.directory,.photoLibrary,.deck,.profilePage,.readPlan,.pa-builder,.clientEditor,.exerciseBrowser)),
+ html[data-pa-theme=dark] body:has(#view :is(.landing,.agenda,.directory,.photoLibrary,.deck,.profilePage,.readPlan,.pa-builder,.clientEditor,.exerciseBrowser)),
  html[data-pa-theme=dark] dialog.studio{--ink:#efeeec;--accent:var(--ink);--glass:#262626f2}
  html[data-pa-theme=light] body:has(#view :is(.agenda,.directory)) #mobileNav{background:#fffffff5!important;border-color:var(--line)}
  html[data-pa-theme] body :is(.studio.sheet,.studio.exercisePage,.clientEditor,.editMove,.cb-panel) label{
@@ -1881,40 +1881,30 @@ html[data-pa-theme=dark]{--lesson-sky:#982b00}
 /* Library deck overview shares the Classes preview type and spacing. */
 @media screen {
  #view #quickStudy{
-  --glow:#ffb06b;--fade:#ffdab8;
   display:flex;flex-wrap:wrap;align-items:center;column-gap:12px;
-  isolation:isolate;overflow:hidden;padding:20px var(--pa-preview-inset) 10px;
-  border:1px solid var(--line);border-radius:var(--pa-preview-radius);
-  margin:18px 0 30px;background:color-mix(in srgb,var(--bg) 95%,#ffa145);
+  padding:12px 0;border-block:1px solid var(--line);margin:0 0 24px;
   font:400 14px/1.4 var(--pa-font);color:var(--muted)
  }
- html[data-pa-theme=dark] #view #quickStudy{
-  --glow:#bb7540;--fade:#67452f;background:#282421
- }
- #quickStudy::before{
-  content:"";position:absolute;z-index:-1;pointer-events:none;
-  width:clamp(146px,52%,240px);aspect-ratio:1;right:0;top:0;transform:translate(24%,-30%);
-  border-radius:50%;background:radial-gradient(circle at 38% 36%,var(--glow),var(--fade) 32%,transparent 65%)
- }
+ #view #quickStudy:has(.deckIntro){display:block;border:0;padding:0}
  html[data-pa-theme] #view #quickStudy button{
   background:transparent!important;color:var(--ink);border:0;box-shadow:none;
   font:400 14px/1.4 var(--pa-font);letter-spacing:normal;min-height:44px;padding:0;
  }
- html[data-pa-theme] #view #quickStudy .deckOverview{
+ html[data-pa-theme] #view #quickStudy>.deckOverview{
   position:static;display:flex;flex:0 0 100%;min-width:0;flex-direction:column;
   align-items:flex-start;gap:6px;white-space:normal;text-align:left;border-radius:0
  }
- #quickStudy .deckOverview::after{content:"";position:absolute;inset:0;border-radius:var(--pa-preview-radius)}
- #quickStudy .deckTopics{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+ #quickStudy>.deckOverview::after{content:"";position:absolute;inset:0;border-radius:var(--pa-preview-radius)}
+
  #quickStudy .deckOverview .peekText{overflow-wrap:anywhere;white-space:pre-wrap;max-width:100%;font:var(--pa-row);letter-spacing:-.02em}
- #quickStudy .deckProgress,#view #quickStudy .peekDeck{display:flex;align-items:center;gap:6px;min-height:44px}
+ #quickStudy .deckProgress,#view #quickStudy>.peekDeck{display:flex;align-items:center;gap:6px;min-height:44px}
  #quickStudy .deckProgress{pointer-events:none;font-size:13px}
- #view #quickStudy .peekDeck{position:relative;margin-left:auto}
+ #view #quickStudy>.peekDeck{position:relative;margin-left:auto}
  #view #quickStudy div.peekDeck{gap:16px}
  #quickStudy svg{width:15px;height:15px}
  html[data-pa-theme] #view #quickStudy button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
- #quickStudy .deckOverview:focus-visible::after{outline:2px solid currentColor;outline-offset:-3px}
- #quickStudy .deckOverview:focus-visible{outline:none!important}
+ #quickStudy>.deckOverview:focus-visible::after{outline:2px solid currentColor;outline-offset:-3px}
+ #quickStudy>.deckOverview:focus-visible{outline:none!important}
 }
 
 /* Apricot Minimal — shared home screens */
@@ -1981,6 +1971,94 @@ html[data-pa-theme=dark]{--lesson-sky:#982b00}
   #view .directory .clientSpotlight{padding:14px}
  }
  @media(min-width:800px){#view .landing .mainHead{margin-bottom:0}}
+}
+
+/* Apricot • main screens and Study cards */
+@media screen{
+html[data-pa-theme] body #view :is(.directory .clientSpotlight,.agenda .sunriseDate){
+ background:none!important;box-shadow:none!important;border:none;border-radius:0;padding:0 0 22px;border-bottom:1px solid var(--line)}
+html[data-pa-theme] body #view .agenda .sunriseDate .period{padding:0;margin:6px 0 18px}
+html[data-pa-theme] body #view .apArt.flow{margin-bottom:20px}
+html[data-pa-theme] body #view .flow .glassPlan .apCta{min-height:44px}
+html[data-pa-theme] body #view :is(#savedSearch,.findExercise input,.clientSearchBox,.dayNote textarea){background:none!important;border-radius:0;border:0;border-bottom:1px solid var(--line)}
+html[data-pa-theme] body #view .searchFrame svg{left:1px}
+html[data-pa-theme] body #view .searchFrame input[type=search]{padding-left:29px}
+html[data-pa-theme] body #view .dayNote textarea{padding-left:0}
+#view .deckIntro{position:relative;display:grid;grid-template-columns:55% 45%;align-content:center;max-width:530px;min-height:200px;margin:0 auto 20px}
+#view .deckIntro .firstDeckArt{position:absolute;left:0;top:50%;transform:translateY(-50%);width:49%;max-width:218px}
+#view .deckIntro .sunBall{width:62%;right:0%;box-shadow:inset -4px -6px 12px #fffada88,0 12px 30px #ff8e2c29}
+#view .deckIntro .backCard{left:6%;top:11%;transform:rotate(-14deg)}
+#view .deckIntro .frontCard{left:18%;transform:rotate(9deg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#view .deckIntro .frontCard strong{font:700 clamp(20px,6vw,27px)/1 var(--pa-font);letter-spacing:-.09em}
+#view .deckIntro .frontCard svg{width:14px;height:14px}
+#view .deckCopy{width:100%;display:flex;align-items:flex-start;flex-direction:column;gap:7px}
+html[data-pa-theme] #view #quickStudy .deckIntro .deckOverview{
+ grid-area:1/1/2/3;position:relative;text-align:left;white-space:normal;overflow-wrap:anywhere;border-radius:0;
+ width:100%;padding:0 0 62px 55%;min-height:120px;display:flex;align-items:flex-start
+}
+
+#view .deckCopy .deckName{font:400 clamp(23px,7vw,32px)/1.15 var(--pa-font);letter-spacing:-.05em;display:block}
+#view .deckCopy .deckMeta{font:400 clamp(12px,3.55vw,16px)/1.4 var(--pa-font);letter-spacing:-.015em;display:block;margin-top:6px;color:var(--muted)}
+html[data-pa-theme] #view #quickStudy .deckIntro .studyNow{position:relative;grid-area:1/2/2/3;align-self:end;justify-self:start;max-width:100%;display:flex;align-items:center;justify-content:center;gap:12px;background:var(--ink)!important;color:var(--bg);border-radius:24px;padding:0 17px;font:400 14px var(--pa-font);margin-top:11px}
+@media(max-width:350px){#view .deckIntro{min-height:164px}#view .deckCopy .deckMeta{font-size:12px}}
+
+}
+
+/* Shared detail views, form rhythm and controls */
+@media screen {
+ html[data-pa-theme] {--pa-detail:400 15px/1.45 var(--pa-font);--pa-inset:clamp(16px,5.13vw,24px)}
+ html[data-pa-theme] #view :is(.profilePage,.pa-builder,.readPlan,.clientEditor,.deck,.photoLibrary) {font-family:var(--pa-font)}
+ #view :is(.deckHead,.cb-intro,.client-heading){margin-bottom:20px}
+ #view :is(.profilePage,.readPlan,.pa-builder,.clientEditor,.deck,.photoLibrary) :is(h2,h3,.saved-ex-name,.moveName),
+ dialog.studio :is(h1,h2,h3){overflow-wrap:anywhere;text-wrap:pretty}
+ #view :is(.profilePage,.readPlan,.clientEditor) :is(.saved-section-head,.client-history,.package-card,.saved-ex){
+  border-color:var(--line);padding-block:16px
+ }
+ html[data-pa-theme] #view .profilePage .package-card{
+  border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding-inline:0;box-shadow:none
+ }
+ #view :is(.saved-note,.package-meta,.profileBio p,.studyRow p,.saved-ex-meta),dialog.exercisePage details p{
+  font:var(--pa-detail);letter-spacing:-.012em;overflow-wrap:anywhere
+ }
+ #view .planBlock .blockTitle span,#view .profilePage .package-card h3,
+ #view .studyRow summary,.exercisePage details summary{font:var(--pa-row);letter-spacing:-.025em}
+ #view .studyRow summary,.exercisePage details summary{min-height:44px;padding-block:12px}
+ #view .studyRow,.exercisePage details{border-color:var(--line)}
+ #view :is(.blockOptions,.blockTitle,.cb-icon-btn,.planModes button,.topicBar button),
+ .studio :is(.sheetActions,.actions) button{min-height:44px}
+ html[data-pa-theme] .studio.sheet{padding-inline:var(--pa-inset)}
+ html[data-pa-theme] .studio.sheet :is(.actions,.sheetActions){gap:10px;padding-top:12px}
+ #view :is(.package-balance,.duration,.saved-ex-time,.visitTime),.lesson time,.lessonStats dd{font-variant-numeric:tabular-nums}
+ :is(#view,#mobileNav,#subnav,.studio,.mobile-top) svg[stroke="currentColor"]{
+  stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round
+ }
+ #mobileNav button i svg,#view :is(.blockOptions,.blockTitle,.cb-icon-btn,.planModes,.studyTools,.saveBar) button svg,
+ #view button:is(.blockOptions,.cb-icon-btn) svg,.studio button:only-child svg:only-child{width:20px;height:20px;flex:none}
+ #view .deckIntro .firstDeckArt{pointer-events:none}
+ #view #quickStudy .deckIntro .deckOverview:focus-visible{outline-offset:4px}
+ html[data-pa-theme] :is(main,.studio,#mobileNav) :is(button,summary,input,textarea,select):focus-visible{
+  outline:2px solid var(--ink);outline-offset:2px
+ }
+}
+@media (prefers-reduced-motion:no-preference){
+ :is(#view,.studio,#mobileNav,#subnav,.mobile-top) button:not(.reorder,.studyFlip,.deckOverview){
+  transition:scale 145ms ease,background-color 170ms ease,color 170ms ease
+ }
+ :is(#view,.studio,#mobileNav,#subnav,.mobile-top) button:not(:disabled,.reorder,.studyFlip,.deckOverview):active{scale:.973}
+ #mobileNav button i{transition:background-color .18s ease,color .18s ease}
+ .deckIntro .frontCard{transition:transform .24s ease}
+ .deckIntro .deckOverview:is(:focus-visible,:active) .firstDeckArt .frontCard{transform:rotate(5deg) translateY(-3px)}
+ #quickStudy>.deckOverview,.profilePage .package-card,.studio.sheet details[open]>p{animation:studioEnter .18s ease-out}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:0s!important;animation-iteration-count:1!important}
+}
+
+@media screen{
+ html[data-pa-theme] #view #libItems .lib-empty{border:none;background:none;padding:26px 0}
+ html[data-pa-theme] #quickStudy .deckOverview:active{scale:none}
+ #view .deckIntro .deckCopy{gap:0}
+ #view #quickStudy .deckIntro .studyNow{margin-top:0}
 }
 
 </style></head><body><aside class="sidebar"><header><div class="brand-mark" aria-hidden="true">pa.</div><div class="brand-text"><h1>Pilates Architect</h1><small>Workspace</small></div></header><nav id="nav" aria-label="App sections"></nav><div class="sidebar-foot">Personal workspace <span>v.22</span></div></aside><main><div class="mobile-top"><details class="shelf" id="backupMenu" ontoggle="if(this.open) $('learningArchive').innerHTML=archiveNotes()">
@@ -3018,12 +3096,15 @@ document.addEventListener('keydown',e=>{
   const shelf=document.querySelector('.shelf[open]')
   if(shelf&&e.key==='Escape'){shelf.open=false;shelf.querySelector('summary').focus()}
 })
-function emptyDeck(){
-  return `<div class="noDeck">
-    <div class="firstDeckArt" aria-hidden="true">
+function deckArt(){
+  return `<div class="firstDeckArt" aria-hidden="true">
       <i class="backCard"></i><i class="sunBall"></i>
       <div class="frontCard">${studioIcon('mark')}<strong>pa.</strong></div>
-    </div>
+    </div>`
+}
+function emptyDeck(){
+  return `<div class="noDeck">
+    ${deckArt()}
     <h3>${B('Your first card','Первая карточка')}</h3>
     <p>${B('Write a question on the front and the answer on the back.','На одной стороне — вопрос, на другой — ответ.')}</p>
     <button onclick="cardOpen()">${libIcon('plus')}${B('Create card','Создать карточку')}</button>
@@ -3115,18 +3196,23 @@ document.addEventListener('focusout',requestFit)
 
 // Apricot uses the existing draft, card and client stores.
 let quickIndex=0,quickAnswer=false
+function quickReviewCards(){
+  const pending=db.cards.filter(card=>card.status!=='known')
+  return pending.length?pending:db.cards
+}
 function quickCard(){
   const count=db.cards.length
-  const known=db.cards.filter(card=>card.status==='known').length
-  const sets=topics()
-  const label=count===1?'1 card':count+' cards'
-  const subtitle=sets.length?sets.join(' · '):count?'All cards':'Create your first study card'
-  return `<button class="deckOverview" aria-describedby="deckStatus" onclick="openDeckOverview()">
-    <span class="deckKicker">Study cards</span>
-    <strong>${label}</strong>
-    <span class="deckTopics">${esc(subtitle)}</span>
-  </button><span id="deckStatus" class="deckProgress">${count?known+' known · '+(count-known)+' to review':'+ Create card'}</span>
-  ${count?'<button class="peekDeck" onclick="quickStudy(0)">Quick study '+apArrow+'</button>':''}`
+  const due=db.cards.filter(card=>card.status!=='known').length
+  const name=B('Study cards','Карточки')
+  const progress=count?B(count+(count===1?' card':' cards')+' · '+(due?due+' to review':'All known'),'Всего: '+count+' · Повторить: '+due):B('Your first card','Первая карточка')
+  const action=count?(due?B('Review','Повторить'):B('Study again','Ещё раз')):B('Create','Создать')
+  return `<section class="deckIntro">
+    <button class="deckOverview" aria-label="${name}" aria-describedby="deckStatus" onclick="openDeckOverview()">
+      ${deckArt()}
+      <span class="deckCopy"><span class="deckName">${name}</span><span class="deckMeta" id="deckStatus">${progress}</span></span>
+    </button>
+    <button class="studyNow peekDeck" onclick="${count?'quickIndex=0;quickStudy(0)':'openDeckOverview()'}">${action} ${apArrow}</button>
+  </section>`
 }
 function openDeckOverview(){
   studyTopic=''
@@ -3136,17 +3222,18 @@ function openDeckOverview(){
   if(!db.cards.length)cardOpen()
 }
 function quickStudy(step){
-  const count=db.cards.length
+  const cards=quickReviewCards()
+  const count=cards.length
   if(!count)return
   quickIndex=(quickIndex+step+count)%count
-  const card=db.cards[quickIndex]
+  const card=cards[quickIndex]
   const panel=$('quickStudy')
   panel.innerHTML=`<button class="deckOverview" aria-describedby="deckStatus" aria-pressed="${quickAnswer}" onclick="quickAnswer=!quickAnswer;quickStudy(0)">
     <span class="deckKicker">${quickAnswer?'Answer':'Question'} · ${quickIndex+1} / ${count}</span>
     <strong class="peekText">${esc(quickAnswer?card.a:card.q)}</strong>
   </button><span id="deckStatus" class="deckProgress">${flipCue(quickAnswer)}</span>
   <div class="peekDeck">
-    <button onclick="quickAnswer=false;$('quickStudy').innerHTML=quickCard();$('quickStudy').querySelector('.deckOverview').focus()">Done</button>
+    <button onclick="quickAnswer=false;$('quickStudy').innerHTML=quickCard();$('quickStudy').querySelector('.studyNow').focus()">Done</button>
     ${count>1?'<button class="peekNext" onclick="quickAnswer=false;quickStudy(1)">Next →</button>':''}
   </div>`
   panel.querySelector(step?'.peekNext':'.deckOverview').focus({preventScroll:true})
@@ -3271,7 +3358,7 @@ function clientResults(){
       <small class="visitTime">${next?[next.date===today&&next.time?'':directoryDate(next.date),next.time].filter(Boolean).map(esc).join(' · '):''}</small>${chevron('right')}</button>`
   }).join('')||'<p class="muted">No matching clients</p>'
 }
-// Keep the sphere and its foreground on the same animation timeline.
+// Animate route changes only, never filter results or form updates.
 const beforeApricot=go
 go=function(target){
   const previous=tab
@@ -3279,9 +3366,9 @@ go=function(target){
   if(target==='cards'&&previous!==target&&!cardForm){studyMode=true;studyReveal=false}
   beforeApricot(target)
   if(previous===target||matchMedia('(prefers-reduced-motion: reduce)').matches)return
-  const scene=$('view').querySelector('.apArt,.sunriseDate')
-  scene?.animate?.([{transform:'translateY(5px)'},{transform:'translateY(0)'}],{
-    duration:240,easing:'cubic-bezier(.2,.7,.25,1)'
+  const scene=$('view')
+  scene?.animate?.([{opacity:.7,translate:'0 4px'},{opacity:1,translate:'0 0'}],{
+    duration:180,easing:'cubic-bezier(.2,.7,.25,1)'
   })
 }
 
