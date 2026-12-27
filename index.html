@@ -701,8 +701,8 @@ html[data-pa-theme] #mobileNav{background:var(--glass)!important;backdrop-filter
 html[data-pa-theme] #mobileNav{border-color:var(--edge);box-shadow:0 6px 26px #48280e17}
 html[data-pa-theme] body .mobile-top .sunrise{display:grid!important;place-items:center;margin-left:auto;border:none;background:none!important;color:var(--ink);width:44px;height:44px;padding:0}
 html[data-pa-theme=light] .sunrise g,html[data-pa-theme=dark] .sunrise svg>path{display:none}
-html[data-pa-theme] body button{transition:background-color .2s,color .2s,opacity .18s,scale .16s}
-button:active{scale:.98}
+html[data-pa-theme] body button{transition:background-color .2s,color .2s,opacity .18s}
+
 #view .page-title{font:300 clamp(36px,10.7vw,46px)/1.12 var(--pa-font);letter-spacing:-.06em}
 .apArt,.sunriseDate{position:relative;isolation:isolate}
 .apArt{display:flex;align-items:center;min-height:clamp(212px,29dvh,270px)}
@@ -1086,7 +1086,7 @@ html[data-pa-theme] :is(#view,#mobileNav,.studio) button svg[stroke]{stroke-widt
  
  @keyframes slideSheet{from{transform:translateY(100%)}}
  @keyframes studioEnter{from{opacity:0;transform:translateY(7px)}}
- @keyframes drift{to{translate:0 -4px}}
+
 }
 
 /* Study cards */
@@ -2042,10 +2042,16 @@ html[data-pa-theme] #view #quickStudy .deckIntro .studyNow{position:relative;gri
  }
 }
 @media (prefers-reduced-motion:no-preference){
- :is(#view,.studio,#mobileNav,#subnav,.mobile-top) button:not(.reorder,.studyFlip,.deckOverview){
-  transition:scale 145ms ease,background-color 170ms ease,color 170ms ease
+ .enterClasses .flow .sunBall{
+  animation:apricotReveal 850ms cubic-bezier(.22,.75,.22,1) backwards
  }
- :is(#view,.studio,#mobileNav,#subnav,.mobile-top) button:not(:disabled,.reorder,.studyFlip,.deckOverview):active{scale:.973}
+ @keyframes apricotReveal{
+  0%{transform:translate(-48%,-45%) scale(.66);opacity:0}
+  65%{transform:translate(-2%,-51%) scale(1.015);opacity:1}
+  100%{transform:translate(0,-50%) scale(1);opacity:1}
+ }
+ button.mainAdd:active svg{rotate:12deg}
+ button.mainAdd svg{transition:rotate .2s ease-out}
  #mobileNav button i{transition:background-color .18s ease,color .18s ease}
  .deckIntro .frontCard{transition:transform .24s ease}
  .deckIntro .deckOverview:is(:focus-visible,:active) .firstDeckArt .frontCard{transform:rotate(5deg) translateY(-3px)}
@@ -2819,7 +2825,8 @@ function classLanding(){
   const last=!resume&&db.classes[0]
   const saved=last||draft.id&&!hasUnsavedPlan()
   const plan=last||draft
-  return `<div class="landing"><div class="plansHead mainHead"><h2 class="page-title">${classesLabel}</h2>
+  const entering=!$('view').querySelector('.landing')
+  return `<div class="landing${entering?' enterClasses':''}"><div class="plansHead mainHead"><h2 class="page-title">${classesLabel}</h2>
   ${addAction(B('New class','Новое занятие'),'startFresh()')}</div>
   <div class="apArt flow"><i class="sunBall" aria-hidden="true"></i>
   <button class="glassPlan" onclick="${last?'editSavedClass(0)':"go('builder')"}">
@@ -3379,6 +3386,35 @@ function fanStudyCards(art){
     {}
   ],{...spread,delay:80,duration:760})
 }
+
+// Keep feedback independent of click handling, including controls that replace themselves.
+const pressMotion=new WeakMap()
+function pulseControl(node,depth){
+  if(!node?.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+  pressMotion.get(node)?.cancel()
+  const motion=node.animate([
+    {scale:'1',easing:'ease-out'},
+    {scale:String(depth),offset:.28,easing:'cubic-bezier(.2,.8,.25,1)'},
+    {scale:'1.018',offset:.72,easing:'ease-out'},
+    {scale:'1'}
+  ],{duration:280})
+  pressMotion.set(node,motion)
+}
+function pressControl(event){
+  const button=event.target.closest?.('button')
+  if(!button||button.matches(':disabled,[aria-disabled=true],.reorder,.sheetGrip,.studyFlip,.deckOverview'))return
+  const face=button.querySelector('.apCta')||button
+  pulseControl(face,face.offsetWidth>150 ? .977 : .92)
+}
+document.addEventListener('pointerdown',event=>{
+  if(event.isPrimary&&event.button===0)pressControl(event)
+},true)
+document.addEventListener('keydown',event=>{
+  if(!event.repeat&&(event.key==='Enter'||event.key===' '))pressControl(event)
+},true)
+$('mobileNav').addEventListener('click',event=>{
+  if(event.target.closest('button'))pulseControl($('mobileNav').querySelector('.active i'),.84)
+})
 
 // Animate route changes only, never filter results or form updates.
 const beforeApricot=go
