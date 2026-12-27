@@ -709,7 +709,7 @@ button:active{scale:.98}
 .sunBall{position:absolute;display:grid;place-items:center;top:50%;right:1%;transform:translateY(-50%);width:min(57%,230px);aspect-ratio:1;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse at 31% 17%,#fff9e8,#ffe4b9 11%,transparent 37%),radial-gradient(circle at 37% 30%,#ffd692,#ff9a4c 49%,#fb7333 66%,#ffbe76 76%,#ffeacf 85%);box-shadow:inset -4px -6px 12px #fff3bbad,inset 0 2px 6px #fff9,0 20px 50px #eb752a3b;z-index:-1}
 html[data-pa-theme=dark] .sunBall{box-shadow:inset 0 -5px 12px #ffdb9a,0 0 55px #ff8c345c}
 html[data-pa-theme] #view :is(.glassPlan,.studyGlass,.nextClient){display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;gap:12px;padding:18px;min-height:inherit;width:62%;border-radius:29px;font:400 16px var(--pa-font);box-shadow:none;background:linear-gradient(105deg,var(--veil),transparent 80%,var(--veil))!important;border:1px solid var(--edge);color:var(--ink)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);white-space:normal;overflow-wrap:anywhere}
-#view .apArt small{font:400 13px var(--pa-font);color:var(--muted)}
+#view .apArt small,#quickStudy .deckKicker{font:400 13px var(--pa-font);color:var(--muted)}
 #view .apArt strong,#view .nextClient>span:not(.apCta){font:400 clamp(22px,6.3vw,30px)/1.08 var(--pa-font);letter-spacing:-.05em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #view .apTime,#view .nextClient strong,.period b{font:300 clamp(48px,15vw,66px)/1 var(--pa-font);letter-spacing:-.075em}
 .apCta{display:inline-flex;align-items:center;padding:0 15px;min-height:var(--control);font:500 14px var(--pa-font);background:var(--ink);color:var(--bg);border-radius:28px}
@@ -1535,6 +1535,8 @@ body:has(.photoLibrary) #subnav .shelf summary{font-size:23px}
   --pa-section:400 clamp(21px,5.9vw,23px)/1.22 var(--pa-font);
   --pa-row:400 17px/1.35 var(--pa-font);
   --pa-field-radius:16px;
+  --pa-preview-radius:29px;
+  --pa-preview-inset:clamp(14px,4.62vw,18px);
   --pa-preview:#ffffff8a;--pa-preview-line:#ffffffde;
   --pa-search:#ffffff7a;--glass:#fffdf6f0;
  }
@@ -1592,14 +1594,14 @@ body:has(.photoLibrary) #subnav .shelf summary{font-size:23px}
   box-shadow:inset -4px -6px 12px #fffada88,0 14px 42px #f6882638
  }
  html[data-pa-theme] #view .apArt.flow .glassPlan{
-  width:62%;padding:20px clamp(14px,4.62vw,18px);gap:10px;
+  width:62%;padding:20px var(--pa-preview-inset);gap:10px;border-radius:var(--pa-preview-radius);
  }
  html[data-pa-theme] #view .apArt.flow .glassPlan,
  html[data-pa-theme] #view .apArt.pile .studyGlass{
   background:var(--pa-preview)!important;border:1px solid var(--pa-preview-line);
   backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)
  }
- #view .apArt.flow strong{font:var(--pa-section);letter-spacing:-.04em}
+ #view .apArt.flow strong,#quickStudy .deckOverview strong{font:var(--pa-section);letter-spacing:-.04em}
  #view .flow .apTime{font:400 56px/1 var(--pa-font);letter-spacing:-.06em;gap:12px}
  html[data-pa-theme] #view .flow .glassPlan .apCta{
   min-height:42px;min-width:85px;justify-content:space-between;margin-top:3px;gap:12px;
@@ -1787,20 +1789,23 @@ body:has(.photoLibrary) #subnav .shelf summary{font-size:23px}
  }
 }
 
-/* Full-bleed apricot canvas for live teaching. */
+/* Match the solid browser tint at the upper edge and fade into the lesson. */
+html[data-pa-theme=light]{--lesson-sky:#ffce54}
+html[data-pa-theme=dark]{--lesson-sky:#982b00}
 @media screen and (forced-colors:none) {
  html[data-pa-theme=light] body dialog.studio.teach:has(.classClock){
-  --ink:#2b170f;--muted:#442008;--line:#48220c40;--bg:#ffbe7d;
+  --ink:#2b170f;--muted:#442008;--line:#48220c40;--bg:var(--lesson-sky);
   --lesson-wash:radial-gradient(ellipse 104% 75% at 0% 3%,#fff094,transparent 90%),
    linear-gradient(152deg,#ffb400 0%,#ff7800 53%,#ffbc49 100%);
  }
  html[data-pa-theme=dark] body dialog.studio.teach:has(.classClock){
-  --ink:#ffffff;--muted:#fffaf3;--line:#ffecd049;--bg:#80320d;
+  --ink:#ffffff;--muted:#fffaf3;--line:#ffecd049;--bg:var(--lesson-sky);
   --lesson-wash:radial-gradient(ellipse 100% 80% at 100% 45%,#c34300,transparent 94%),
    linear-gradient(152deg,#932700,#ae3900 57%,#742000);
  }
  html[data-pa-theme] body dialog.studio.teach:has(.classClock){
-  background:var(--lesson-wash),var(--bg)!important;color:var(--ink)
+  background:linear-gradient(to bottom,var(--lesson-sky) 0%,transparent calc(env(safe-area-inset-top,0px) + 86px)),
+    var(--lesson-wash),var(--lesson-sky)!important;color:var(--ink)
  }
  .teach .lesson footer>div,.teach .lesson .lessonTrack{background:transparent}
  .teach .lessonTrack .done{background:var(--ink)}
@@ -1822,12 +1827,17 @@ body:has(.photoLibrary) #subnav .shelf summary{font-size:23px}
    filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
    opacity:1;transform:none!important;text-shadow:none!important;box-shadow:none!important
  }
- html[data-pa-theme] body .mobile-top .settingsLink{
-   margin-left:auto;padding:0 10px;min-height:44px;background:transparent!important;
-   color:var(--muted);font:400 14px var(--pa-font);border:none
+ /* Keep the brand below the soft edge of Safari's top toolbar.
+    main already accounts for the safe-area inset. */
+ @media (pointer:coarse) and (min-height:501px){
+  html[data-pa-theme] body main .mobile-top{padding-top:16px}
  }
- html[data-pa-theme] body .mobile-top .sunrise{margin-left:0}
- .settingsTitle,.backupHint{display:block;padding:10px 12px}
+ @supports (-webkit-touch-callout:none){
+  @media (min-height:501px){
+   html[data-pa-theme] body main .mobile-top{padding-top:20px}
+  }
+ }
+ .backupHint{display:block;padding:10px 12px}
  .backupHint{color:var(--muted);line-height:1.45;border-top:1px solid var(--line)}
  html.onLesson,html.onLesson body{background:var(--chrome)!important}
  html.onLesson dialog.studio.teach[open]{position:fixed;inset:0;width:100%;height:100%;min-height:100dvh;margin:0}
@@ -1856,7 +1866,7 @@ body:has(.photoLibrary) #subnav .shelf summary{font-size:23px}
  .confirmSession button{width:100%;min-height:46px;border-radius:30px}
  .confirmSession [role=alert]:not(:empty){font-weight:600;color:var(--ink)}
 }
-@media print{.settingsLink,.visitActions,.moreTools,.readPlan details>summary{display:none!important}}
+@media print{.visitActions,.moreTools,.readPlan details>summary{display:none!important}}
 @media screen{
  #view .visit.appointment{row-gap:2px}
  #view .visitActions{grid-column:1/-1;justify-content:flex-end;column-gap:20px}
@@ -1868,14 +1878,53 @@ body:has(.photoLibrary) #subnav .shelf summary{font-size:23px}
  html[data-pa-theme] #view .gearTabs button[data-gear]{flex:0 0 auto}
 }
 
+/* Library deck overview shares the Classes preview type and spacing. */
+@media screen {
+ #view #quickStudy{
+  --glow:#ffb06b;--fade:#ffdab8;
+  display:flex;flex-wrap:wrap;align-items:center;column-gap:12px;
+  isolation:isolate;overflow:hidden;padding:20px var(--pa-preview-inset) 10px;
+  border:1px solid var(--line);border-radius:var(--pa-preview-radius);
+  margin:18px 0 30px;background:color-mix(in srgb,var(--bg) 95%,#ffa145);
+  font:400 14px/1.4 var(--pa-font);color:var(--muted)
+ }
+ html[data-pa-theme=dark] #view #quickStudy{
+  --glow:#bb7540;--fade:#67452f;background:#282421
+ }
+ #quickStudy::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  width:clamp(146px,52%,240px);aspect-ratio:1;right:0;top:0;transform:translate(24%,-30%);
+  border-radius:50%;background:radial-gradient(circle at 38% 36%,var(--glow),var(--fade) 32%,transparent 65%)
+ }
+ html[data-pa-theme] #view #quickStudy button{
+  background:transparent!important;color:var(--ink);border:0;box-shadow:none;
+  font:400 14px/1.4 var(--pa-font);letter-spacing:normal;min-height:44px;padding:0;
+ }
+ html[data-pa-theme] #view #quickStudy .deckOverview{
+  position:static;display:flex;flex:0 0 100%;min-width:0;flex-direction:column;
+  align-items:flex-start;gap:6px;white-space:normal;text-align:left;border-radius:0
+ }
+ #quickStudy .deckOverview::after{content:"";position:absolute;inset:0;border-radius:var(--pa-preview-radius)}
+ #quickStudy .deckTopics{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+ #quickStudy .deckOverview .peekText{overflow-wrap:anywhere;white-space:pre-wrap;max-width:100%;font:var(--pa-row);letter-spacing:-.02em}
+ #quickStudy .deckProgress,#view #quickStudy .peekDeck{display:flex;align-items:center;gap:6px;min-height:44px}
+ #quickStudy .deckProgress{pointer-events:none;font-size:13px}
+ #view #quickStudy .peekDeck{position:relative;margin-left:auto}
+ #view #quickStudy div.peekDeck{gap:16px}
+ #quickStudy svg{width:15px;height:15px}
+ html[data-pa-theme] #view #quickStudy button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+ #quickStudy .deckOverview:focus-visible::after{outline:2px solid currentColor;outline-offset:-3px}
+ #quickStudy .deckOverview:focus-visible{outline:none!important}
+}
+
 </style></head><body><aside class="sidebar"><header><div class="brand-mark" aria-hidden="true">pa.</div><div class="brand-text"><h1>Pilates Architect</h1><small>Workspace</small></div></header><nav id="nav" aria-label="App sections"></nav><div class="sidebar-foot">Personal workspace <span>v.22</span></div></aside><main><div class="mobile-top"><details class="shelf" id="backupMenu" ontoggle="if(this.open) $('learningArchive').innerHTML=archiveNotes()">
-<summary aria-label="Pilates Architect · Backups" title="Settings and backups">pa.</summary>
+<summary aria-label="Pilates Architect · Backups" title="Backups">pa.</summary>
 <div>
-<strong class="settingsTitle">Settings</strong><button type="button" onclick="paToggleTheme()">Switch theme</button><small class="backupHint">Data stays in this browser. Download a backup before switching devices.</small><button type="button" onclick="closeBackupMenu();exportData()">Download backup</button>
+<small class="backupHint">Data stays in this browser. Download a backup before switching devices.</small><button type="button" onclick="closeBackupMenu();exportData()">Download backup</button>
 <button type="button" onclick="closeBackupMenu();$('restoreBackup').click()">Restore from JSON</button>
 <input hidden style="display:none" type="file" id="restoreBackup" accept=".json,application/json" onchange="const file=this.files[0];this.value='';if(file)importData(file)">
 <div id="learningArchive"></div>
-</div></details><button class="settingsLink" aria-controls="backupMenu" aria-expanded="false" onclick="$('backupMenu').open=!$('backupMenu').open">Settings</button><button type="button" class="pa-theme sunrise" onclick="paToggleTheme()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 14A9 9 0 1 1 10 3a9 9 0 0 0 11 11Z"/><g><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></g></svg></button></div><div class="workspace-top"><span>Workspace <span class="crumb">/</span> <span id="current-section">Home</span></span><span class="version"><span class="pa-controls"><button type="button" class="pa-theme" onclick="paToggleTheme()" aria-label="Dark theme" title="Dark theme" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button></span></span></div><div class="welcome"><p class="eyebrow">Personal workspace</p><h2>Your workspace</h2><p class="muted">Plan classes. Save ideas. Develop skills.</p></div><div id="metrics" class="metrics"></div><div id="subnav"></div><div id="view"></div><p id="notice" role="status"></p><footer>Independent prototype. Not affiliated with any Pilates school. Use only your own or authorized materials. Data is stored in this browser when local storage is available. Do not enter personal or medical client data.</footer></main><div role="navigation" id="mobileNav" class="mobile-nav" aria-label="Quick navigation"></div><div id="mobileMore" class="mobile-more" onclick="if(event.target===this)closeMore()"><div class="mobile-more-panel" role="dialog" aria-modal="true" aria-label="All sections"><div class="sectionhead"><h3>All sections</h3><button class="secondary" onclick="closeMore()">Close</button></div><div id="moreItems"></div></div></div><script>
+</div></details><button type="button" class="pa-theme sunrise" onclick="paToggleTheme()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 14A9 9 0 1 1 10 3a9 9 0 0 0 11 11Z"/><g><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></g></svg></button></div><div class="workspace-top"><span>Workspace <span class="crumb">/</span> <span id="current-section">Home</span></span><span class="version"><span class="pa-controls"><button type="button" class="pa-theme" onclick="paToggleTheme()" aria-label="Dark theme" title="Dark theme" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button></span></span></div><div class="welcome"><p class="eyebrow">Personal workspace</p><h2>Your workspace</h2><p class="muted">Plan classes. Save ideas. Develop skills.</p></div><div id="metrics" class="metrics"></div><div id="subnav"></div><div id="view"></div><p id="notice" role="status"></p><footer>Independent prototype. Not affiliated with any Pilates school. Use only your own or authorized materials. Data is stored in this browser when local storage is available. Do not enter personal or medical client data.</footer></main><div role="navigation" id="mobileNav" class="mobile-nav" aria-label="Quick navigation"></div><div id="mobileMore" class="mobile-more" onclick="if(event.target===this)closeMore()"><div class="mobile-more-panel" role="dialog" aria-modal="true" aria-label="All sections"><div class="sectionhead"><h3>All sections</h3><button class="secondary" onclick="closeMore()">Close</button></div><div id="moreItems"></div></div></div><script>
 const paLang="en";
 const key='pa-independent-v1';let db={library:[],classes:[],journal:[],cards:[],cues:[]};let storageOK=true;try{const saved=localStorage.getItem(key);if(saved)db=JSON.parse(saved)}catch(e){storageOK=false}db.cues=Array.isArray(db.cues)?db.cues:[];let tab='archive',draft={name:'',target:55,rows:[]},revealed=new Set(),editLibId=null;try{const d=localStorage.getItem(key+'-draft');if(d)draft=JSON.parse(d)}catch(e){};const $=id=>document.getElementById(id);const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const journalLabel=v=>({"Личная практика": "Personal practice", "Наблюдение": "Observation", "Преподавание": "Teaching", "Обучение": "Education"}[v]||v);const makeEntryId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);const notify=t=>storageOK&&/^(Class|Entry|Card|Cue|Demo profile|Package|Photo|Goal) saved[.]$/.test(t)?savedTick(t):$('notice').textContent=t?t+(storageOK?'':' · Warning: local saving is unavailable. Export your data.'):'';function save(){try{localStorage.setItem(key,JSON.stringify(db));storageOK=true}catch(e){storageOK=false;notify('Storage is unavailable or full. Export a backup before closing.')}renderMetrics();return storageOK}function renderMetrics(){$('metrics').innerHTML=`<div class="metric"><strong>${db.library.length}</strong><small>Library entries</small></div><div class="metric"><strong>${db.classes.length}</strong><small>Class plans</small></div><div class="metric"><strong>${(db.journal.reduce((a,j)=>a+j.minutes,0)/60).toFixed(1)}</strong><small>Development hours</small></div>`}const tabs={home:'Home',builder:'Class Builder',map:'Movement Map',library:'Library',visual:'Photos',archive:'Archive',remix:'Remix',journal:'Journal',growth:'Statistics',cards:'Study Cards',settings:'Data'};const navIcons={"home":"<path d=\"m3 10 9-7 9 7v10H3zM9 20v-7h6v7\"/>","more":"<circle cx=\"5\" cy=\"12\" r=\"1\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/>","builder": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M8 8h8M8 12h8M8 16h5\"/>", "map": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 4v8h8\"/>", "archive": "<rect x=\"4\" y=\"7\" width=\"16\" height=\"13\" rx=\"2\"/><path d=\"M3 4h18v3H3zM10 11h4\"/>", "remix": "<path d=\"M4 7h3c4 0 6 10 10 10h3M17 14l3 3-3 3M4 17h3c4 0 6-10 10-10h3M17 4l3 3-3 3\"/>", "library": "<path d=\"M4 5h4v15H4zM10 5h4v15h-4zM16 5l4-1 3 15-4 1z\"/>", "visual": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><circle cx=\"8\" cy=\"9\" r=\"1.5\"/><path d=\"m4 17 5-5 4 4 3-3 4 4\"/>", "cue": "<path d=\"M4 4h16v13H9l-5 4zM8 8h8M8 12h5\"/>", "cards": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"16\" rx=\"2\"/><path d=\"M8 7h8M8 11h5M3 7v14h13\"/>", "journal": "<path d=\"M5 4h14v16H5zM9 4v16M12 8h4M12 12h4\"/>", "growth": "<path d=\"M4 4v16h16M8 16v-4M12 16V9M16 16V6\"/>", "settings": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2\"/>"};function navIcon(k){return `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${navIcons[k]||''}</svg>`}function render(){renderMetrics();$('metrics').hidden=true;navigation();({home:archive, builder,map:movementMap,library,visual:visualLibrary,archive,remix:remixView,journal,growth:teacherGrowth,cards,settings,clients}[tab])()}function keepDraft(){let ok=true;try{localStorage.setItem(key+'-draft',JSON.stringify(draft))}catch(e){storageOK=false;ok=false}if($('draftStatus'))$('draftStatus').textContent=ok?'Draft saved on this device':'Local saving unavailable · export your data'}function go(t){keepDraft();closeMore();tab=t;render();notify('');document.querySelector('main').scrollTop=0}function renderMobile(){const quick=[['home','Home'],['builder','Plan'],['library','Library'],['journal','Journal']];$('mobileNav').innerHTML=quick.map(([k,t])=>`<button class="${tab===k?'active':''}" ${tab===k?'aria-current="page"':''} onclick="go('${k}')">${navIcon(k)}<span>${t}</span></button>`).join('')+`<button class="${quick.some(x=>x[0]===tab)?'':'active'}" onclick="openMore()" aria-label="All sections">${navIcon('more')}<span>More</span></button>`;$('moreItems').innerHTML=Object.keys(tabs).filter(k=>!quick.some(x=>x[0]===k)).map(k=>`<button class="${tab===k?'active':''}" onclick="go('${k}')"><span class="nav-icon">${navIcon(k)}</span>${tabs[k]}</button>`).join('')}
 function openMore(){$('mobileMore').classList.add('open');$('mobileMore').querySelector('button').focus()}function closeMore(){$('mobileMore').classList.remove('open')}document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('mobileMore').classList.contains('open')){closeMore();$('mobileNav').lastElementChild.focus()}});
@@ -2894,7 +2943,7 @@ function libraryMenu(){
   <div>${libraryPages.map((k,i)=>`<button ${tab===k?'aria-current="page"':''} onclick="go('${k}')">${navIcon(k)}${titles[i]}${tab===k?'<span>✓</span>':''}</button>`).join('')}</div></details>`
 }
 document.addEventListener('click',e=>{
-  document.querySelectorAll('.shelf[open]').forEach(shelf=>{if(!shelf.contains(e.target)&&!(shelf.id==='backupMenu'&&e.target.closest('.settingsLink')))shelf.open=false})
+  document.querySelectorAll('.shelf[open]').forEach(shelf=>{if(!shelf.contains(e.target))shelf.open=false})
 })
 document.addEventListener('keydown',e=>{
   const shelf=document.querySelector('.shelf[open]')
@@ -2999,25 +3048,46 @@ document.addEventListener('focusout',requestFit)
 let quickIndex=0,quickAnswer=false
 function quickCard(){
   const count=db.cards.length
-  if(!count)return '<button class="studyGlass" onclick="go(\'cards\');cardOpen()"><small>'+B('Study cards','Карточки')+'</small><strong>'+B('First card','Первая карточка')+'</strong><span class="apCta">+ '+B('Create','Создать')+'</span></button>'
-  quickIndex%=count
-  const card=db.cards[quickIndex]
-  return `<button class="studyGlass" aria-pressed="${quickAnswer}" onclick="quickStudy(0)"><small>${quickAnswer?studioIcon('check')+'Answer':'Study cards'}${count>1?' · '+(quickIndex+1)+' / '+count:''}</small>
-  <strong class="${(quickAnswer?card.a:card.q).length>55?'long':''}">${esc(quickAnswer?card.a:card.q)}</strong><span class="apCta">${flipCue(quickAnswer)}</span></button>
-  <button class="apNext" aria-label="${count>1?B('Next card','Следующая карточка'):B('Study cards','Карточки')}" onclick="${count>1?'quickStudy(1)':"go('cards')"}">${count>1?chevron('right'):apArrow}</button>`
+  const known=db.cards.filter(card=>card.status==='known').length
+  const sets=topics()
+  const label=count===1?'1 card':count+' cards'
+  const subtitle=sets.length?sets.join(' · '):count?'All cards':'Create your first study card'
+  return `<button class="deckOverview" aria-describedby="deckStatus" onclick="openDeckOverview()">
+    <span class="deckKicker">Study cards</span>
+    <strong>${label}</strong>
+    <span class="deckTopics">${esc(subtitle)}</span>
+  </button><span id="deckStatus" class="deckProgress">${count?known+' known · '+(count-known)+' to review':'+ Create card'}</span>
+  ${count?'<button class="peekDeck" onclick="quickStudy(0)">Quick study '+apArrow+'</button>':''}`
+}
+function openDeckOverview(){
+  studyTopic=''
+  studyMode=true
+  if(reviewOnly)resetStudy()
+  go('cards')
+  if(!db.cards.length)cardOpen()
 }
 function quickStudy(step){
-  quickAnswer=step?false:!quickAnswer
-  quickIndex+=step
-  $('quickStudy').innerHTML=quickCard()
-  $('quickStudy').querySelector(step?'.apNext':'.studyGlass').focus({preventScroll:true})
+  const count=db.cards.length
+  if(!count)return
+  quickIndex=(quickIndex+step+count)%count
+  const card=db.cards[quickIndex]
+  const panel=$('quickStudy')
+  panel.innerHTML=`<button class="deckOverview" aria-describedby="deckStatus" aria-pressed="${quickAnswer}" onclick="quickAnswer=!quickAnswer;quickStudy(0)">
+    <span class="deckKicker">${quickAnswer?'Answer':'Question'} · ${quickIndex+1} / ${count}</span>
+    <strong class="peekText">${esc(quickAnswer?card.a:card.q)}</strong>
+  </button><span id="deckStatus" class="deckProgress">${flipCue(quickAnswer)}</span>
+  <div class="peekDeck">
+    <button onclick="quickAnswer=false;$('quickStudy').innerHTML=quickCard();$('quickStudy').querySelector('.deckOverview').focus()">Done</button>
+    ${count>1?'<button class="peekNext" onclick="quickAnswer=false;quickStudy(1)">Next →</button>':''}
+  </div>`
+  panel.querySelector(step?'.peekNext':'.deckOverview').focus({preventScroll:true})
 }
 const originalLibrary=library
 library=function(){
   originalLibrary()
   if(libFormOpen)return editSheet("libForm",libClose)
   quickAnswer=false
-  $('libItems').closest('.exerciseBrowser').insertAdjacentHTML('beforebegin',`<div class="apArt pile"><i class="sunBall" aria-hidden="true"></i><div id="quickStudy">${quickCard()}</div></div>`)
+  $('libItems').closest('.exerciseBrowser').insertAdjacentHTML('beforebegin',`<div id="quickStudy">${quickCard()}</div>`)
 }
 const quickEquipment=['Mat','Reformer','Cadillac','Barrel','Spine Corrector','Chair']
 function exerciseBrowser(){
@@ -3302,11 +3372,10 @@ function confirmation(d,id,owner,program){
 // Match browser chrome to the visible surface, including modal transitions.
 function syncChrome(){
   const root=document.documentElement
-  const dark=root.dataset.paTheme==='dark'
   const teaching=!!document.querySelector('dialog.teach[open] .classClock')
   root.classList.toggle('onLesson',teaching)
   const surface=document.querySelector('dialog.teach[open]')||document.body
-  const color=teaching?(dark?'#982b00':'#ffce54'):getComputedStyle(surface).backgroundColor
+  const color=teaching?getComputedStyle(root).getPropertyValue('--lesson-sky').trim():getComputedStyle(surface).backgroundColor
   document.querySelector('meta[name=theme-color]').content=color
   root.style.setProperty('--chrome',color)
 }
@@ -3314,7 +3383,6 @@ const chromeObserver=new MutationObserver(syncChrome)
 chromeObserver.observe(document.documentElement,{attributes:true,attributeFilter:['data-pa-theme']})
 chromeObserver.observe(document.body,{childList:true})
 chromeObserver.observe($('view'),{childList:true})
-$('backupMenu').addEventListener('toggle',e=>document.querySelector('.settingsLink').setAttribute('aria-expanded',e.target.open))
 window.addEventListener('pageshow',syncChrome)
 
 </script>
