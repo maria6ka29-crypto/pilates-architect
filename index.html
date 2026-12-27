@@ -1917,6 +1917,72 @@ html[data-pa-theme=dark]{--lesson-sky:#982b00}
  #quickStudy .deckOverview:focus-visible{outline:none!important}
 }
 
+/* Apricot Minimal — shared home screens */
+@media screen{
+ html[data-pa-theme] body:has(.landing){
+  --bg:var(--workspace-bg);--paper:var(--workspace-bg);--muted:var(--hint);
+  background:var(--workspace-bg)!important
+ }
+ html[data-pa-theme] body:has(.landing) #mobileNav{background:var(--field-fill)!important}
+ body:has(:is(.landing,.directory,.agenda,.exerciseBrowser)) main .mobile-top{padding-bottom:24px}
+ #view .mainHead,#subnav:has(.mainAdd){display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 24px}
+ #view .mainHead h2{margin:0;padding:0}
+ html[data-pa-theme] :is(#view,#subnav) button.mainAdd{
+  width:44px;height:44px;border:0;border-radius:50%;padding:0;display:grid;place-items:center;
+  flex:none;background:var(--ink)!important;color:var(--bg)!important
+ }
+ .mainAdd svg{width:22px;height:22px}
+ #view .apArt.flow{min-height:224px;margin-block:0 24px}
+ html[data-pa-theme=light] #view .landing .glassPlan{background:#fafafaa8!important;border-color:var(--line)}
+ #view .landing .flow .sunBall{box-shadow:inset -4px -6px 12px #fffada88}
+ #view .landing .flow .apTime{font-weight:300}
+ #view .planLibrary #folderGrid{display:block}
+ html[data-pa-theme] #view .planLibrary #folderGrid button{
+  display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;
+  border-radius:0;background:transparent;color:var(--ink);border-bottom:1px solid var(--line);padding:16px 0
+ }
+ #view #folderGrid strong{margin:0;font:var(--pa-row);overflow-wrap:anywhere;white-space:normal}
+ #view .landing .listTitle h3,#view .dayKey button{font:var(--pa-section);letter-spacing:-.04em}
+ #view .searchFrame{display:block;position:relative}
+ #view .searchFrame>svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+ html[data-pa-theme] #view .searchFrame :is(#savedSearch,input)[type=search]{padding-left:42px;width:100%;margin:0}
+ #view #quickStudy{margin:0 0 24px}
+ #view .exerciseHeading #filterButton{display:grid;place-items:center;min-width:44px;padding:0;background:none;color:var(--ink);border:0}
+ .exerciseNo{display:none}
+ #view #libItems:not(.gallery) .text-only .exerciseThumb{display:none}
+ #view #libItems:not(.gallery) .text-only .exerciseNo{display:block;min-width:24px;font:400 14px var(--pa-font);color:var(--muted)}
+ #view .directory .clientSpotlight,#view .agenda .sunriseDate{
+  background:var(--faint);border:1px solid var(--line);border-radius:28px;padding:18px;margin:0 0 24px
+ }
+ #view .directory .clientSpotlight{min-height:224px;gap:8px}
+ #view .directory .nextBooking{margin:0;padding:0;display:flex;align-items:flex-start;flex-direction:column;gap:6px;max-width:100%;white-space:normal}
+ #view .directory .nextBooking strong{font:300 48px/1.1 var(--pa-font);letter-spacing:-.05em}
+ #view .directory .bookingLink{font:var(--pa-section);letter-spacing:-.04em;margin:0}
+ #view .directory .nextActions{display:flex;align-items:center;gap:8px;justify-content:space-between}
+ #view .nextActions .teachVisit{border-radius:24px;padding:0 24px;background:var(--ink);color:var(--bg);min-height:44px}
+ #view .directory .visitCalendar{margin-left:auto;color:var(--ink)}
+ #view .directoryTools{margin:0 0 16px}
+ #view .directoryTools span{color:var(--muted)}
+ #view .directory .client-list{margin-bottom:20px}
+ #view .agenda .sunriseDate{padding:10px 12px 14px}
+ #view .agenda .sunriseDate .period{grid-template-columns:minmax(0,1fr) 88px;margin:0 0 8px;padding:0 0 0 6px}
+ #view .agenda .period .monthTitle{font:var(--pa-section);letter-spacing:-.04em;min-width:0}
+ html[data-pa-theme] #view .agenda .sunriseDate .dates{background:none;border:none;padding:0;gap:0}
+ #view .agenda .dateArrows{border:0;background:none}
+ #view .agenda .dates button{font-size:16px}
+ #view .agenda .dayKey{padding:0;margin:0 0 8px;border:0}
+ #view .dayKey span{color:var(--muted);font-size:14px}
+ #view .dayNote label{font:400 19px var(--pa-font);letter-spacing:-.03em}
+ @media(min-width:370px) and (max-width:760px){
+  html body main:has(:is(.landing,.directory,.agenda,.exerciseBrowser)){padding-inline:20px!important}
+ }
+ @media(max-width:375px){
+  #view .agenda .period .monthTitle{font-size:17px}
+  #view .directory .clientSpotlight{padding:14px}
+ }
+ @media(min-width:800px){#view .landing .mainHead{margin-bottom:0}}
+}
+
 </style></head><body><aside class="sidebar"><header><div class="brand-mark" aria-hidden="true">pa.</div><div class="brand-text"><h1>Pilates Architect</h1><small>Workspace</small></div></header><nav id="nav" aria-label="App sections"></nav><div class="sidebar-foot">Personal workspace <span>v.22</span></div></aside><main><div class="mobile-top"><details class="shelf" id="backupMenu" ontoggle="if(this.open) $('learningArchive').innerHTML=archiveNotes()">
 <summary aria-label="Pilates Architect · Backups" title="Backups">pa.</summary>
 <div>
@@ -2664,25 +2730,28 @@ function navigation(){
   $('mobileNav').innerHTML=['archive','library','clients','journal'].map(k=>
     `<button ${current===k?'class="active" aria-current="page"':''} onclick="go('${k}')"><i>${navIcon(k)}</i><span>${k==='archive'?classesLabel:tabs[k]}</span></button>`
   ).join('')
-  $('subnav').innerHTML=current==='library'?libraryMenu():''
+  $('subnav').innerHTML=current==='library'?libraryMenu()+(tab==='library'?addAction(B('New exercise','Новое упражнение'),'libOpen()'):''):''
+}
+function addAction(label,action){
+  return `<button class="mainAdd" aria-label="${label}" onclick="${action}">${libIcon('plus')}</button>`
 }
 function classLanding(){
   const resume=draft.id||draft.name||draft.rows.length||draft.sections?.length||draft.notes
   const last=!resume&&db.classes[0]
   const saved=last||draft.id&&!hasUnsavedPlan()
   const plan=last||draft
-  return `<div class="landing"><div class="plansHead"><h2 class="page-title">${classesLabel}</h2>
-  ${resume||last?`<button class="newPlan" aria-label="${B('New class','Новое занятие')}" onclick="startFresh()">${libIcon('plus')}</button>`:''}</div>
+  return `<div class="landing"><div class="plansHead mainHead"><h2 class="page-title">${classesLabel}</h2>
+  ${addAction(B('New class','Новое занятие'),'startFresh()')}</div>
   <div class="apArt flow"><i class="sunBall" aria-hidden="true"></i>
   <button class="glassPlan" onclick="${last?'editSavedClass(0)':"go('builder')"}">
   <small>${saved?B('Saved class','Сохранённое занятие'):resume?B('Draft','Черновик'):B('Class builder','Конструктор')}</small>
   <strong>${esc(plan.name||B('New class','Новое занятие'))}</strong>
-  <span class="apTime">${saved||classTime(plan)?classTime(plan):Number(draft.target)||55} <small>${cbWords.minute} · ${saved||classTime(plan)?"program":"target"}</small></span>
+  <span class="apTime">${saved||classTime(plan)?classTime(plan):Number(draft.target)||55} <small>${cbWords.minute}${saved||classTime(plan)?"":" · target"}</small></span>
   <span class="apCta">${saved?B('Edit','Изменить'):resume?B('Continue','Продолжить'):B('Create','Создать')} ${apArrow}</span></button></div>
   <div class="planLibrary"><div class="collectionHead"><h3>Collections</h3><button aria-label="New collection" onclick="editFolder()">${libIcon('plus')}</button></div>
   <div id="folderGrid">${folderTiles()}</div>
   <div class="listTitle"><h3>${B('Saved','Сохранённые')}</h3><span id="planCount" aria-live="polite" aria-atomic="true">${db.classes.length}</span></div>
-  ${db.classes.length?`<input type="search" aria-label="${B('Search classes','Поиск занятий')}" id="savedSearch" value="${esc(classQuery)}" oninput="classQuery=this.value;showSavedList()" placeholder="${B('Name, exercise, equipment…','Название, упражнение, оборудование…')}">`:''}
+  ${db.classes.length?`<div class="searchFrame">${libIcon("search")}<input type="search" aria-label="${B('Search classes','Поиск занятий')}" id="savedSearch" value="${esc(classQuery)}" oninput="classQuery=this.value;showSavedList()" placeholder="${B('Name, exercise, equipment…','Название, упражнение, оборудование…')}"></div>`:''}
   <div id="savedList"></div></div></div>`
 }
 function rowSummary(i){
@@ -2866,12 +2935,12 @@ function dateStrip(rows){
     d.setDate(n+1)
     return `<button data-day="${day}" ${day===today?'aria-current="date"':''} aria-pressed="${day===selectedDay}" aria-label="${day}${hasSession?B(', training',', тренировка'):''}${note?B(', note',', заметка'):''}" onclick="chooseDay('${day}')">${n}<span class="marks">${hasSession?'<i></i>':''}${note?'<i class="noteMark"></i>':''}</span></button>`
   }).join('')
-  return `<div class="sunriseDate"><div class="month period"><b>${selectedDay.slice(-2)}</b><button class="monthTitle" aria-expanded="${fullMonth}" onclick="fullMonth=!fullMonth;refreshAgenda()"><span>${title}</span>${chevron(fullMonth?'up':'down')}</button>
+  return `<div class="sunriseDate"><div class="month period"><button class="monthTitle" aria-expanded="${fullMonth}" onclick="fullMonth=!fullMonth;refreshAgenda()"><span>${title}</span>${chevron(fullMonth?'up':'down')}</button>
     <div class="dateArrows"><button class="secondary" onclick="moveCalendar(-1)" aria-label="${fullMonth?B('Previous month','Предыдущий месяц'):B('Previous week','Предыдущая неделя')}">${chevron("left")}</button>
     <button class="secondary" onclick="moveCalendar(1)" aria-label="${fullMonth?B('Next month','Следующий месяц'):B('Next week','Следующая неделя')}">${chevron("right")}</button></div></div>
     <div class="dates">${B('Mo Tu We Th Fr Sa Su','Пн Вт Ср Чт Пт Сб Вс').split(' ').map(x=>'<small>'+x+'</small>').join('')}
     ${fullMonth?'<span></span>'.repeat(offset):''}${buttons}</div></div>
-    <div class="dayKey"><small>● ${B('Session','Занятие')}　○ ${B('Note','Заметка')}</small><button class="secondary" onclick="chooseDay(localDateISO(new Date()))">${B('Today','Сегодня')}</button></div>`
+`
 }
 function updateDayNote(value){
   const notes=db.dayNotes??={}
@@ -2885,8 +2954,8 @@ function updateDayNote(value){
 journal=function(){
   const rows=sessionRows()
   const upcoming=rows.filter(upcomingSession).slice(0,3)
-  $('view').innerHTML=`<div class="agenda"><h2 class="page-title">${tabs.journal}</h2>${dateStrip(rows)}
-  <div class="month"><h3>${formatDay(selectedDay)}</h3><button onclick="booking()">+ ${B('Book session','Записать')}</button></div>
+  $('view').innerHTML=`<div class="agenda"><div class="mainHead"><h2 class="page-title">${tabs.journal}</h2>${addAction(B('Book session','Записать'),'booking()')}</div>${dateStrip(rows)}
+  <div class="dayKey"><button class="secondary" onclick="chooseDay(localDateISO(new Date()))">${B('Today','Сегодня')}</button><span>${formatDay(selectedDay)}</span></div>
   <div id="booking"></div>
   ${rows.filter(x=>x.s.date===selectedDay).map(x=>personRow(x)).join('')||`<p class="muted">${B('No sessions for this day.','На этот день тренировок нет.')}</p>`}
   <section class="dayNote"><label for="dayText">${B('Day note','Заметка на день')}<small id="noteState" role="status"></small></label>
@@ -3093,12 +3162,12 @@ const quickEquipment=['Mat','Reformer','Cadillac','Barrel','Spine Corrector','Ch
 function exerciseBrowser(){
   const w=libWords
   return `<section class="exerciseBrowser" aria-labelledby="exerciseHeading">
-    <div class="exerciseHeading"><h2 id="exerciseHeading">${B('Exercises','Упражнения')}</h2><button class="createExercise" aria-label="New exercise" onclick="libOpen()">${libIcon('plus')}</button></div>
-    <div class="findExercise">
-      <input id="search" type="search" autocomplete="off" aria-label="${w.search}" placeholder="${w.search}" value="${esc(libFilters.q)}" oninput="libFilters.q=this.value;showLibrary()">
-      <button id="filterButton" aria-label="Filters and sorting" aria-controls="extraFilters" aria-haspopup="dialog" onclick="showSheet($('extraFilters'))" >
+    <div class="exerciseHeading"><h2 id="exerciseHeading">${B('Exercises','Упражнения')}</h2>      <button id="filterButton" aria-label="Filters and sorting" aria-controls="extraFilters" aria-haspopup="dialog" onclick="showSheet($('extraFilters'))" >
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><path d="M3 5h10m4 0h4M3 12h4m4 0h10M3 19h12m4 0h2M13 3v4M7 10v4m8 3v4"/></svg>
-      </button>
+      </button></div>
+    <div class="findExercise searchFrame">${libIcon("search")}
+      <input id="search" type="search" autocomplete="off" aria-label="${w.search}" placeholder="${w.search}" value="${esc(libFilters.q)}" oninput="libFilters.q=this.value;showLibrary()">
+
     </div>
     <div class="gearTabs" onscroll="shadeGearEdges(this)" role="group" aria-label="Equipment">
       ${quickEquipment.map(v=>`<button data-gear="${v}" onclick="libFilters.equipment=libFilters.equipment===this.dataset.gear?'':this.dataset.gear;showLibrary()">${v}</button>`).join('')}
@@ -3124,11 +3193,11 @@ function exerciseBrowser(){
     <div id="libItems"></div>
   </section>`
 }
-function exerciseTile({e,i}){
+function exerciseTile({e,i},position){
   const photo=validPhoto(e.photo)
   return `<article class="lib-card ${photo?'':'text-only'}">
     <button class="exerciseTitle" onclick="exerciseCard(${i})">
-      <span class="exerciseThumb">${photo?`<img class="lib-picture" loading="lazy" src="${esc(e.photo)}" alt="">`:libIcon('image')}</span>
+      <span class="exerciseNo">${String(position+1).padStart(2,"0")}</span><span class="exerciseThumb">${photo?`<img class="lib-picture" loading="lazy" src="${esc(e.photo)}" alt="">`:libIcon('image')}</span>
       <span class="exerciseInfo">
         <span class="exerciseName">${esc(e.name)}${e.favorite?studioIcon('mark'):''}</span>
         ${e.equipment?`<small>${esc(equipmentLabel(e.equipment))}</small>`:''}
@@ -3148,7 +3217,7 @@ function clientDirectory(warn){
   const when=day===localDateISO(new Date())?'Today':day?directoryDate(day):''
   const caption=next?[next.s.className,next.s.minutes>0?next.s.minutes+' min':''].filter(Boolean).join(' · '):''
   $('view').innerHTML=`<div class="saved-workspace directory">
-    <h2>Clients</h2>
+    <div class="mainHead"><h2>Clients</h2>${addAction(B('New profile','Новый профиль'),'clientNew()')}</div>
     ${next?`<div class="clientSpotlight">
       <button class="nextBooking" onclick="clientOpen(${next.i})">
         <small>Next session${next.s.time?' · '+when:''}</small>
@@ -3156,7 +3225,9 @@ function clientDirectory(warn){
         <span class="bookingLink">${esc(next.c.alias)} ${apArrow}</span>
         ${caption?`<small>${esc(caption)}</small>`:''}
       </button>
-      <button class="visitCalendar" onclick="selectedDay=this.dataset.date;go('journal')" data-date="${esc(day)}">View calendar ${apArrow}</button>
+      <div class="nextActions">
+      ${db.classes.some(p=>p.id===next.s.classId&&p.rows.length)?`<button class="teachVisit" onclick="startVisit(${next.i},${next.j})">Teach</button>`:''}
+      <button class="visitCalendar" onclick="selectedDay=this.dataset.date;go('journal')" data-date="${esc(day)}">View calendar ${apArrow}</button></div>
     </div>`:`<div class="clientSpotlight ${count?'available':'firstProfile'}">
       <div class="spotlightCopy">
         ${count?'':'<span class="emptySymbol" aria-hidden="true">'+navIcon('clients')+'</span>'}
@@ -3164,27 +3235,16 @@ function clientDirectory(warn){
         <h3>${count?'Nothing planned':'Your first client'}</h3>
         ${count?'':'<p>Use a fictional profile to try scheduling and track sessions.</p>'}
         ${count?`<button class="spotlightAction" onclick="selectedDay=localDateISO(new Date());go('journal');booking()">Book session ${apArrow}</button>`:
-        `<button class="spotlightAction" aria-label="New profile" onclick="clientNew()">${libIcon('plus')} Add profile</button>`}
+        `<button class="spotlightAction" onclick="clientNew()">${libIcon('plus')} Add profile</button>`}
       </div>
     </div>`}
     ${count?`
-    ${todayVisits()}
-    <div class="directoryTools"><h3>All clients</h3>
-      <button aria-label="Search clients" aria-controls="directorySearch" aria-expanded="${!!clientSearch}" onclick="toggleClientSearch(this)">${libIcon('search')}</button>
-      <button onclick="clientNew()" aria-label="New profile">${libIcon('plus')}</button>
-    </div>
-    <label class="clientSearchBox" id="directorySearch" ${clientSearch?'':'hidden'}>${libIcon('search')}<input type="search" aria-label="Search clients" placeholder="Search clients" value="${esc(clientSearch)}" oninput="clientSearch=this.value;clientResults()"></label>
-    <div id="clientResults" class="client-list"></div>`:''}
+    <div class="directoryTools"><h3>All clients</h3><span>${count}</span></div>
+    <label class="clientSearchBox" id="directorySearch">${libIcon('search')}<input type="search" aria-label="Search clients" placeholder="Search clients" value="${esc(clientSearch)}" oninput="clientSearch=this.value;clientResults()"></label>
+    <div id="clientResults" class="client-list"></div>${todayVisits()}`:''}
     <details class="demoNote"><summary>Demo · fictional profiles only</summary>${warn}</details>
   </div>`
   if(count)clientResults()
-}
-function toggleClientSearch(trigger){
-  const label=$('directorySearch'),input=label.querySelector('input')
-  label.hidden=!label.hidden
-  trigger.setAttribute('aria-expanded',String(!label.hidden))
-  if(label.hidden){clientSearch=input.value='';clientResults()}
-  else input.focus()
 }
 function clientResults(){
   const node=$('clientResults')
