@@ -228,6 +228,7 @@ html[data-pa-theme="dark"] .pa-level-chip,html[data-pa-theme="dark"] .pa-level-s
 
 </style><style>.client-warning{border:1px solid var(--line);border-radius:14px;padding:13px 15px;background:var(--surface);font-size:13px;line-height:1.55}.client-warning p{margin:5px 0 0;color:var(--muted)}.client-list{display:grid;gap:9px}.client-list-row{display:flex;align-items:center;text-align:left;gap:12px;width:100%;padding:14px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:16px}.client-avatar{width:44px;height:44px;display:grid;place-items:center;flex:none;border:1px solid var(--line);border-radius:50%;background:var(--surface);font-weight:500;letter-spacing:-.03em}.client-avatar.large{width:62px;height:62px;font-size:23px}.client-list-copy{display:grid;flex:1;min-width:0;gap:4px;overflow-wrap:anywhere}.client-list-copy small{color:var(--muted);font-weight:400}.client-heading{display:flex;align-items:center;gap:14px;min-width:0}.client-heading>div{min-width:0;overflow-wrap:anywhere}.client-heading h2{margin:2px 0}.client-panel{margin:0}.client-panel form{display:grid;gap:13px;margin-top:12px}.client-panel textarea{min-height:74px}.client-field{padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.client-field p{margin:5px 0;white-space:pre-wrap}.client-field small,.client-demo-label{color:var(--muted);font-size:12px}.client-demo-label{margin-top:8px;letter-spacing:.04em}.client-confirm{display:flex!important;gap:9px;align-items:center;line-height:1.4}.client-confirm input{width:20px!important;height:20px!important;min-height:20px!important;flex:none;margin:0!important}.client-history{padding:13px 0;border-top:1px solid var(--line);margin-top:10px;overflow-wrap:anywhere}.client-history h3{margin:8px 0 4px}.client-status{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:4px 8px;color:var(--muted)}#clientSessionEditor{scroll-margin-top:110px}.client-panel .sectionhead{flex-wrap:wrap;gap:8px}
 </style><style>.package-card{margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.package-card h3{margin:0;overflow-wrap:anywhere;min-width:0;font-size:16px}.package-balance{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:15px 0 10px}.package-balance strong{font-size:36px;font-weight:400;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.04em}.package-balance span,.package-meta{font-size:13px;color:var(--muted)}.package-track{height:6px;border-radius:20px;overflow:hidden;background:var(--line)}.package-track span{height:100%;display:block;background:var(--ink);border-radius:20px}.package-meta{display:grid;gap:4px;margin:10px 0 14px}.package-editor{border-top:1px solid var(--line);padding-top:16px;margin-top:16px;scroll-margin-top:100px}.package-editor .fields{min-width:0}.package-editor input{min-width:0;width:100%}.package-panel .sectionhead{flex-wrap:wrap;gap:8px}.package-panel .client-status{white-space:nowrap}.package-card .actions{flex-wrap:wrap}#pkgError:empty,#sessionPackageError:empty{display:none}</style><style>
+:root{--pa-apricot:#ffad67}
 @media screen{
 body{display:block!important;padding:0!important}
 .sidebar,.workspace-top,.welcome,.cb-intro p,.cb-row-name small,.cb-timefoot,main>footer{display:none!important}
@@ -1066,8 +1067,7 @@ html[data-pa-theme] dialog:is(.teach,.exercisePage){width:100%;height:100dvh;bor
 #view .cb-timehead div small:last-child{display:block!important}
 #view .cb-timehead #timeRemaining{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 #view .cb-timehead{align-items:center}
-#view .timeline span{background:var(--ink)}
-#view .timeline span:nth-child(odd){background:var(--muted)}
+#view .timeline span{background:var(--pa-apricot)}
 #view .timeline span+span{border-left:3px solid var(--bg)}
 #view .blockHead:before{counter-increment:block;content:counter(block,decimal-leading-zero);font-size:13px;color:var(--muted)}
 .cb-sequence{counter-reset:block}
@@ -1101,7 +1101,7 @@ html[data-pa-theme] #view .studyToolbar button{
  display:grid;place-items:center;min-height:44px;background:transparent;color:var(--muted);
  font:400 16px var(--pa-font);box-shadow:none;padding:0;border:0;border-radius:0
 }
-html[data-pa-theme] #view .studyToolbar button[aria-pressed=true]{color:var(--ink);box-shadow:0 2px var(--ink);font-weight:500}
+html[data-pa-theme] #view .studyToolbar button[aria-pressed=true]{color:var(--ink);box-shadow:0 2px var(--pa-apricot);font-weight:500}
 html[data-pa-theme] #view .studyToolbar .shuffle{width:44px;border-radius:50%}
 .studyToolbar .shuffle span{display:flex}
 .studyStack{isolation:isolate;position:relative;perspective:1150px;margin:24px 0}
@@ -1276,7 +1276,7 @@ html[data-pa-theme] #view .exerciseBrowser button{
 }
 .gearTabs::-webkit-scrollbar{display:none}
 html[data-pa-theme] #view .gearTabs button[data-gear]{flex:none;white-space:nowrap;min-width:40px;color:var(--muted);border-radius:0;outline-offset:-2px}
-html[data-pa-theme] #view .gearTabs button[data-gear][aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -2px var(--ink)}
+html[data-pa-theme] #view .gearTabs button[data-gear][aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -2px var(--pa-apricot)}
 html[data-pa-theme=light] dialog.studio:is(.sheet,.exercisePage){
  --bg:#fff;--paper:#fff;--surface:#f4f4f4;--muted:#666;--line:#e4e4e4;background:#fff
 }
@@ -1305,7 +1305,7 @@ html[data-pa-theme] #view #extraFilters .filterDone{margin-top:20px;width:100%;b
 html[data-pa-theme] #view .exerciseView button{width:44px;height:44px;border-radius:12px}
 html[data-pa-theme] #view .exerciseView button[aria-pressed]{position:relative;background:transparent;color:var(--muted);box-shadow:none;border:0}
 html[data-pa-theme] #view .exerciseView button[aria-pressed=true]{color:var(--ink)}
-#view .exerciseView button[aria-pressed=true]::after{content:"";position:absolute;bottom:2px;left:25%;width:50%;height:2px;background:currentColor;border-radius:2px}
+#view .exerciseView button[aria-pressed=true]::after{content:"";position:absolute;bottom:2px;left:25%;width:50%;height:2px;background:var(--pa-apricot);border-radius:2px}
 #view .exerciseView #resetFilters{color:var(--muted);font-size:14px;width:auto;min-width:44px;flex-shrink:0;text-decoration:underline;text-underline-offset:3px}
 #view #libItems{display:grid;grid-template-columns:minmax(0,1fr);gap:0;min-width:0;margin:0}
 #view #libItems article.lib-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:4px;min-width:0;min-height:0;margin:0;padding:16px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none}
@@ -1411,7 +1411,7 @@ body:has(.photoLibrary) #subnav .shelf summary{font-size:23px}
  #view .blockHead .blockTitle{font-size:18px}
  #view button.reorder.moving{background:var(--surface);cursor:grabbing}
  #view .insertAbove{box-shadow:inset 0 2px var(--ink)}
- #view .insertBelow{box-shadow:inset 0 -2px var(--ink)}
+ #view .insertBelow{box-shadow:inset 0 -2px var(--pa-apricot)}
  html[data-pa-theme] .studio button.moveChoice{display:block;width:100%;text-align:left;background:none;color:var(--ink);border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0;min-height:46px;white-space:normal}
  #view .saveBar{position:sticky;bottom:-1px;z-index:4;padding:8px 0;background:var(--bg)}
  #view .saveBar .cb-save{width:100%;margin:0}
@@ -1461,7 +1461,7 @@ body:has(.photoLibrary) #subnav .shelf summary{font-size:23px}
  #view .profilePage .demoHint{margin:0;line-height:1.45}
  .profileTabs{display:flex;gap:clamp(14px,5vw,32px);border-bottom:1px solid var(--line)}
  html[data-pa-theme] #view .profileTabs button[aria-pressed]{flex:none;min-height:44px;background:transparent;color:var(--muted);font:400 16px var(--pa-font);border:none;border-radius:0;padding:0}
- html[data-pa-theme] #view .profileTabs button[aria-pressed=true]{color:var(--ink);box-shadow:0 2px var(--ink);font-weight:500}
+ html[data-pa-theme] #view .profileTabs button[aria-pressed=true]{color:var(--ink);box-shadow:0 2px var(--pa-apricot);font-weight:500}
  #view .profilePage .client-panel{border:0;padding-top:4px}
  #view .profilePage .package-track{height:7px;background:var(--line);border-radius:8px;overflow:hidden}
  #view .profilePage .package-track span{display:block;height:100%;background:var(--ink);border-radius:8px}
@@ -2148,15 +2148,66 @@ html[data-pa-theme] #view #quickStudy .deckIntro .studyNow{position:relative;gri
   border-radius:50%;background:var(--apricot-mark);color:#322016
  }
  #view .directory .firstProfile .emptySymbol svg{width:30px;height:30px}
- html[data-pa-theme] #view .agenda .dates button[aria-pressed=true]{
-  color:#29190e;background:var(--apricot-mark);font-weight:600;box-shadow:none
+ /* Keep the whole grid cell tappable independently of the circular marker. */
+ html[data-pa-theme] #view .agenda .dates button[data-day]{
+  isolation:isolate;background:none;box-shadow:none;min-height:44px
  }
- html[data-pa-theme] #view .agenda .dates button[aria-current=date][aria-pressed=false]{
+ #view .agenda .dates button:is([aria-pressed=true],[aria-current=date])::before{
+  content:"";position:absolute;inset:0;margin:auto;z-index:-1;pointer-events:none;
+  width:min(38px,96%);height:auto;aspect-ratio:1;border-radius:50%
+ }
+ html[data-pa-theme] #view .agenda .dates button[aria-pressed=true]{
+  color:#29190e;font-weight:600
+ }
+ #view .agenda .dates button[aria-pressed=true]::before{background:var(--pa-apricot)}
+ #view .agenda .dates button[aria-current=date][aria-pressed=false]::before{
   box-shadow:inset 0 0 0 1.5px var(--apricot-edge)
  }
+ #view .agenda .dates button .marks{bottom:auto;top:calc(50% + 10px)}
  #view .agenda .dates button[aria-pressed=false] .marks i:not(.noteMark){background:var(--apricot-edge)}
  #view .agenda .dates button[aria-pressed=true] .marks i:not(.noteMark){background:currentColor}
 }
+
+/* Client details share the calendar's flat apricot accent. */
+
+html[data-pa-theme] #view .profileTabs button[aria-pressed=true]{
+ box-shadow:0 2px var(--pa-apricot)
+}
+#view .profilePage .package-track{height:5px}
+#view .profilePage .package-track span{background:var(--pa-apricot)}
+#view .profilePage .client-status{
+ display:inline-flex;align-items:center;gap:6px;border:0;background:none;
+ color:var(--muted);font:400 13px/1.4 var(--pa-font);padding:0
+}
+#view .profilePage .client-status.planned::before{
+ content:"";width:7px;height:7px;border-radius:50%;background:var(--pa-apricot)
+}
+#view .profilePage .client-history .sectionhead{margin-bottom:6px}
+#view .profilePage .client-history h3{font:var(--pa-row);letter-spacing:-.025em;margin:0}
+#view .profilePage .client-history .muted{margin:4px 0}
+#view .profilePage .recordMenu{margin-top:4px}
+#view .profilePage :is(.recordMenu,.profileBio details)>summary{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+ list-style:none;min-height:44px;font:400 15px/1.4 var(--pa-font);cursor:pointer
+}
+#view .profilePage :is(.recordMenu,.profileBio details)>summary::-webkit-details-marker{display:none}
+#view .profilePage :is(.recordMenu,.profileBio details)>summary::after{
+ content:"";width:8px;height:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;
+ transform:rotate(45deg);margin:0 6px 4px;color:var(--muted)
+}
+#view .profilePage :is(.recordMenu,.profileBio details)[open]>summary::after{transform:rotate(225deg);margin-block:4px 0}
+#view .profilePage .client-field{padding:14px 0;overflow-wrap:anywhere}
+#view .profilePage .profileBio>:is(.client-field,.profilePriorities)+*{border-top:1px solid var(--line)}
+#view .profilePage .client-field p{margin:5px 0 0;font:var(--pa-row)}
+#view .profilePage .profileBio details summary{min-height:54px}
+
+#view .profilePage .profilePriorities{position:relative;padding-left:16px}
+#view .profilePriorities::before{
+ content:"";position:absolute;inset:14px auto 14px 0;width:3px;
+ border-radius:3px;background:var(--pa-apricot)
+}
+#view .profilePage .profilePriorities .client-field{padding:10px 0}
+#view .profilePage .profilePriorities p{white-space:pre-wrap}
 
 </style></head><body><aside class="sidebar"><header><div class="brand-mark" aria-hidden="true">pa.</div><div class="brand-text"><h1>Pilates Architect</h1><small>Workspace</small></div></header><nav id="nav" aria-label="App sections"></nav><div class="sidebar-foot">Personal workspace <span>v.22</span></div></aside><main><div class="mobile-top"><details class="shelf" id="backupMenu" ontoggle="if(this.open) $('learningArchive').innerHTML=archiveNotes()">
 <summary aria-label="Pilates Architect · Backups" title="Backups">pa.</summary>
@@ -2389,22 +2440,22 @@ function packageSave(){const c=clientCurrent();if(!c||packageOwner!==c.id)return
 function packageRemove(i){const c=clientCurrent(),p=clientPackages(c)[i];if(!p)return;if(c.sessions.some(s=>s.packageId===p.id)){notify(B('Unlink the related sessions before deleting this package.','Перед удалением отвяжи связанные занятия.'));return}if(!confirm(B('Delete this demo package?','Удалить этот демо-абонемент?')))return;if(clientCommit(clientList().map(x=>x.id===c.id?{...x,packages:clientPackages(x).filter(y=>y.id!==p.id)}:x)))packageCancel()}
 function packageDateLabel(value){
  const d=new Date(value+'T12:00:00')
- return isNaN(d)?esc(value):d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})
+ return isNaN(d)?esc(value):d.toLocaleDateString(B('en-GB','ru-RU'),{day:'numeric',month:'short',year:'numeric'})
 }
-function packageMarkup(c){const ps=clientPackages(c),open=packageOwner===c.id&&packageEditor,old=ps.find(p=>p.id===packageEditor);return `<section class="panel client-panel package-panel"><div class="sectionhead"><h3>${B('Packages','Абонементы')}</h3><button class="secondary" onclick="packageOpen()">+ ${B('New package','Абонемент')}</button></div>${ps.map((p,i)=>{const used=packageUsage(c,p.id),remaining=packageRemaining(c,p),planned=c.sessions.filter(s=>s.packageId===p.id&&s.status==='planned').length;return `<article class="package-card"><div class="sectionhead"><h3>${esc(p.name)}</h3><span class="client-status">${packageStatus(c,p)}</span></div><div class="package-balance"><strong>${remaining}</strong><span>${B('of','из')} ${p.total} ${B('sessions left','занятий осталось')}</span></div><div class="package-track" role="progressbar" aria-label="${B('Sessions remaining','Осталось занятий')}" aria-valuemin="0" aria-valuemax="${p.total}" aria-valuenow="${remaining}"><span style="width:${remaining/p.total*100}%"></span></div><div class="package-meta"><small>${used} ${B('used','использовано')} · ${planned} ${B('planned','запланировано')}</small><small>${packageDateLabel(p.start)} – ${p.end?packageDateLabel(p.end):'No expiry'}</small></div><details class="recordMenu"><summary>${B('Manage package','Управление абонементом')}</summary><div class="actions"><button class="secondary tiny" onclick="packageOpen(${i})">${B('Edit','Изменить')}</button><button class="secondary tiny" onclick="packageRemove(${i})">${B('Delete','Удалить')}</button></div></details></article>`}).join('')||`<p class="muted">${B('No packages yet. Create a test package to get started.','Абонементов пока нет. Создай тестовый абонемент.')}</p>`}${open?`<form id="packageEditor" class="package-editor" onsubmit="event.preventDefault();packageSave()"><h3>${old?B('Edit package','Изменить абонемент'):B('New demo package','Новый демо-абонемент')}</h3><label>${B('Package name','Название абонемента')}<input id="pkgName" required maxlength="80" value="${esc(old?.name||'')}" placeholder="${B('e.g. 10 sessions','Например: 10 занятий')}"></label><label>${B('Number of sessions','Количество занятий')}<input id="pkgTotal" type="number" min="1" max="999" step="1" required value="${old?.total||10}"></label><div class="fields"><label>${B('Start date','Дата начала')}<input id="pkgStart" type="date" required value="${esc(old?.start||localDateISO(new Date()))}"></label><label>${B('Expiry date (optional)','Срок действия (необязательно)')}<input id="pkgEnd" type="date" value="${esc(old?.end||'')}"></label></div><p class="muted" id="pkgError" role="alert"></p><div class="actions"><button>${B('Save package','Сохранить')}</button><button type="button" class="secondary" onclick="packageCancel()">${B('Cancel','Отмена')}</button></div></form>`:''}</section>`}
+function packageMarkup(c){const ps=clientPackages(c),open=packageOwner===c.id&&packageEditor,old=ps.find(p=>p.id===packageEditor);return `<section class="panel client-panel package-panel"><div class="sectionhead"><h3>${B('Packages','Абонементы')}</h3><button class="secondary" onclick="packageOpen()">+ ${B('New package','Абонемент')}</button></div>${ps.map((p,i)=>{const used=packageUsage(c,p.id),remaining=packageRemaining(c,p),planned=c.sessions.filter(s=>s.packageId===p.id&&s.status==='planned').length;return `<article class="package-card"><div class="sectionhead"><h3>${esc(p.name)}</h3><span class="client-status">${packageStatus(c,p)}</span></div><div class="package-balance"><strong>${remaining}</strong><span>${B('of','из')} ${p.total} ${B('sessions left','занятий осталось')}</span></div><div class="package-track" role="progressbar" aria-label="${B('Sessions remaining','Осталось занятий')}" aria-valuemin="0" aria-valuemax="${p.total}" aria-valuenow="${remaining}"><span style="width:${remaining/p.total*100}%"></span></div><div class="package-meta"><small>${used} ${B('used','использовано')} · ${planned} ${B('planned','запланировано')}</small><small>${packageDateLabel(p.start)} – ${p.end?packageDateLabel(p.end):'No expiry'}</small></div><details class="recordMenu"><summary>${B('Manage','Управление')}</summary><div class="actions"><button class="secondary tiny" onclick="packageOpen(${i})">${B('Edit','Изменить')}</button><button class="secondary tiny" onclick="packageRemove(${i})">${B('Delete','Удалить')}</button></div></details></article>`}).join('')||`<p class="muted">${B('No packages yet. Create a test package to get started.','Абонементов пока нет. Создай тестовый абонемент.')}</p>`}${open?`<form id="packageEditor" class="package-editor" onsubmit="event.preventDefault();packageSave()"><h3>${old?B('Edit package','Изменить абонемент'):B('New demo package','Новый демо-абонемент')}</h3><label>${B('Package name','Название абонемента')}<input id="pkgName" required maxlength="80" value="${esc(old?.name||'')}" placeholder="${B('e.g. 10 sessions','Например: 10 занятий')}"></label><label>${B('Number of sessions','Количество занятий')}<input id="pkgTotal" type="number" min="1" max="999" step="1" required value="${old?.total||10}"></label><div class="fields"><label>${B('Start date','Дата начала')}<input id="pkgStart" type="date" required value="${esc(old?.start||localDateISO(new Date()))}"></label><label>${B('Expiry date (optional)','Срок действия (необязательно)')}<input id="pkgEnd" type="date" value="${esc(old?.end||'')}"></label></div><p class="muted" id="pkgError" role="alert"></p><div class="actions"><button>${B('Save package','Сохранить')}</button><button type="button" class="secondary" onclick="packageCancel()">${B('Cancel','Отмена')}</button></div></form>`:''}</section>`}
 function packageSessionSelect(c,old){return `<label>${B('Package (optional)','Абонемент (необязательно)')}<select id="clientSessionPackage"><option value="">${B('No package','Без абонемента')}</option>${clientPackages(c).map(p=>`<option value="${esc(p.id)}" ${old?.packageId===p.id?'selected':''}>${esc(p.name)} · ${packageRemaining(c,p)} ${B('left','осталось')}</option>`).join('')}</select></label>`}
 function validateSessionPackage(c,s,err=$('sessionPackageError')){if(!s.packageId)return true;const p=clientPackages(c).find(p=>p.id===s.packageId);if(!p||!packageDateOK(p,s.date)){err.textContent=B('Choose a package valid on the session date.','Выбери абонемент, действующий на дату занятия.');return false}if(s.status==='completed'&&packageUsage(c,p.id,s.id)>=p.total){err.textContent=B('No sessions remaining in this package.','В абонементе не осталось занятий.');return false}return true}
 
 function clientList(){if(!Array.isArray(db.clients))db.clients=[];return db.clients;}
 function clientCurrent(){return clientList().find(c=>c.id===activeClient);}
 function clientCommit(next){const old=clientList();db.clients=next;if(!save()){db.clients=old;renderMetrics();notify(B('Not saved. Storage unavailable.','Не сохранено: хранилище недоступно.'));return false}return true;}
-function clientOpen(i){profilePanel="Sessions";packageOwner=null;packageEditor=null;const c=clientList()[i];if(!c)return;activeClient=c.id;clientEdit=false;sessionForm=false;sessionEdit=null;clients();document.querySelector('main').scrollTop=0}
-function clientNew(){profilePanel="Sessions";activeClient=null;clientEdit=true;sessionForm=false;clients();document.querySelector('main').scrollTop=0}
+function clientOpen(i){profilePanel="Profile";packageOwner=null;packageEditor=null;const c=clientList()[i];if(!c)return;activeClient=c.id;clientEdit=false;sessionForm=false;sessionEdit=null;clients();document.querySelector('main').scrollTop=0}
+function clientNew(){profilePanel="Profile";activeClient=null;clientEdit=true;sessionForm=false;clients();document.querySelector('main').scrollTop=0}
 function clientBack(){pendingClientPlan=null;packageOwner=null;packageEditor=null;activeClient=null;clientEdit=false;sessionForm=false;sessionEdit=null;preselectedClass='';clients();document.querySelector('main').scrollTop=0}
 function clientSave(){const old=clientCurrent(),alias=$('clientAlias').value.trim();if(!alias||!$('clientFictional').checked)return;const c={id:old?.id||makeEntryId(),alias,experience:$('clientExperience').value,goals:$('clientGoals').value.trim(),preferences:$('clientPreferences').value.trim(),injuries:$('clientInjuries').value.trim(),restrictions:$('clientRestrictions').value.trim(),sessions:old?.sessions||[],packages:clientPackages(old)};const next=old?clientList().map(x=>x.id===old.id?c:x):[c,...clientList()];if(!clientCommit(next))return;activeClient=c.id;clientEdit=false;if(returnToBooking())return;clients();notify(B('Demo profile saved.','Демо-профиль сохранён.'))}
 function clientRemove(){const c=clientCurrent();if(!c||!confirm(B('Delete this demo profile and its history? Saved classes will remain.','Удалить демо-профиль и историю? Сохранённые занятия останутся.')))return;if(clientCommit(clientList().filter(x=>x.id!==c.id)))clientBack()}
 function clientExperience(v){return ({new:B('New to Pilates','Новичок'),some:B('Some experience','Есть опыт'),experienced:B('Experienced','Опытный')})[v]||B('Not set','Не указано')}
-function clientForm(c){return `<section class="panel client-panel"><div class="sectionhead"><h3>${c?B('Edit demo profile','Редактировать демо-профиль'):B('New demo profile','Новый демо-профиль')}</h3></div><p class="demoNote">${B('Use fictional details only. Do not enter real names, contact or health information. Data stays in this browser without encryption or access controls.','Используй только вымышленные данные. Не вводи реальные имена, контакты и медицинские сведения. Данные хранятся в браузере без шифрования и контроля доступа.')}</p><form onsubmit="event.preventDefault();clientSave()"><label>${B('Fictional name / alias','Вымышленное имя / псевдоним')}<input id="clientAlias" required maxlength="60" value="${esc(c?.alias)}" placeholder="${B('e.g. Demo 01','Например: Демо 01')}"></label><label>${B('Pilates experience','Опыт пилатеса')}<select id="clientExperience">${['','new','some','experienced'].map(v=>`<option value="${v}" ${v===(c?.experience||'')?'selected':''}>${clientExperience(v)}</option>`).join('')}</select></label><label>${B('Goals (fictional)','Цели (вымышленные)')}<textarea id="clientGoals" maxlength="600">${esc(c?.goals)}</textarea></label><label>${B('Class preferences (fictional)','Предпочтения (вымышленные)')}<textarea id="clientPreferences" maxlength="600">${esc(c?.preferences)}</textarea></label><details class="intake"><summary>${B('Health intake · test data only','АНКЕТА ЗДОРОВЬЯ · ТОЛЬКО ТЕСТОВЫЕ ДАННЫЕ')}</summary><label>${B('Injuries / medical history (fictional)','Травмы / история здоровья (вымышленные)')}<textarea id="clientInjuries" maxlength="1000" placeholder="${B('Invented example only','Только вымышленный пример')}">${esc(c?.injuries)}</textarea></label><label>${B('Contraindications / clinician instructions (fictional)','Противопоказания / рекомендации врача (вымышленные)')}<textarea id="clientRestrictions" maxlength="1000">${esc(c?.restrictions)}</textarea></label><p class="muted">${B('Record only fictional examples. The app does not assess health, prescribe exercises or clear anyone for training.','Только вымышленные примеры. Приложение не оценивает здоровье, не назначает упражнения и не определяет допуск к занятиям.')}</p></details><label class="client-confirm"><input id="clientFictional" type="checkbox" required> ${B('I confirm all information is fictional.','Подтверждаю, что все сведения вымышлены.')}</label><div class="actions"><button>${B('Save demo profile','Сохранить демо-профиль')}</button><button type="button" class="secondary" onclick="${c?'clientEdit=false;clients()':'clientBack()'}">${B('Cancel','Отмена')}</button></div></form></section>`}
+function clientForm(c){return `<section class="panel client-panel"><div class="sectionhead"><h3>${c?B('Edit demo profile','Редактировать демо-профиль'):B('New demo profile','Новый демо-профиль')}</h3></div><p class="demoNote">${B('Use fictional details only. Do not enter real names, contact or health information. Data stays in this browser without encryption or access controls.','Используй только вымышленные данные. Не вводи реальные имена, контакты и медицинские сведения. Данные хранятся в браузере без шифрования и контроля доступа.')}</p><form onsubmit="event.preventDefault();clientSave()"><label>${B('Fictional name / alias','Вымышленное имя / псевдоним')}<input id="clientAlias" required maxlength="60" value="${esc(c?.alias)}" placeholder="${B('e.g. Demo 01','Например: Демо 01')}"></label><details class="intake" open><summary>${B('Health intake · test data only','АНКЕТА ЗДОРОВЬЯ · ТОЛЬКО ТЕСТОВЫЕ ДАННЫЕ')}</summary><label>${B('Injuries / medical history (fictional)','Травмы / история здоровья (вымышленные)')}<textarea id="clientInjuries" maxlength="1000" placeholder="${B('Invented example only','Только вымышленный пример')}">${esc(c?.injuries)}</textarea></label><label>${B('Contraindications / clinician instructions (fictional)','Противопоказания / рекомендации врача (вымышленные)')}<textarea id="clientRestrictions" maxlength="1000">${esc(c?.restrictions)}</textarea></label><p class="muted">${B('Record only fictional examples. The app does not assess health, prescribe exercises or clear anyone for training.','Только вымышленные примеры. Приложение не оценивает здоровье, не назначает упражнения и не определяет допуск к занятиям.')}</p></details><label>${B('Goals (fictional)','Цели (вымышленные)')}<textarea id="clientGoals" maxlength="600">${esc(c?.goals)}</textarea></label><label>${B('Class preferences (fictional)','Предпочтения (вымышленные)')}<textarea id="clientPreferences" maxlength="600">${esc(c?.preferences)}</textarea></label><label>${B('Pilates experience','Опыт пилатеса')}<select id="clientExperience">${['','new','some','experienced'].map(v=>`<option value="${v}" ${v===(c?.experience||'')?'selected':''}>${clientExperience(v)}</option>`).join('')}</select></label><label class="client-confirm"><input id="clientFictional" type="checkbox" required> ${B('I confirm all information is fictional.','Подтверждаю, что все сведения вымышлены.')}</label><div class="actions"><button>${B('Save demo profile','Сохранить демо-профиль')}</button><button type="button" class="secondary" onclick="${c?'clientEdit=false;clients()':'clientBack()'}">${B('Cancel','Отмена')}</button></div></form></section>`}
 function clientField(title,value){if(!value)return "";return `<div class="client-field"><small>${title}</small><p>${esc(value||B('Not set','Не указано'))}</p></div>`}
 function cancelSession(){sessionForm=false;sessionEdit=null;preselectedClass='';clients()}
 function clientSessionOpen(i=-1){profilePanel="Sessions";packageOwner=null;packageEditor=null;const c=clientCurrent();if(!c)return;sessionEdit=i<0?null:c.sessions[i]?.id;sessionForm=true;clients();editSheet('clientSessionEditor',cancelSession)}
@@ -2412,7 +2463,13 @@ function clientSessionSave(){const c=clientCurrent();if(!c||!$('clientSessionFic
 function clientSessionDelete(i){const c=clientCurrent();if(!c?.sessions[i]||!confirm(B('Remove this session from the history?','Убрать это занятие из истории?')))return;if(clientCommit(clientList().map(x=>x.id===c.id?{...x,sessions:x.sessions.filter((_,j)=>j!==i)}:x)))clients()}
 function clientSessionView(i){const s=clientCurrent()?.sessions[i];if(!s)return;if(s.snapshot)return viewSnapshot(s);const ci=db.classes.findIndex(c=>c.id===s.classId);if(ci>=0)openScheduledPlan(ci,clientList().indexOf(clientCurrent()),i);else notify(B('The original class was removed. Its history summary remains.','Исходный план удалён. Сводка в истории сохранена.'))}
 function clientSessionForm(c){const old=c.sessions.find(s=>s.id===sessionEdit),selected=old?.classId||preselectedClass;return `<section class="panel client-panel" id="clientSessionEditor"><h3>${old?B('Edit session','Изменить занятие'):B('Add session','Добавить занятие')}</h3><form onsubmit="event.preventDefault();clientSessionSave()"><div class="slotFields"><label>${B('Date','Дата')}<input id="clientDate" type="date" required value="${esc(old?.date||localDateISO(new Date()))}"></label><label>${B('Start time','Начало')}<input type="time" id="sessionTime" value="${esc(old?.time)}"></label></div><label>${B('Saved class','Сохранённое занятие')}<select id="clientClass" ${old?.snapshot?'disabled':''}><option value="">${B('No plan yet','Пока без плана')}</option>${old?.classId&&!db.classes.some(x=>x.id===old.classId)?`<option selected value="${esc(old.classId)}">${esc(old.className)}${B(' (removed)',' (удалено)')}</option>`:''}${db.classes.map(x=>`<option value="${esc(x.id)}" ${x.id===selected?'selected':''}>${esc(className(x))}</option>`).join('')}</select></label>${durationField(old?.minutes||suggestedSlot(db.classes.find(x=>x.id===selected)),!!old)}<label>${B('Status','Статус')}<select id="clientSessionStatus"><option value="planned">${B('Planned','Запланировано')}</option><option value="completed" ${old?.status==='completed'?'selected':''}>${B('Completed','Проведено')}</option></select></label>${packageSessionSelect(c,old)}<label>${B('Session notes (fictional)','Заметки к занятию (вымышленные)')}<textarea id="clientSessionNotes" maxlength="1000">${esc(old?.notes)}</textarea></label><label class="client-confirm"><input id="clientSessionFictional" type="checkbox" required> ${B('This is a fictional test session.','Это вымышленное тестовое занятие.')}</label><div id="sessionPackageError" role="alert" tabindex="-1"></div><div class="actions"><button type="submit">${B('Save session','Сохранить занятие')}</button><button type="button" class="secondary" onclick="cancelSession()">${B('Cancel','Отмена')}</button></div></form></section>`}
-function clients(){const c=clientCurrent();const warn=`<div class="client-warning"><strong>${B('Demo workspace','Демо-пространство')}</strong><p>${clientWarning()}</p></div>`;if(clientEdit){$('view').innerHTML=`<div class="saved-workspace clientEditor"><button class="secondary saved-back" onclick="${c?'clientEdit=false;clients()':'clientBack()'}">← ${tabs.clients}</button>${clientForm(c)}</div>`;return}if(!c)return clientDirectory(warn);const history=(c.sessions||[]).map((s,i)=>({s,i})).sort((a,b)=>b.s.date.localeCompare(a.s.date));$('view').innerHTML=`<div class="saved-workspace profilePage">${profileHeader(c)}${profileTabs()}<section class="profileBio" ${profilePanel==='Profile'?'':'hidden'}>${clientField('Pilates experience',c.experience?clientExperience(c.experience):'Not set')}${clientField(B('Goals','Цели'),c.goals)}${clientField(B('Preferences','Предпочтения'),c.preferences)}<details ${c.injuries||c.restrictions?'':'hidden'}><summary>${B('Health intake · fictional','Анкета здоровья · вымышленные данные')}</summary>${clientField(B('Injuries / medical history','Травмы / история здоровья'),c.injuries)}${clientField(B('Contraindications / clinician instructions','Противопоказания / рекомендации врача'),c.restrictions)}</details></section>${profilePanel==='Packages'?packageMarkup(c):''}<section class="panel client-panel" ${profilePanel==='Sessions'?'':'hidden'}><div class="sectionhead"><h3>${B('Class history','История занятий')}</h3><button class="secondary" onclick="clientSessionOpen()">+ ${B('Add session','Добавить')}</button></div>${history.map(({s,i})=>`<article class="client-history"><div class="sectionhead"><small>${esc(s.date)} ${esc(s.time)}</small><span class="client-status">${s.status==='completed'?B('Completed','Проведено'):B('Planned','Запланировано')}</span></div><h3>${esc(s.className)}</h3>${s.snapshot?`<button class="snapshotLink" onclick="clientSessionView(${i})">Saved program ↗</button>`:s.status==='completed'?'<small>No archived program</small>':''}<p class="muted">${classMin(+s.minutes||0)}${s.packageId?' · '+esc(clientPackages(c).find(p=>p.id===s.packageId)?.name||B('Package','Абонемент')):''}</p>${s.notes?`<p class="saved-note">${esc(s.notes)}</p>`:''}<details class="recordMenu"><summary>${B('Session actions','Действия с занятием')}</summary><div class="actions"><button class="secondary tiny" onclick="clientSessionView(${i})" ${s.snapshot||db.classes.some(x=>x.id===s.classId)?'':'disabled'}>${s.snapshot?'View snapshot':s.status==='completed'?'Current plan':'View class'}</button><button class="secondary tiny" onclick="clientSessionOpen(${i})">${B('Edit','Изменить')}</button><button class="secondary tiny" onclick="clientSessionDelete(${i})">${B('Remove','Убрать')}</button></div></details></article>`).join('')||`<p class="muted">${B('No sessions recorded yet.','Пока нет записей о занятиях.')}</p>`}</section>${sessionForm?clientSessionForm(c):''}</div>`}
+function clients(){const c=clientCurrent();const warn=`<div class="client-warning"><strong>${B('Demo workspace','Демо-пространство')}</strong><p>${clientWarning()}</p></div>`;if(clientEdit){$('view').innerHTML=`<div class="saved-workspace clientEditor"><button class="secondary saved-back" onclick="${c?'clientEdit=false;clients()':'clientBack()'}">← ${tabs.clients}</button>${clientForm(c)}</div>`;return}if(!c)return clientDirectory(warn);const history=(c.sessions||[]).map((s,i)=>({s,i})).sort((a,b)=>b.s.date.localeCompare(a.s.date));$('view').innerHTML=`<div class="saved-workspace profilePage">${profileHeader(c)}${profileTabs()}<section class="profileBio" ${profilePanel==='Profile'?'':'hidden'}><div class="profilePriorities">
+    ${clientField(B('Injuries & health history','Травмы и история здоровья'),c.injuries||B('Not recorded','Нет данных'))}
+    ${clientField(B('Restrictions & clinical guidance','Ограничения и рекомендации врача'),c.restrictions||B('Not recorded','Нет данных'))}
+    ${clientField(B('Goals','Цели'),c.goals||B('Not recorded','Нет данных'))}
+  </div>
+  ${clientField(B('Preferences','Предпочтения'),c.preferences)}
+  ${clientField(B('Pilates experience','Опыт занятий'),clientExperience(c.experience))}</section>${profilePanel==='Packages'?packageMarkup(c):''}<section class="panel client-panel" ${profilePanel==='Sessions'?'':'hidden'}><div class="sectionhead"><h3>${history.length} ${B(history.length===1?'session':'sessions','· Занятия')}</h3><button class="secondary" onclick="clientSessionOpen()">+ ${B('Add session','Добавить')}</button></div>${history.map(({s,i})=>`<article class="client-history"><div class="sectionhead"><small>${packageDateLabel(s.date)}${s.time?' · '+esc(s.time):''}</small><span class="client-status ${s.status==='planned'?'planned':''}">${s.status==='completed'?B('Completed','Проведено'):B('Planned','Запланировано')}</span></div><h3>${esc(s.className)}</h3>${s.snapshot?`<button class="snapshotLink" onclick="clientSessionView(${i})">Saved program ↗</button>`:s.status==='completed'?'<small>No archived program</small>':''}<p class="muted">${classMin(+s.minutes||0)}${s.packageId?' · '+esc(clientPackages(c).find(p=>p.id===s.packageId)?.name||B('Package','Абонемент')):''}</p>${s.notes?`<p class="saved-note">${esc(s.notes)}</p>`:''}<details class="recordMenu"><summary>${B('Actions','Действия')}</summary><div class="actions"><button class="secondary tiny" onclick="clientSessionView(${i})" ${s.snapshot||db.classes.some(x=>x.id===s.classId)?'':'disabled'}>${s.snapshot?'View snapshot':s.status==='completed'?'Current plan':'View class'}</button><button class="secondary tiny" onclick="clientSessionOpen(${i})">${B('Edit','Изменить')}</button><button class="secondary tiny" onclick="clientSessionDelete(${i})">${B('Remove','Убрать')}</button></div></details></article>`).join('')||`<p class="muted">${B('No sessions recorded yet.','Пока нет записей о занятиях.')}</p>`}</section>${sessionForm?clientSessionForm(c):''}</div>`}
 const homeBeforeClients=home;home=function(){homeBeforeClients();$('view').querySelector('.home-actions')?.insertAdjacentHTML('beforeend',`<button class="home-tile" onclick="go('clients')"><span class="nav-icon">${navIcon('clients')}</span><span><strong>${tabs.clients}</strong><small>${B('Profiles and class history · demo','Профили и история занятий · демо')}</small></span><span aria-hidden="true" style="flex:none;color:#888">›</span></button>`)};
 const goBeforeClients=go;go=function(t){fromAgenda=false;if(t==='clients'){packageOwner=null;packageEditor=null;activeClient=null;clientEdit=false;sessionForm=false;sessionEdit=null;preselectedClass=''}goBeforeClients(t)};
 
@@ -3093,8 +3150,8 @@ function profileHeader(c){
       </div>
     </details></div>
     <div class="client-heading">
-    <div><h2 class="saved-title">${esc(c.alias)}</h2><small>${B('Demo profile','Демо-профиль')}${c.experience?' · '+clientExperience(c.experience):''}</small></div></div>
-    <small class="demoHint">${B('Use fictional data only. Stored in this browser.','Только вымышленные данные. Хранятся в этом браузере.')}</small>`
+    <div><h2 class="saved-title">${esc(c.alias)}</h2></div></div>
+    <small class="demoHint">${B('Demo only · Fictional data stored in this browser.','Демо · Только вымышленные данные в этом браузере.')}</small>`
 }
 document.addEventListener('click',event=>{
   const menu=document.querySelector('.profileMenu[open]')
@@ -3587,10 +3644,10 @@ go=function(target){
   })
 }
 
-let profilePanel='Sessions'
+let profilePanel='Profile'
 function profileTabs(){
   return `<div class="profileTabs" role="group" aria-label="Client details">
-    ${['Sessions','Profile','Packages'].map(label=>`<button aria-pressed="${profilePanel===label}" onclick="switchProfile('${label}')">${label}</button>`).join('')}
+    ${['Profile','Sessions','Packages'].map(label=>`<button aria-pressed="${profilePanel===label}" onclick="switchProfile('${label}')">${B(label,{Sessions:'Занятия',Profile:'Профиль',Packages:'Абонементы'}[label])}</button>`).join('')}
   </div>`
 }
 function switchProfile(label){
