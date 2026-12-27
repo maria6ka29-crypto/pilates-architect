@@ -728,7 +728,7 @@ html[data-pa-theme] #view .nextClient{width:100%;padding:24px 0;backdrop-filter:
 html[data-pa-theme] #view .studyGlass{width:85%;justify-content:space-between;background:var(--veil)!important}
 #view .apNext{position:absolute;right:0;top:50%;transform:translateY(-50%);border-radius:50%;width:var(--control);height:var(--control);padding:0;font-size:22px}
 .apArt.pile{min-height:clamp(184px,24dvh,225px);margin:18px 0 30px}
-.pile .sunBall{width:min(38%,152px);right:1%;opacity:.82}
+.pile .sunBall{width:min(38%,152px);right:1%}
 #view .lib-intro h2{font-size:24px;margin:0}
 #view .apFilters summary{font-size:14px}
 #view .lib-tools{gap:4px}
@@ -1586,13 +1586,16 @@ body:has(.photoLibrary) #subnav .shelf summary{font-size:23px}
  }
  #view .collectionHead button svg{width:18px;height:18px}
  #view .apArt.flow{min-height:232px}
- #view .flow .sunBall{
-  width:min(57%,220px);right:1%;
+ #view .flow .sunBall{width:min(57%,220px);right:1%}
+ #view :is(.flow,.pile) .sunBall{
   background:radial-gradient(circle at 28% 22%,#fff5ce,#ffc871 27%,#ff962e 51%,#ff7915 60%,#ffb451 68%,#ffecb7 76%,#fff8dd 85%);
   box-shadow:inset -4px -6px 12px #fffada88,0 14px 42px #f6882638
  }
  html[data-pa-theme] #view .apArt.flow .glassPlan{
   width:62%;padding:20px clamp(14px,4.62vw,18px);gap:10px;
+ }
+ html[data-pa-theme] #view .apArt.flow .glassPlan,
+ html[data-pa-theme] #view .apArt.pile .studyGlass{
   background:var(--pa-preview)!important;border:1px solid var(--pa-preview-line);
   backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)
  }
