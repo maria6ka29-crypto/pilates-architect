@@ -1231,7 +1231,7 @@ html[data-pa-theme] #view .exerciseBrowser button.createExercise{
 .exerciseBrowser button svg{width:22px;height:22px;fill:none;stroke-width:1.6}
 #view .exerciseBrowser{min-width:0}
 /* Flat workspaces share one route list in both themes. */
-html[data-pa-theme=light]{--workspace-bg:#fff}
+html[data-pa-theme=light]{--workspace-bg:#ffffff}
 html[data-pa-theme=dark]{--workspace-bg:#1c1c1c}
 html[data-pa-theme] body:has(#view :is(.exerciseBrowser,.photoLibrary,.deck,.profilePage,.readPlan,.pa-builder,.clientEditor)){
  background:var(--workspace-bg)!important
@@ -1839,10 +1839,11 @@ html[data-pa-theme=dark]{--lesson-sky:#982b00}
  }
  .backupHint{display:block;padding:10px 12px}
  .backupHint{color:var(--muted);line-height:1.45;border-top:1px solid var(--line)}
+ html.lessonFinished,html.lessonFinished body,html.lessonFinished body dialog.studio.teach[open]{background:var(--workspace-bg)!important;transition:none}
  html.onLesson,html.onLesson body{background:var(--chrome)!important}
- html.onLesson dialog.studio.teach[open]{position:fixed;inset:0;width:100%;height:100%;min-height:100dvh;margin:0}
- html.onLesson dialog.teach::backdrop{background:var(--chrome);backdrop-filter:none;-webkit-backdrop-filter:none}
- html.onLesson .lesson{padding-top:calc(16px + env(safe-area-inset-top,0px))}
+ html:is(.onLesson,.lessonFinished) dialog.studio.teach[open]{position:fixed;inset:0;width:100%;height:100%;min-height:100dvh;margin:0}
+ html:is(.onLesson,.lessonFinished) dialog.teach::backdrop{background:var(--chrome);backdrop-filter:none;-webkit-backdrop-filter:none}
+ html:is(.onLesson,.lessonFinished) .lesson{padding-top:calc(16px + env(safe-area-inset-top,0px))}
  #notice{position:static!important;pointer-events:none}
  #view .moreTools{border-top:1px solid var(--line);margin-top:12px}
  #view .moreTools summary{padding:14px 0;cursor:pointer;font-size:15px}
@@ -2070,7 +2071,7 @@ html[data-pa-theme] #view #quickStudy .deckIntro .studyNow{position:relative;gri
 <div id="learningArchive"></div>
 </div></details><button type="button" class="pa-theme sunrise" onclick="paToggleTheme()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 14A9 9 0 1 1 10 3a9 9 0 0 0 11 11Z"/><g><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></g></svg></button></div><div class="workspace-top"><span>Workspace <span class="crumb">/</span> <span id="current-section">Home</span></span><span class="version"><span class="pa-controls"><button type="button" class="pa-theme" onclick="paToggleTheme()" aria-label="Dark theme" title="Dark theme" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button></span></span></div><div class="welcome"><p class="eyebrow">Personal workspace</p><h2>Your workspace</h2><p class="muted">Plan classes. Save ideas. Develop skills.</p></div><div id="metrics" class="metrics"></div><div id="subnav"></div><div id="view"></div><p id="notice" role="status"></p><footer>Independent prototype. Not affiliated with any Pilates school. Use only your own or authorized materials. Data is stored in this browser when local storage is available. Do not enter personal or medical client data.</footer></main><div role="navigation" id="mobileNav" class="mobile-nav" aria-label="Quick navigation"></div><div id="mobileMore" class="mobile-more" onclick="if(event.target===this)closeMore()"><div class="mobile-more-panel" role="dialog" aria-modal="true" aria-label="All sections"><div class="sectionhead"><h3>All sections</h3><button class="secondary" onclick="closeMore()">Close</button></div><div id="moreItems"></div></div></div><script>
 const paLang="en";
-const key='pa-independent-v1';let db={library:[],classes:[],journal:[],cards:[],cues:[]};let storageOK=true;try{const saved=localStorage.getItem(key);if(saved)db=JSON.parse(saved)}catch(e){storageOK=false}db.cues=Array.isArray(db.cues)?db.cues:[];let tab='archive',draft={name:'',target:55,rows:[]},revealed=new Set(),editLibId=null;try{const d=localStorage.getItem(key+'-draft');if(d)draft=JSON.parse(d)}catch(e){};const $=id=>document.getElementById(id);const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const journalLabel=v=>({"Личная практика": "Personal practice", "Наблюдение": "Observation", "Преподавание": "Teaching", "Обучение": "Education"}[v]||v);const makeEntryId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);const notify=t=>storageOK&&/^(Class|Entry|Card|Cue|Demo profile|Package|Photo|Goal) saved[.]$/.test(t)?savedTick(t):$('notice').textContent=t?t+(storageOK?'':' · Warning: local saving is unavailable. Export your data.'):'';function save(){try{localStorage.setItem(key,JSON.stringify(db));storageOK=true}catch(e){storageOK=false;notify('Storage is unavailable or full. Export a backup before closing.')}renderMetrics();return storageOK}function renderMetrics(){$('metrics').innerHTML=`<div class="metric"><strong>${db.library.length}</strong><small>Library entries</small></div><div class="metric"><strong>${db.classes.length}</strong><small>Class plans</small></div><div class="metric"><strong>${(db.journal.reduce((a,j)=>a+j.minutes,0)/60).toFixed(1)}</strong><small>Development hours</small></div>`}const tabs={home:'Home',builder:'Class Builder',map:'Movement Map',library:'Library',visual:'Photos',archive:'Archive',remix:'Remix',journal:'Journal',growth:'Statistics',cards:'Study Cards',settings:'Data'};const navIcons={"home":"<path d=\"m3 10 9-7 9 7v10H3zM9 20v-7h6v7\"/>","more":"<circle cx=\"5\" cy=\"12\" r=\"1\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/>","builder": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M8 8h8M8 12h8M8 16h5\"/>", "map": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 4v8h8\"/>", "archive": "<rect x=\"4\" y=\"7\" width=\"16\" height=\"13\" rx=\"2\"/><path d=\"M3 4h18v3H3zM10 11h4\"/>", "remix": "<path d=\"M4 7h3c4 0 6 10 10 10h3M17 14l3 3-3 3M4 17h3c4 0 6-10 10-10h3M17 4l3 3-3 3\"/>", "library": "<path d=\"M4 5h4v15H4zM10 5h4v15h-4zM16 5l4-1 3 15-4 1z\"/>", "visual": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><circle cx=\"8\" cy=\"9\" r=\"1.5\"/><path d=\"m4 17 5-5 4 4 3-3 4 4\"/>", "cue": "<path d=\"M4 4h16v13H9l-5 4zM8 8h8M8 12h5\"/>", "cards": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"16\" rx=\"2\"/><path d=\"M8 7h8M8 11h5M3 7v14h13\"/>", "journal": "<path d=\"M5 4h14v16H5zM9 4v16M12 8h4M12 12h4\"/>", "growth": "<path d=\"M4 4v16h16M8 16v-4M12 16V9M16 16V6\"/>", "settings": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2\"/>"};function navIcon(k){return `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${navIcons[k]||''}</svg>`}function render(){renderMetrics();$('metrics').hidden=true;navigation();({home:archive, builder,map:movementMap,library,visual:visualLibrary,archive,remix:remixView,journal,growth:teacherGrowth,cards,settings,clients}[tab])()}function keepDraft(){let ok=true;try{localStorage.setItem(key+'-draft',JSON.stringify(draft))}catch(e){storageOK=false;ok=false}if($('draftStatus'))$('draftStatus').textContent=ok?'Draft saved on this device':'Local saving unavailable · export your data'}function go(t){keepDraft();closeMore();tab=t;render();notify('');document.querySelector('main').scrollTop=0}function renderMobile(){const quick=[['home','Home'],['builder','Plan'],['library','Library'],['journal','Journal']];$('mobileNav').innerHTML=quick.map(([k,t])=>`<button class="${tab===k?'active':''}" ${tab===k?'aria-current="page"':''} onclick="go('${k}')">${navIcon(k)}<span>${t}</span></button>`).join('')+`<button class="${quick.some(x=>x[0]===tab)?'':'active'}" onclick="openMore()" aria-label="All sections">${navIcon('more')}<span>More</span></button>`;$('moreItems').innerHTML=Object.keys(tabs).filter(k=>!quick.some(x=>x[0]===k)).map(k=>`<button class="${tab===k?'active':''}" onclick="go('${k}')"><span class="nav-icon">${navIcon(k)}</span>${tabs[k]}</button>`).join('')}
+const key='pa-independent-v1';let db={library:[],classes:[],journal:[],cards:[],cues:[]};let storageOK=true;try{const saved=localStorage.getItem(key);if(saved)db=JSON.parse(saved)}catch(e){storageOK=false}db.cues=Array.isArray(db.cues)?db.cues:[];let tab='archive',draft={name:'',target:55,rows:[]},revealed=new Set(),editLibId=null;try{const d=localStorage.getItem(key+'-draft');if(d)draft=JSON.parse(d)}catch(e){};const $=id=>document.getElementById(id);const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const journalLabel=v=>({"Личная практика": "Personal practice", "Наблюдение": "Observation", "Преподавание": "Teaching", "Обучение": "Education"}[v]||v);const makeEntryId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);const notify=t=>storageOK&&/^(Class|Entry|Card|Cue|Demo profile|Package|Photo|Goal) saved[.]$/.test(t)?savedTick(t):$('notice').textContent=t?t+(storageOK?'':' · Warning: local saving is unavailable. Export your data.'):'';function save(){try{localStorage.setItem(key,JSON.stringify(db));storageOK=true}catch(e){storageOK=false;notify('Storage is unavailable or full. Export a backup before closing.')}renderMetrics();return storageOK}function renderMetrics(){$('metrics').innerHTML=`<div class="metric"><strong>${db.library.length}</strong><small>Library entries</small></div><div class="metric"><strong>${db.classes.length}</strong><small>Class plans</small></div><div class="metric"><strong>${(db.journal.reduce((a,j)=>a+j.minutes,0)/60).toFixed(1)}</strong><small>Development hours</small></div>`}const tabs={home:'Home',builder:'Class Builder',map:'Movement Map',library:'Library',archive:'Archive',remix:'Remix',journal:'Journal',growth:'Statistics',cards:'Study Cards',settings:'Data'};const navIcons={"home":"<path d=\"m3 10 9-7 9 7v10H3zM9 20v-7h6v7\"/>","more":"<circle cx=\"5\" cy=\"12\" r=\"1\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/>","builder": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M8 8h8M8 12h8M8 16h5\"/>", "map": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 4v8h8\"/>", "archive": "<rect x=\"4\" y=\"7\" width=\"16\" height=\"13\" rx=\"2\"/><path d=\"M3 4h18v3H3zM10 11h4\"/>", "remix": "<path d=\"M4 7h3c4 0 6 10 10 10h3M17 14l3 3-3 3M4 17h3c4 0 6-10 10-10h3M17 4l3 3-3 3\"/>", "library": "<path d=\"M4 5h4v15H4zM10 5h4v15h-4zM16 5l4-1 3 15-4 1z\"/>", "visual": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><circle cx=\"8\" cy=\"9\" r=\"1.5\"/><path d=\"m4 17 5-5 4 4 3-3 4 4\"/>", "cue": "<path d=\"M4 4h16v13H9l-5 4zM8 8h8M8 12h5\"/>", "cards": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"16\" rx=\"2\"/><path d=\"M8 7h8M8 11h5M3 7v14h13\"/>", "journal": "<path d=\"M5 4h14v16H5zM9 4v16M12 8h4M12 12h4\"/>", "growth": "<path d=\"M4 4v16h16M8 16v-4M12 16V9M16 16V6\"/>", "settings": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2\"/>"};function navIcon(k){return `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${navIcons[k]||''}</svg>`}function render(){renderMetrics();$('metrics').hidden=true;navigation();({home:archive, builder,map:movementMap,library,archive,remix:remixView,journal,growth:teacherGrowth,cards,settings,clients}[tab])()}function keepDraft(){let ok=true;try{localStorage.setItem(key+'-draft',JSON.stringify(draft))}catch(e){storageOK=false;ok=false}if($('draftStatus'))$('draftStatus').textContent=ok?'Draft saved on this device':'Local saving unavailable · export your data'}function go(t){keepDraft();closeMore();tab=t;render();notify('');document.querySelector('main').scrollTop=0}function renderMobile(){const quick=[['home','Home'],['builder','Plan'],['library','Library'],['journal','Journal']];$('mobileNav').innerHTML=quick.map(([k,t])=>`<button class="${tab===k?'active':''}" ${tab===k?'aria-current="page"':''} onclick="go('${k}')">${navIcon(k)}<span>${t}</span></button>`).join('')+`<button class="${quick.some(x=>x[0]===tab)?'':'active'}" onclick="openMore()" aria-label="All sections">${navIcon('more')}<span>More</span></button>`;$('moreItems').innerHTML=Object.keys(tabs).filter(k=>!quick.some(x=>x[0]===k)).map(k=>`<button class="${tab===k?'active':''}" onclick="go('${k}')"><span class="nav-icon">${navIcon(k)}</span>${tabs[k]}</button>`).join('')}
 function openMore(){$('mobileMore').classList.add('open');$('mobileMore').querySelector('button').focus()}function closeMore(){$('mobileMore').classList.remove('open')}document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('mobileMore').classList.contains('open')){closeMore();$('mobileNav').lastElementChild.focus()}});
 function home(){const tiles=[['builder',(draft.rows.length||draft.sections?.length)?'Continue draft':'Create a plan',(draft.rows.length||draft.sections?.length)?`${draft.rows.length} items · ${classTime(draft)} min`:'Build a sequence'],['library','My Library','Exercises and personal notes'],['journal','Add entry','Log professional development hours']];$('view').innerHTML=`<h3>Quick actions</h3><div class="home-actions">${tiles.map(([k,t,d])=>`<button class="home-tile ${k==='builder'?'primary-tile':''}" onclick="go('${k}')"><span class="nav-icon">${navIcon(k)}</span><span><strong>${esc(t)}</strong><small>${esc(d)}</small></span><span aria-hidden="true" style="flex:none;color:#888">›</span></button>`).join('')}</div><section class="panel home-recent"><div class="sectionhead"><h3>Recent plans</h3><button class="secondary tiny" onclick="go('archive')">All plans</button></div>${db.classes.slice(0,4).map(c=>`<div class="item"><div><strong>${esc(c.name)}</strong><p class="muted">${c.rows.length} items · ${classTime(c)} min</p></div><button class="secondary tiny" onclick="loadClass('${esc(c.id)}')">Open</button></div>`).join('')||'<div class="empty"><strong>Your classes will appear here</strong>Create and save your first plan.</div>'}</section>`}
 function safeMinutes(v){return Math.max(0,Math.min(1440,Math.round(Number(v)||0)))}
@@ -2168,7 +2169,7 @@ function barRows(entries,max,suffix=' min'){return `<div class="bars">${entries.
 let mapPlan='draft';function movementMap(){const c=mapPlan==='draft'?draft:db.classes.find(x=>x.id===mapPlan)||draft;const total=(c.sections||[]).reduce((a,g)=>a+Math.max(0,+g.duration||0),0),counts=new Map();let tagged=0;for(const r of c.rows){const m=(r.movement||'').trim();const n=Math.max(0,+r.minutes||0);if(m)tagged+=n;counts.set(m||'Uncategorized',(counts.get(m||'Uncategorized')||0)+n)}$('view').innerHTML=`<section class="panel"><p class="kicker">01 / Movement Map</p><h2>Movement Map</h2><p class="muted">Time distribution across your custom categories. Not an assessment of session safety or quality.</p><div class="fields"><label>Plan<select onchange="mapPlan=this.value;movementMap()"><option value="draft">Current draft</option>${db.classes.map(x=>`<option value="${esc(x.id)}" ${mapPlan===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label></div><div class="metrics"><div class="metric"><strong>${total}</strong><small>Total minutes</small></div><div class="metric"><strong>${total?Math.round(tagged/total*100):0}%</strong><small>Time categorized</small></div><div class="metric"><strong>${counts.size-(counts.has('Uncategorized')?1:0)}</strong><small>Categories</small></div></div>${total?barRows([...counts].sort((a,b)=>b[1]-a[1]),total):'<p class="muted" style="margin-top:18px">Add items and specify a movement type in the builder.</p>'}<div class="actions"><button class="secondary" onclick="editMapPlan()">Edit plan</button></div></section><section class="panel"><h3>Sequence</h3>${c.rows.map((r,i)=>`<div class="item"><div><strong>${i+1}. ${esc(r.name||'Untitled')}</strong><p class="muted">${esc(r.movement||'Uncategorized')}</p></div><span>${+r.minutes||0} min</span></div>`).join('')||'<p class="muted">No items.</p>'}</section>`}function editMapPlan(){if(mapPlan==='draft')go('builder');else loadClass(mapPlan)}
 
 function validPhoto(v){return typeof v==='string'&&v.length<=250000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v)}
-async function attachPhoto(file,eid=null){if(!file)return;if(!eid)return;if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>12000000)return notify('Choose JPG, PNG or WebP up to 12 MB.');let url;try{url=URL.createObjectURL(file);const img=new Image();img.src=url;await img.decode();let scale=Math.min(1,720/Math.max(img.width,img.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);let photo=canvas.toDataURL('image/jpeg',.72);if(!validPhoto(photo))photo=canvas.toDataURL('image/jpeg',.42);if(!validPhoto(photo))throw Error('Photo too large');const e=db.library.find(x=>x.id===eid);if(!e)throw Error('Entry not found');const old=e.photo;e.photo=photo;if(!save()){e.photo=old;save();throw Error('Local storage is full')}if(tab==='visual')visualLibrary();else if(tab==='library'&&$('libItems'))showLibrary();notify('Photo saved.');return true}catch(e){notify('Could not save photo: '+e.message)}finally{if(url)URL.revokeObjectURL(url)}}function removePhoto(eid){const e=db.library.find(x=>x.id===eid);if(e&&confirm('Remove photo but keep the exercise?')){delete e.photo;save();visualLibrary();notify('Photo removed.')}}
+async function attachPhoto(file,eid=null){if(!file)return;if(!eid)return;if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>12000000)return notify('Choose JPG, PNG or WebP up to 12 MB.');let url;try{url=URL.createObjectURL(file);const img=new Image();img.src=url;await img.decode();let scale=Math.min(1,720/Math.max(img.width,img.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);let photo=canvas.toDataURL('image/jpeg',.72);if(!validPhoto(photo))photo=canvas.toDataURL('image/jpeg',.42);if(!validPhoto(photo))throw Error('Photo too large');const e=db.library.find(x=>x.id===eid);if(!e)throw Error('Entry not found');const old=e.photo;e.photo=photo;if(!save()){e.photo=old;save();throw Error('Local storage is full')}if(tab==='library'&&$('libItems'))showLibrary();notify('Photo saved.');return true}catch(e){notify('Could not save photo: '+e.message)}finally{if(url)URL.revokeObjectURL(url)}}function removePhoto(eid){const e=db.library.find(x=>x.id===eid);if(e&&confirm('Remove photo but keep the exercise?')){delete e.photo;save();if(tab==='library')showLibrary();notify('Photo removed.')}}
 function remixView(){$('view').innerHTML=`<section class="panel"><p class="kicker">04 / Session Remix</p><h2>Session variations</h2><p class="muted">Create a separate copy of a plan and change its sequence, timing and cues. The original stays in the archive.</p>${db.classes.map(c=>`<div class="item"><div><strong>${esc(c.name)}</strong><p class="muted">${c.rows.length} items · ${classTime(c)} min</p></div><button class="secondary tiny" onclick="remixClass('${esc(c.id)}')">Create variation</button></div>`).join('')||'<p class="muted" style="margin-top:15px">Save at least one plan in the builder first.</p>'}<div class="actions"><button class="secondary" onclick="go('builder')">Open builder</button></div></section>`}function remixClass(cid){const c=db.classes.find(x=>x.id===cid);if(!c)return;if(hasUnsavedPlan()&&!confirm('Replace the current draft with a copy of the selected plan? Saved plans will remain.'))return;draft=JSON.parse(JSON.stringify(c));delete draft.id;draft.name=c.name+' — variation';go('builder');notify('Separate draft created. Save it as a new plan.')}
 let growthPeriod='all';function teacherGrowth(){const now=new Date(), ym=localDateISO(now).slice(0,7);const entries=db.journal.filter(j=>growthPeriod==='all'||j.date.slice(0,7)===ym);const total=entries.reduce((a,j)=>a+(+j.minutes||0),0);const types=new Map(),months=new Map();for(const j of entries){types.set(j.type||'Other',(types.get(j.type||'Other')||0)+(+j.minutes||0));const m=j.date.slice(0,7)||'No date';months.set(m,(months.get(m)||0)+(+j.minutes||0))}const series=[...months].sort((a,b)=>a[0].localeCompare(b[0])).slice(-12);$('view').innerHTML=`<section class="panel"><p class="kicker">05 / Teacher Growth</p><h2>Professional development</h2><p class="muted">Journal statistics, without automatic qualification assessment.</p><div class="fields"><label>Period<select onchange="growthPeriod=this.value;teacherGrowth()"><option value="all" ${growthPeriod==='all'?'selected':''}>All time</option><option value="month" ${growthPeriod==='month'?'selected':''}>This month</option></select></label></div><div class="metrics"><div class="metric"><strong>${(total/60).toFixed(1)}</strong><small>Logged hours</small></div><div class="metric"><strong>${entries.length}</strong><small>Entries in period</small></div><div class="metric"><strong>${db.classes.length}</strong><small>Total plans</small></div></div><div class="actions"><button class="secondary" onclick="go('journal')">Add entry</button></div></section><section class="panel"><h3>Activity types</h3>${types.size?barRows([...types].map(([k,v])=>[journalLabel(k),v/60]),total/60,' h'):'<p class="muted">No entries in this period.</p>'}</section><section class="panel"><h3>Hours by month (up to 12 most recent months with entries)</h3>${series.length?barRows(series.map(([k,v])=>[journalLabel(k),v/60]),Math.max(...series.map(x=>x[1]))/60,' h'):'<p class="muted">No data.</p>'}</section>`}
 
@@ -2236,7 +2237,7 @@ archive=betaDecorate(archive,'archive',B('Class Archive','Архив занят�
 remixView=betaDecorate(remixView,'remix',B('Session Remix','Вариации программ'),B('Create a separate variation while keeping the original.','Создай отдельную вариацию, сохранив оригинал.'));
 movementMap=function(){const c=classCopy(mapPlan==='draft'?draft:db.classes.find(x=>x.id===mapPlan)||draft),detail=isDetailed(c),unit=detail?B(' min',' мин'):B(' exercises',' упр.'),counts=new Map();let total=0,tagged=0;for(const r of c.rows){const tag=(r.movement||'').trim(),n=detail?safeMinutes(r.minutes):1;total+=n;if(tag)tagged+=n;const k=tag||B('Uncategorized','Без категории');counts.set(k,(counts.get(k)||0)+n)}let pos=0,segments=[...counts.values()].filter(v=>v>0).map((v,i)=>{let start=pos;pos+=100*v/total;return `var(--beta-tone${i%5}) ${start}% ${pos}%`});$('view').innerHTML=`<div class="beta-page">${intro(B('Movement Map','Карта движений'),detail?B('Planned exercise time by movement category.','Время упражнений по категориям движений.'):B('Exercise count by movement category. Section minutes are not estimated per exercise.','Количество упражнений по категориям. Время секций не распределяется между упражнениями.'))}<section class="panel beta-panel"><label>${B('Plan','План')}<select onchange="mapPlan=this.value;movementMap()"><option value="draft">${B('Current draft','Текущий черновик')}</option>${db.classes.map(x=>`<option value="${esc(x.id)}" ${mapPlan===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>${stats([[classTime(c),B('Program minutes','Минут по плану')],[c.rows.length,B('Exercises','Упражнения')],[total?Math.round(tagged/total*100)+'%':'0%',B('Categorized','Размечено')]])}${total?`<div class="beta-donut-wrap"><div class="beta-donut" style="background:conic-gradient(${segments.join(',')})"><div><strong>${total}</strong><small>${unit.trim()}</small></div></div></div>${barRows([...counts].sort((a,b)=>b[1]-a[1]),total,unit)}`:`<p class="muted">${B('No data yet.','Пока нет данных.')}</p>`}<p class="hint">${B('Not a safety or quality assessment.','Не оценка безопасности или качества.')}</p><button class="secondary" onclick="editMapPlan()">${B('Edit plan','Редактировать план')}</button></section></div>`};
 const baseSettings=settings;settings=function(){baseSettings();$('view').insertAdjacentHTML('afterbegin',intro(B('Settings & data','Настройки и данные'),B('Your independent local workspace.','Твоё независимое локальное пространство.')));$('view').insertAdjacentHTML('beforeend',`<section class="panel beta-panel"><h3>${B('Appearance','Оформление')}</h3><div class="beta-entry-top"><div><strong>${B('Light / Dark','Светлая / Тёмная')}</strong><small>${B('Switch the interface theme','Переключить тему интерфейса')}</small></div><button class="secondary" onclick="paToggleTheme()">${B('Switch','Сменить')}</button></div></section><section class="panel beta-panel"><h3>Pilates Architect · Beta 13</h3><p class="muted">${B('Data is stored on this device. No account or cloud sync yet. Use only your own or authorized materials. Avoid personal or medical client data.','Данные хранятся на устройстве. Аккаунтов и облачной синхронизации пока нет. Используй только собственные или разрешённые материалы. Не добавляй личные и медицинские данные клиентов.')}</p></section>`)};
-const baseMobile=renderMobile;renderMobile=function(){baseMobile();$('moreItems').innerHTML=[[B('Planning','Планирование'),['archive','map','remix']],[B('Knowledge','База знаний'),['visual','cards']],[B('Workspace','Рабочее пространство'),['growth','settings']]].map(([g,keys])=>`<div class="beta-more-group"><small>${g}</small>${keys.map(k=>`<button class="${tab===k?'active':''}" onclick="go('${k}')"><span class="nav-icon">${navIcon(k)}</span><span>${tabs[k]}</span><span class="beta-chevron">›</span></button>`).join('')}</div>`).join('')};
+const baseMobile=renderMobile;renderMobile=function(){baseMobile();$('moreItems').innerHTML=[[B('Planning','Планирование'),['archive','map','remix']],[B('Knowledge','База знаний'),['cards']],[B('Workspace','Рабочее пространство'),['growth','settings']]].map(([g,keys])=>`<div class="beta-more-group"><small>${g}</small>${keys.map(k=>`<button class="${tab===k?'active':''}" onclick="go('${k}')"><span class="nav-icon">${navIcon(k)}</span><span>${tabs[k]}</span><span class="beta-chevron">›</span></button>`).join('')}</div>`).join('')};
 
 
 // v17: saved classes can be viewed without altering the active draft.
@@ -2799,7 +2800,7 @@ function viewSnapshot(s){
 /* minimal.js */
 const apArrow='<svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16 16 4M5 4h11v11"/></svg>'
 const classesLabel=B('Classes','Занятия')
-const libraryPages=['library','visual','cards']
+const libraryPages=['library','cards']
 const classPages=['archive','builder','map','remix']
 tabs.journal=B('Calendar','Календарь')
 navIcons.journal='<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h2"/>'
@@ -3085,7 +3086,7 @@ function bookSession(){
   }
 }
 function libraryMenu(){
-  const titles=[B('Exercises','Упражнения'),B('Photos','Фото'),B('Study cards','Карточки')]
+  const titles=[B('Exercises','Упражнения'),B('Study cards','Карточки')]
   return `<details class="shelf"><summary>${tabs.library}<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></summary>
   <div>${libraryPages.map((k,i)=>`<button ${tab===k?'aria-current="page"':''} onclick="go('${k}')">${navIcon(k)}${titles[i]}${tab===k?'<span>✓</span>':''}</button>`).join('')}</div></details>`
 }
@@ -3358,66 +3359,41 @@ function clientResults(){
       <small class="visitTime">${next?[next.date===today&&next.time?'':directoryDate(next.date),next.time].filter(Boolean).map(esc).join(' · '):''}</small>${chevron('right')}</button>`
   }).join('')||'<p class="muted">No matching clients</p>'
 }
+// Use the resting CSS transforms as the final frame so focus and touch still work.
+function fanStudyCards(art){
+  if(!art)return
+  const spread={duration:680,easing:'cubic-bezier(.22,.82,.22,1)',fill:'backwards'}
+  art.querySelector('.backCard')?.animate?.([
+    {transform:'translate(18%,-5%) rotate(1deg)'},
+    {transform:'translate(-2%,0) rotate(-16deg)',offset:.75},
+    {}
+  ],spread)
+  art.querySelector('.sunBall')?.animate?.([
+    {transform:'translate(-46%,-46%) scale(.67)',opacity:0},
+    {transform:'translate(-8%,-50%) scale(.97)',opacity:1,offset:.7},
+    {}
+  ],{...spread,delay:55,duration:740})
+  art.querySelector('.frontCard')?.animate?.([
+    {transform:'translate(-4%,4%) rotate(-2deg)'},
+    {transform:'translate(1%,-3%) rotate(11deg)',offset:.68},
+    {}
+  ],{...spread,delay:80,duration:760})
+}
+
 // Animate route changes only, never filter results or form updates.
 const beforeApricot=go
 go=function(target){
+  if(target==='visual')target='library'
   const previous=tab
   pendingClientPlan=null
   if(target==='cards'&&previous!==target&&!cardForm){studyMode=true;studyReveal=false}
   beforeApricot(target)
   if(previous===target||matchMedia('(prefers-reduced-motion: reduce)').matches)return
   const scene=$('view')
+  if(target==='library')fanStudyCards(scene.querySelector('.deckIntro .firstDeckArt'))
   scene?.animate?.([{opacity:.7,translate:'0 4px'},{opacity:1,translate:'0 0'}],{
     duration:180,easing:'cubic-bezier(.2,.7,.25,1)'
   })
-}
-
-function visualLibrary(){
-  const photos=db.library.map((entry,i)=>({entry,i})).filter(({entry})=>validPhoto(entry.photo))
-  const n=photos.length
-  $('view').innerHTML=`<section class="photoLibrary">
-    <div class="deckHead"><h2 class="page-title">Photos</h2>
-      ${n?`<button class="newCard" aria-label="Add photo" onclick="openPhotoSheet()">${libIcon('plus')}</button>`:''}
-    </div>
-    ${n?`<p class="photoCount">${n} ${n===1?'photo':'photos'}</p>
-      <div class="photoGrid">${photos.map(({entry:e,i})=>`
-        <button onclick="exerciseCard(${i})">
-          <img loading="lazy" src="${esc(e.photo)}" alt="">
-          <strong>${esc(e.name)}</strong>
-          <small>${esc(equipmentLabel(e.equipment||''))}</small>
-        </button>`).join('')}</div>`:
-    `<div class="noDeck">
-      <span class="emptySymbol" aria-hidden="true">${libIcon('image')}</span>
-      <h3>Your first photo</h3>
-      <p>${db.library.length?'Choose an exercise and add a photo to remember the movement.':'Create an exercise, then add a photo to start your gallery.'}</p>
-      <button onclick="openPhotoSheet()">${libIcon('plus')}${db.library.length?'Add photo':'New exercise'}</button>
-    </div>`}
-  </section>`
-}
-function openPhotoSheet(){
-  if(!db.library.length){go('library');libOpen();return}
-  const d=studioDialog('Add photo')
-  d.innerHTML=sheetTitle('Add photo')+`<label>Exercise<select id="photoExercise">${db.library.map((e,i)=>`<option value="${i}">${esc(e.name)}${e.equipment?' · '+esc(equipmentLabel(e.equipment)):''}</option>`).join('')}</select></label>
-    <p>${libWords.permit} ${libWords.photoLimit}</p>
-    <input id="photoInput" aria-label="Exercise photo" type="file" accept="image/jpeg,image/png,image/webp" hidden>
-    <p role="alert"></p>
-    <button class="wideAction" type="button"></button>`
-  const choose=d.querySelector('select'),file=d.querySelector('input'),action=d.querySelector('.wideAction')
-  choose.onchange=()=>{action.textContent=validPhoto(db.library[choose.value].photo)?'Replace photo':'Choose photo'}
-  choose.onchange()
-  action.onclick=()=>file.click()
-  file.onchange=async()=>{
-    if(!file.files[0])return
-    action.disabled=choose.disabled=true
-    const saved=await attachPhoto(file.files[0],db.library[choose.value].id)
-    if(saved)d.close()
-    else{
-      d.querySelector('[role=alert]').textContent=$('notice').textContent||'Could not save photo.'
-      file.value=''
-      action.disabled=choose.disabled=false
-    }
-  }
-  showSheet(d)
 }
 
 let profilePanel='Sessions'
@@ -3519,12 +3495,14 @@ function confirmation(d,id,owner,program){
 // Match browser chrome to the visible surface, including modal transitions.
 function syncChrome(){
   const root=document.documentElement
-  const teaching=!!document.querySelector('dialog.teach[open] .classClock')
+  const dialog=document.querySelector('dialog.teach[open]')
+  const teaching=!!dialog?.querySelector('.classClock')
   root.classList.toggle('onLesson',teaching)
-  const surface=document.querySelector('dialog.teach[open]')||document.body
-  const color=teaching?getComputedStyle(root).getPropertyValue('--lesson-sky').trim():getComputedStyle(surface).backgroundColor
-  document.querySelector('meta[name=theme-color]').content=color
+  root.classList.toggle('lessonFinished',!!dialog&&!teaching)
+  const color=getComputedStyle(root).getPropertyValue(teaching?'--lesson-sky':'--workspace-bg').trim()
   root.style.setProperty('--chrome',color)
+  const meta=document.querySelector('meta[name=theme-color]')
+  if(meta.content!==color)meta.content=color
 }
 const chromeObserver=new MutationObserver(syncChrome)
 chromeObserver.observe(document.documentElement,{attributes:true,attributeFilter:['data-pa-theme']})
@@ -3649,6 +3627,7 @@ function teach(i,sessionId,clientId){
       <span>${esc(className(c))}</span><h1>Class complete</h1>
       <dl class="lessonStats"><div><dt>Duration</dt><dd>${clock()}</dd></div><div><dt>Exercises</dt><dd>${steps.length}</dd></div></dl></div>
       <button class="wideAction">Done</button></div>`
+    syncChrome()
     if(sessionId){
       return confirmation(d,sessionId,clientId,c)
     }
@@ -3791,7 +3770,7 @@ function exerciseCard(i){
   const fields={...techniqueFields,notes:'Notes',movement:'Movement type',tags:'Tags'}
   d.innerHTML=`<article><header><button aria-label="Back" onclick="this.closest('dialog').close()">${studioIcon('back')}</button>
     <button class="bookmark" aria-label="Favorite" aria-pressed="${!!e.favorite}">${studioIcon('mark')}</button>
-    <button onclick="this.closest('dialog').close();if(tab==='visual')go('library');libOpen(${i})">Edit</button></header>
+    <button onclick="this.closest('dialog').close();libOpen(${i})">Edit</button></header>
     <h1>${esc(e.name)}</h1><p>${levelBadge(e.level)} ${esc(equipmentLabel(e.equipment||''))}</p>
     <div class="exercisePhoto">${validPhoto(e.photo)?'<img alt="" src="'+esc(e.photo)+'">':''}</div>
     <details class="photoEditor"><summary>${validPhoto(e.photo)?libWords.changePhoto:libWords.photo}</summary>
