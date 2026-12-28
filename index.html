@@ -694,7 +694,7 @@ body .mobile-top .pa-theme svg{stroke:currentColor!important}
 }
 
 @media screen{
-html[data-pa-theme=light]{--ink:#25211e;--accent:var(--ink);--bg:#faf8f3;--paper:#fffcf8;--surface:#f3eee7;--muted:#6d625a;--quiet:var(--muted);--line:#e4dcd3;--edge:#ffffffe6;--veil:#fff8;--glass:#fffdf6c9}
+html[data-pa-theme=light]{--ink:#25211e;--accent:var(--ink);--bg:#fff;--paper:#fffcf8;--surface:#f3eee7;--muted:#6d625a;--quiet:var(--muted);--line:#e4dcd3;--edge:#ffffffe6;--veil:#fff8;--glass:#fffdf6c9}
 html[data-pa-theme=dark]{--ink:#fff8ec;--accent:var(--ink);--bg:#1d1c1c;--paper:#252321;--surface:#312e2b;--muted:#d0c3b9;--quiet:var(--muted);--line:#49433e;--edge:#ffffff26;--veil:#26232183;--glass:#302d29d9}
 
 html[data-pa-theme] body main,html[data-pa-theme] #view{background:transparent!important}
@@ -1539,7 +1539,7 @@ body:has(.photoLibrary) #subnav .shelf summary{font-size:23px}
   --pa-preview:#2623218a;--pa-preview-line:#ffffff36;
   --pa-search:#2523217a;--glass:#302d29f0;
  }
- html[data-pa-theme] body{background:var(--bg)!important}
+ html[data-pa-theme] body{background:var(--workspace-bg)!important}
  html[data-pa-theme] #mobileNav{
   min-height:68px;border-radius:34px;padding:6px 10px;
   box-shadow:0 5px 24px #21170f14
@@ -2260,13 +2260,19 @@ html[data-pa-theme] body dialog.exercisePage .saveBar button.linkedAction{
 
 /* The four controls stay in fixed grid columns as the pill glides across them. */
 @media screen and (forced-colors:none){
- html[data-pa-theme=light]{--dock-glass:#ffffff66;--dock-light:1.24;--dock-edge:#30120012;--dock-tint:#000}
- html[data-pa-theme=dark]{--dock-glass:#14141463;--dock-light:.72;--dock-edge:#ffffff2e;--dock-tint:#fffaf6}
+ html[data-pa-theme=light]{--dock-glass:rgba(49,39,32,.068);--dock-filter:blur(4.5px) saturate(100%);--dock-edge:#3119091c;--dock-tint:#000}
+ html[data-pa-theme=dark]{--dock-glass:rgba(22,18,16,.22);--dock-filter:blur(4.5px) saturate(100%) brightness(.58);--dock-edge:#ffffff38;--dock-tint:#fffaf6}
  html[data-pa-theme] body:has(main #view) #mobileNav{
   background:var(--dock-glass)!important;border:1px solid var(--dock-edge);
-  box-shadow:inset 0 1px 0 #ffffff24,0 5px 22px #2212030d;
-  backdrop-filter:blur(14px) saturate(125%) brightness(var(--dock-light));-webkit-backdrop-filter:blur(14px) saturate(125%) brightness(var(--dock-light));
+  box-shadow:0 2px 6px #22120308;
+  backdrop-filter:var(--dock-filter);-webkit-backdrop-filter:var(--dock-filter);
   align-items:center;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:0
+ }
+ /* Preserve black label contrast over dark artwork without whitening the page. */
+ html[data-pa-theme=light] #mobileNav button{color:#000}
+ html[data-pa-theme=light] body:has(#libItems.gallery) #mobileNav{
+  --dock-filter:blur(4.5px) saturate(115%) contrast(.46);
+  --dock-glass:rgba(226,210,194,.33)
  }
  #mobileNav::before{
   content:"";grid-area:1/1/2/5;justify-self:start;align-self:center;
